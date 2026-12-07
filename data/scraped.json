@@ -1,7 +1,9 @@
 {
-  "runAt": "2026-12-07T18:17:57.166Z",
+  "runAt": "2026-12-07T18:18:59.783Z",
   "runDate": "2026-12-07",
-  "changes": [],
+  "changes": [
+    "Source changed: Capilano Community Services family programs (https://www.capservices.ca/programs-services/family-and-children/)"
+  ],
   "sources": [
     {
       "id": "nvrc-John Braithwaite-1-09:30",
@@ -219,8 +221,11 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "error",
-      "error": "HTTP 403"
+      "status": "ok",
+      "hash": "6d60ac65807c9447b67068557d8a0ffaee4ee60b8e4f3fa27f8be2e824d712a0",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": []
     },
     {
       "id": "nsnh-family",
@@ -253,10 +258,12 @@
       "url": "https://www.capservices.ca/programs-services/family-and-children/",
       "kind": "page",
       "status": "ok",
-      "hash": "f350adec53160d3c29657c8df370a34834d714a69d622fa3814222fa919fe1a5",
-      "changed": false,
-      "contentType": "text/html; charset=ISO-8859-1",
-      "matches": []
+      "hash": "6412afb1b9a66975eba17cc5c073c76f8f6bd508bf13bd20338bbfea66d265e5",
+      "changed": true,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "er Schedule July 6 &#8211; August 27, 2026 Drop-In Programs Family Playgroup (Newborn to 5 years) Mondays and Wednesdays: 10:30 am – 12:00 pm This is a parent/child participation program for famil"
+      ]
     },
     {
       "id": "united-strangers",
