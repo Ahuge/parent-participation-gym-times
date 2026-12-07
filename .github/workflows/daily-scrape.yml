@@ -1,0 +1,52 @@
+name: Daily scrape and update
+
+# Runs every morning at 8:00am Pacific. BC is on permanent UTC-7, so 8:00am
+# local is 15:00 UTC year-round.
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  scrape-build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scrape sources and rebuild the site
+        run: |
+          node scripts/scrape.mjs
+          node scripts/build.mjs
+
+      - name: Commit data and site changes
+        run: |
+          git config user.name "Alex Hughes"
+          git config user.email "Ahuge@users.noreply.github.com"
+          git add data index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Daily scrape: update gym times ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - uses: actions/deploy-pages@v4

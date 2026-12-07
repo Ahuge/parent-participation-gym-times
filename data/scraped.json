@@ -1,0 +1,276 @@
+{
+  "runAt": "2026-12-07T18:17:57.166Z",
+  "runDate": "2026-12-07",
+  "changes": [],
+  "sources": [
+    {
+      "id": "nvrc-John Braithwaite-1-09:30",
+      "name": "NVRC John Braithwaite (day 1, 09:30)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c7ff1f85-1394-41fd-a129-7ca456c454f0",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28"
+      ]
+    },
+    {
+      "id": "nvrc-John Braithwaite-5-09:30",
+      "name": "NVRC John Braithwaite (day 5, 09:30)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=10d0f052-c428-4df6-b377-ee4d1358dec0",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "nvrc-John Braithwaite-0-09:00",
+      "name": "NVRC John Braithwaite (day 0, 09:00)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=81d3277a-b1f2-4052-bdb7-6bf783f8ead6",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27",
+        "2027-01-03"
+      ]
+    },
+    {
+      "id": "nvrc-Lions Gate-3-09:30",
+      "name": "NVRC Lions Gate (day 3, 09:30)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1171394b-99b7-4dd9-a47e-22f1ce18804c",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23",
+        "2026-12-30"
+      ]
+    },
+    {
+      "id": "nvrc-Lions Gate-5-09:30",
+      "name": "NVRC Lions Gate (day 5, 09:30)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c086cccd-5756-47f8-8a8b-0073d0747491",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 2,
+      "observedDates": [
+        "2026-12-11",
+        "2026-12-18"
+      ]
+    },
+    {
+      "id": "nvrc-Lynn Creek-3-09:00",
+      "name": "NVRC Lynn Creek (day 3, 09:00)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b196a68c-0ebf-4692-8979-7841a9c81c20",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23",
+        "2026-12-30"
+      ]
+    },
+    {
+      "id": "nvrc-Delbrook-6-08:30",
+      "name": "NVRC Delbrook (day 6, 08:30)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fb14c842-165b-4559-adf7-655b84d9e33e",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26",
+        "2027-01-02"
+      ]
+    },
+    {
+      "id": "nvrc-Parkgate-5-15:15",
+      "name": "NVRC Parkgate (day 5, 15:15)",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e14a5ff0-de4a-4bc0-aecf-6196e0ae84a9",
+      "kind": "perfectmind",
+      "status": "ok",
+      "observedSessions": 2,
+      "observedDates": [
+        "2026-12-11",
+        "2026-12-18"
+      ]
+    },
+    {
+      "id": "nvrc-playtime",
+      "name": "NVRC parent participation playtime",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
+      "kind": "page",
+      "status": "ok",
+      "hash": "1c8241cb795a2e23b878e72066a15fe1afc542575dfe01f030769a59cbf9ab42",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "$2 Parent Participation Playtime 0-5yrs JBCC Sunday 9:00am-11:00am | North Vancouver Recreation and Culture Commission Skip to main content Ski",
+        "$2 Parent Participation Playtime 0-5yrs JBCC Sunday 9:00am-11:00am | North Vancouver Recreation and Culture Commission Skip to main content Skip to main"
+      ]
+    },
+    {
+      "id": "nvrc-swims",
+      "name": "Karen Magnussen swims (SwimScout mirror)",
+      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "cf4a3cba2562676775ffa19681d023928b5ad10d1be33ce7414edf790b6af8e3",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "dult 19yrs+ Swim Dates: Dec 7, Dec 14 9 am–12:15 pm Adult / Early Years (0-6years) Swim Dates: Dec 7, Dec 14 12:15–6 pm Public Swim Dates: Dec 7 6–9 pm Public Low Sensory Swim Dates: Dec 7 Tu",
+        "Karen Magnussen Community Recreation Centre Public Swim Schedule Skip to content Swim Scout Public Swimming Lane Swim Aquafit Slides Outdoor Pools Beaches Splash Pads Lessons"
+      ]
+    },
+    {
+      "id": "sd44-strongstart",
+      "name": "SD44 StrongStart",
+      "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "e1faee0665e700d658096df4d1a1c00f2622163740f1c4e828178ae36397f56c",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "StrongStart | North Vancouver School District Skip to Main Content North Vancouver School District the natural place to learn Open"
+      ]
+    },
+    {
+      "id": "thrive-calendar",
+      "name": "Thrive family program calendar",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "f24437829b201303ac4e3f5229c2024b32a0d7c34c142735b13ede0e28944f0c",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "28 29 30 31 1 2 Events for November 29th 9:30 am - 11:30 am Pancakes &#038; Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play &#8211; Morning Commun",
+        "Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play &#8211; Morning Community Hub 9:30 am - 11:30 am Learning Together Through Play &#8211; Morning Maplewood",
+        "er Through Play &#8211; Morning Maplewood 1:00 pm - 3:00 pm Baby Basics Community Hub 1:00 pm - 3:00 pm Artful Afternoons Maplewood Events for December 3rd 9:15 am - 11:30 am Learning Togethe"
+      ]
+    },
+    {
+      "id": "parkgate",
+      "name": "Parkgate Society family programs",
+      "url": "https://parkgatesociety.ca/family/mother-goose/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "741a98074c43ab6264e70a431fc7ece8eea7188fe085bc4f5384f683407a46ef",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "--> Mother Goose | Parkgate Society MENU MENU Society Membership 604.924.7300 [email&#160;protected] ✎ A Decrease font size. A Reset fon",
+        "Care School Age Care Summer Camps School Break Camps Family Playgroups Mother Goose Dad &#038; Tot Sports Night Baby and Me at Parkgate Summer in the Park Youth Youth Centre Youth Outreach"
+      ]
+    },
+    {
+      "id": "parkgate-guide",
+      "name": "Parkgate fall/winter program guide (PDF)",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "kind": "page",
+      "status": "ok",
+      "hash": "bdfd0df6ab1f0d7ca72713d643a1eae4afb6ac8a1d49d449769e07112d3a1c87",
+      "changed": false,
+      "contentType": "application/pdf",
+      "matches": []
+    },
+    {
+      "id": "nvdpl-december",
+      "name": "NVDPL December at the library",
+      "url": "https://www.nvdpl.ca/post/december-at-the-library",
+      "kind": "page",
+      "status": "ok",
+      "hash": "315fc466773d391f81e630266b8ce5927cacfa22766bd58999966096b44b7df0",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": []
+    },
+    {
+      "id": "nvcl-baby-storytime",
+      "name": "NVCL Baby Storytime",
+      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "kind": "page",
+      "status": "ok",
+      "hash": "582569360054a6e8ac707e15e07759ce3a77fc53cca181bea72d6c7e2bf743aa",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "corate a winter ornament Friday, Dec 11 10:15 am - 10:45 am Baby storytime 11:15 am - 11:45 am Baby storytime 1:00 pm - 2:30 pm English Corner (virtual) — December 2026 3:00 pm - 6:00 pm Teen op"
+      ]
+    },
+    {
+      "id": "westvan-library",
+      "name": "West Vancouver library",
+      "url": "https://westvanlibrary.ca",
+      "kind": "page",
+      "status": "error",
+      "error": "HTTP 403"
+    },
+    {
+      "id": "nsnh-family",
+      "name": "North Shore Neighbourhood House family programs",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "106cc692e4123bf8f8d18151ec83ec09222bcb10f23513fbd516983b39c62d77",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "g a nurturing and inclusive environment in which to thrive. Family Playgroup Drop In - FREE A FREE drop in program for families and caregivers with children up to 6 years old. Participate in play",
+        "26. Check out our schedule here: Family Playgroup Fall 2026 Sunshine Song & Play Time Drop-in - FREE A FREE drop in program for families with newborns up to 18 months old. Join us for a fun and"
+      ]
+    },
+    {
+      "id": "nsnh-playgroup-flyer",
+      "name": "NSNH family playgroup flyer (PDF)",
+      "url": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf",
+      "kind": "page",
+      "status": "ok",
+      "hash": "eaf79dd0fcd14925fcf393f834a9af843bb4df894b95cb5cac29dda894c9cd01",
+      "changed": false,
+      "contentType": "application/pdf",
+      "matches": []
+    },
+    {
+      "id": "capilano-family",
+      "name": "Capilano Community Services family programs",
+      "url": "https://www.capservices.ca/programs-services/family-and-children/",
+      "kind": "page",
+      "status": "ok",
+      "hash": "f350adec53160d3c29657c8df370a34834d714a69d622fa3814222fa919fe1a5",
+      "changed": false,
+      "contentType": "text/html; charset=ISO-8859-1",
+      "matches": []
+    },
+    {
+      "id": "united-strangers",
+      "name": "United Strangers events (paused)",
+      "url": "https://www.unitedstrangerscoffee.com/events-happenings",
+      "kind": "page",
+      "status": "ok",
+      "hash": "e08f1ba4bd95ec83a6f1fa024e79013a5f1906eee1da0193d9dd0651c7c423ca",
+      "changed": false,
+      "contentType": "text/html;charset=utf-8",
+      "matches": [
+        "November 29th - 7 Languages of Sorrow with Stephen Garrett. parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be",
+        "th - 7 Languages of Sorrow with Stephen Garrett. parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be in com"
+      ]
+    }
+  ]
+}
