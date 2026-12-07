@@ -1,0 +1,23 @@
+{
+  "pancakes": {
+    "off": [],
+    "coverage": "2026-11-29..2026-12-31"
+  },
+  "learningTogether": {
+    "off": [
+      "2026-12-10",
+      "2026-12-17"
+    ],
+    "coverage": "2026-11-29..2026-12-31"
+  },
+  "babyBasics": {
+    "off": [
+      "2026-12-17"
+    ],
+    "coverage": "2026-11-29..2026-12-31"
+  },
+  "babyStorytime": {
+    "off": [],
+    "coverage": ""
+  }
+}

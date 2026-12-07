@@ -19,7 +19,11 @@ inject('/*__SWIM_SESSIONS__*/[]', JSON.stringify(events.swimSessions));
 inject('/*__SPECIAL_EVENTS__*/[]', JSON.stringify(events.specialEvents));
 inject('/*__SPECIAL_URLS__*/{}', JSON.stringify(events.specialUrls));
 inject('/*__GYM_URLS__*/{}', JSON.stringify(events.gymUrls));
-html = html.replace('__UPDATED__', events.updated ?? new Date().toISOString().slice(0, 10));
+let ruleExceptions = {};
+try { ruleExceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); } catch { /* none yet */ }
+inject('/*__RULE_EXCEPTIONS__*/{}', JSON.stringify(ruleExceptions));
+const updated = events.updated ?? new Date().toISOString().slice(0, 10);
+html = html.replaceAll('__UPDATED__', updated);
 
 writeFileSync(join(root, 'index.html'), html);
 console.log(`Built index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);

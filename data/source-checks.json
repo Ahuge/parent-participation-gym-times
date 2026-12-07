@@ -1,102 +1,148 @@
 {
-  "updated": "2026-12-07T18:21:02.301Z",
+  "updated": "2026-12-07T18:51:56.562Z",
   "byId": {
-    "nvrc-John Braithwaite-1-09:30": {
+    "nvrc-Lynn Creek-0-08:00": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
-    "nvrc-John Braithwaite-5-09:30": {
+    "nvrc-Lynn Creek-0-12:15": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Harry Jerome-0-08:00": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Delbrook-0-08:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvrc-John Braithwaite-0-09:00": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
-    "nvrc-Lions Gate-3-09:30": {
+    "nvrc-Ron Andrews-0-15:00": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
-    "nvrc-Lions Gate-5-09:30": {
+    "nvrc-John Braithwaite-1-09:30": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Ron Andrews-2-11:00": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvrc-Lynn Creek-3-09:00": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
-    "nvrc-Delbrook-6-08:30": {
+    "nvrc-Lions Gate-3-09:30": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Delbrook-4-08:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Ron Andrews-4-10:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-John Braithwaite-5-09:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Lions Gate-5-09:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Lynn Creek-5-14:00": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvrc-Parkgate-5-15:15": {
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Delbrook-6-08:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Lynn Creek-6-08:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Ron Andrews-6-08:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
+    },
+    "nvrc-Lions Gate-6-15:30": {
+      "status": "ok",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvrc-playtime": {
-      "hash": "1c8241cb795a2e23b878e72066a15fe1afc542575dfe01f030769a59cbf9ab42",
+      "hash": "4fc2a39f0f87888367d4bdcb9725d49706b3c01e7e0255911bcc1aebf3ebd4a2",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvrc-swims": {
       "hash": "cf4a3cba2562676775ffa19681d023928b5ad10d1be33ce7414edf790b6af8e3",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "sd44-strongstart": {
       "hash": "e1faee0665e700d658096df4d1a1c00f2622163740f1c4e828178ae36397f56c",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "thrive-calendar": {
-      "hash": "f24437829b201303ac4e3f5229c2024b32a0d7c34c142735b13ede0e28944f0c",
+      "hash": "3122e1ea409c036650f12db8480cb6423276a49c882ff9a3270195f732734628",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "parkgate": {
-      "hash": "741a98074c43ab6264e70a431fc7ece8eea7188fe085bc4f5384f683407a46ef",
+      "hash": "af17a5fac10be4aca62631ceabc8ec9fae9036c7f058d8f295d39df2402bf74a",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "parkgate-guide": {
       "hash": "bdfd0df6ab1f0d7ca72713d643a1eae4afb6ac8a1d49d449769e07112d3a1c87",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvdpl-december": {
       "hash": "bb5c6b35b32d235b08fdc3156c382b50d0dbbb854d3917c2d183dab310d33bea",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nvcl-baby-storytime": {
-      "hash": "582569360054a6e8ac707e15e07759ce3a77fc53cca181bea72d6c7e2bf743aa",
+      "hash": "ec0174a0b16364fe0dd172a0163f742c27ac14b747895527ed752b3c74d575a3",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "westvan-library": {
-      "hash": "6d60ac65807c9447b67068557d8a0ffaee4ee60b8e4f3fa27f8be2e824d712a0",
-      "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "status": "error",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nsnh-family": {
-      "hash": "106cc692e4123bf8f8d18151ec83ec09222bcb10f23513fbd516983b39c62d77",
+      "hash": "80c807342d38a0638054e906091a4f6e0cbfba53e38288abd975a3b907c2f36b",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "nsnh-playgroup-flyer": {
       "hash": "eaf79dd0fcd14925fcf393f834a9af843bb4df894b95cb5cac29dda894c9cd01",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "capilano-family": {
-      "hash": "6412afb1b9a66975eba17cc5c073c76f8f6bd508bf13bd20338bbfea66d265e5",
-      "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "status": "error",
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     },
     "united-strangers": {
       "hash": "e08f1ba4bd95ec83a6f1fa024e79013a5f1906eee1da0193d9dd0651c7c423ca",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:21:02.301Z"
+      "checkedAt": "2026-12-07T18:51:56.562Z"
     }
   }
 }

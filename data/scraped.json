@@ -1,41 +1,71 @@
 {
-  "runAt": "2026-12-07T18:21:02.301Z",
+  "runAt": "2026-12-07T18:51:56.562Z",
   "runDate": "2026-12-07",
   "changes": [
-    "Source changed: NVDPL December at the library (https://www.nvdpl.ca/post/december-at-the-library)"
+    "Source changed: NVRC parent participation playtime (https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0)",
+    "Source changed: Thrive family program calendar (https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/)",
+    "Thrive learningTogether: rule exceptions [] -> [\"2026-12-10\",\"2026-12-17\"]",
+    "Thrive babyBasics: rule exceptions [] -> [\"2026-12-17\"]",
+    "Source changed: Parkgate Society family programs (https://parkgatesociety.ca/family/mother-goose/)",
+    "Source changed: NVCL Baby Storytime (https://www.nvcl.ca/events/baby-storytime-305)",
+    "Source changed: North Shore Neighbourhood House family programs (https://www.nsnh.bc.ca/family-programs/)"
   ],
   "sources": [
     {
-      "id": "nvrc-John Braithwaite-1-09:30",
-      "name": "NVRC John Braithwaite (day 1, 09:30)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c7ff1f85-1394-41fd-a129-7ca456c454f0",
+      "id": "nvrc-Lynn Creek-0-08:00",
+      "name": "NVRC Lynn Creek (day 0, 08:00)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=dd649241-a733-4cac-9764-0475ec52d875",
       "status": "ok",
       "observedSessions": 3,
       "observedDates": [
-        "2026-12-14",
-        "2026-12-21",
-        "2026-12-28"
+        "2026-12-20",
+        "2026-12-27",
+        "2027-01-03"
       ]
     },
     {
-      "id": "nvrc-John Braithwaite-5-09:30",
-      "name": "NVRC John Braithwaite (day 5, 09:30)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=10d0f052-c428-4df6-b377-ee4d1358dec0",
+      "id": "nvrc-Lynn Creek-0-12:15",
+      "name": "NVRC Lynn Creek (day 0, 12:15)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e65d3be2-6561-4b4e-ad1b-312403edc730",
+      "status": "ok",
+      "observedSessions": 14,
+      "observedDates": [
+        "2026-12-20",
+        "2026-12-27",
+        "2027-01-03",
+        "2027-01-10",
+        "2027-01-17",
+        "2027-01-24",
+        "2027-01-31",
+        "2027-02-07",
+        "2027-02-14",
+        "2027-02-21",
+        "2027-02-28",
+        "2027-03-07",
+        "2027-03-14",
+        "2027-03-21"
+      ]
+    },
+    {
+      "id": "nvrc-Harry Jerome-0-08:00",
+      "name": "NVRC Harry Jerome (day 0, 08:00)",
+      "kind": "scout",
+      "url": "https://scoutmyspot.com/north-vancouver/early-learning/toddler-me-1-5yrs",
       "status": "ok",
       "observedSessions": 3,
       "observedDates": [
-        "2026-12-11",
-        "2026-12-18",
-        "2027-01-01"
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-20"
       ]
     },
     {
-      "id": "nvrc-John Braithwaite-0-09:00",
-      "name": "NVRC John Braithwaite (day 0, 09:00)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=81d3277a-b1f2-4052-bdb7-6bf783f8ead6",
+      "id": "nvrc-Delbrook-0-08:30",
+      "name": "NVRC Delbrook (day 0, 08:30)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2c6eb6c3-20d2-4646-8dcb-fa1e7e729390",
       "status": "ok",
       "observedSessions": 4,
       "observedDates": [
@@ -46,10 +76,62 @@
       ]
     },
     {
-      "id": "nvrc-Lions Gate-3-09:30",
-      "name": "NVRC Lions Gate (day 3, 09:30)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1171394b-99b7-4dd9-a47e-22f1ce18804c",
+      "id": "nvrc-John Braithwaite-0-09:00",
+      "name": "NVRC John Braithwaite (day 0, 09:00)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=81d3277a-b1f2-4052-bdb7-6bf783f8ead6",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27",
+        "2027-01-03"
+      ]
+    },
+    {
+      "id": "nvrc-Ron Andrews-0-15:00",
+      "name": "NVRC Ron Andrews (day 0, 15:00)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4048e0b5-79f8-40bf-9f3a-8d957eb2ab69",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-27"
+      ]
+    },
+    {
+      "id": "nvrc-John Braithwaite-1-09:30",
+      "name": "NVRC John Braithwaite (day 1, 09:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c7ff1f85-1394-41fd-a129-7ca456c454f0",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-14",
+        "2026-12-21",
+        "2026-12-28"
+      ]
+    },
+    {
+      "id": "nvrc-Ron Andrews-2-11:00",
+      "name": "NVRC Ron Andrews (day 2, 11:00)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e2b7559d-dea8-427e-984b-3dc88b9cd44d",
+      "status": "ok",
+      "observedSessions": 2,
+      "observedDates": [
+        "2026-12-08",
+        "2026-12-15"
+      ]
+    },
+    {
+      "id": "nvrc-Lynn Creek-3-09:00",
+      "name": "NVRC Lynn Creek (day 3, 09:00)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b196a68c-0ebf-4692-8979-7841a9c81c20",
       "status": "ok",
       "observedSessions": 4,
       "observedDates": [
@@ -60,10 +142,64 @@
       ]
     },
     {
+      "id": "nvrc-Lions Gate-3-09:30",
+      "name": "NVRC Lions Gate (day 3, 09:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1171394b-99b7-4dd9-a47e-22f1ce18804c",
+      "status": "ok",
+      "observedSessions": 4,
+      "observedDates": [
+        "2026-12-09",
+        "2026-12-16",
+        "2026-12-23",
+        "2026-12-30"
+      ]
+    },
+    {
+      "id": "nvrc-Delbrook-4-08:30",
+      "name": "NVRC Delbrook (day 4, 08:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=76f8f444-ad8f-4ec9-b26b-94fe3a5a7beb",
+      "status": "ok",
+      "observedSessions": 5,
+      "observedDates": [
+        "2026-12-10",
+        "2026-12-17",
+        "2026-12-24",
+        "2026-12-31",
+        "2027-01-07"
+      ]
+    },
+    {
+      "id": "nvrc-Ron Andrews-4-10:30",
+      "name": "NVRC Ron Andrews (day 4, 10:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=238e1bd3-549d-4c4e-b9d3-1a46a45a6b82",
+      "status": "ok",
+      "observedSessions": 2,
+      "observedDates": [
+        "2026-12-10",
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "nvrc-John Braithwaite-5-09:30",
+      "name": "NVRC John Braithwaite (day 5, 09:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=10d0f052-c428-4df6-b377-ee4d1358dec0",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-11",
+        "2026-12-18",
+        "2027-01-01"
+      ]
+    },
+    {
       "id": "nvrc-Lions Gate-5-09:30",
       "name": "NVRC Lions Gate (day 5, 09:30)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c086cccd-5756-47f8-8a8b-0073d0747491",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c086cccd-5756-47f8-8a8b-0073d0747491",
       "status": "ok",
       "observedSessions": 2,
       "observedDates": [
@@ -72,24 +208,34 @@
       ]
     },
     {
-      "id": "nvrc-Lynn Creek-3-09:00",
-      "name": "NVRC Lynn Creek (day 3, 09:00)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b196a68c-0ebf-4692-8979-7841a9c81c20",
+      "id": "nvrc-Lynn Creek-5-14:00",
+      "name": "NVRC Lynn Creek (day 5, 14:00)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d68d1e75-10bf-4c93-be23-4860f1d95150",
       "status": "ok",
-      "observedSessions": 4,
+      "observedSessions": 2,
       "observedDates": [
-        "2026-12-09",
-        "2026-12-16",
-        "2026-12-23",
-        "2026-12-30"
+        "2026-12-11",
+        "2026-12-18"
+      ]
+    },
+    {
+      "id": "nvrc-Parkgate-5-15:15",
+      "name": "NVRC Parkgate (day 5, 15:15)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e14a5ff0-de4a-4bc0-aecf-6196e0ae84a9",
+      "status": "ok",
+      "observedSessions": 2,
+      "observedDates": [
+        "2026-12-11",
+        "2026-12-18"
       ]
     },
     {
       "id": "nvrc-Delbrook-6-08:30",
       "name": "NVRC Delbrook (day 6, 08:30)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fb14c842-165b-4559-adf7-655b84d9e33e",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fb14c842-165b-4559-adf7-655b84d9e33e",
       "status": "ok",
       "observedSessions": 4,
       "observedDates": [
@@ -100,15 +246,39 @@
       ]
     },
     {
-      "id": "nvrc-Parkgate-5-15:15",
-      "name": "NVRC Parkgate (day 5, 15:15)",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e14a5ff0-de4a-4bc0-aecf-6196e0ae84a9",
+      "id": "nvrc-Lynn Creek-6-08:30",
+      "name": "NVRC Lynn Creek (day 6, 08:30)",
       "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a5ea65c4-06e2-44c6-b349-f11ab6daab0b",
+      "status": "ok",
+      "observedSessions": 3,
+      "observedDates": [
+        "2026-12-12",
+        "2026-12-19",
+        "2027-01-02"
+      ]
+    },
+    {
+      "id": "nvrc-Ron Andrews-6-08:30",
+      "name": "NVRC Ron Andrews (day 6, 08:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b32a5a19-91cd-4636-8676-4bf1955755d5",
+      "status": "ok",
+      "observedSessions": 1,
+      "observedDates": [
+        "2026-12-12"
+      ]
+    },
+    {
+      "id": "nvrc-Lions Gate-6-15:30",
+      "name": "NVRC Lions Gate (day 6, 15:30)",
+      "kind": "perfectmind",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=94564f3e-ecbd-434e-8d40-a3fff16aa7ae",
       "status": "ok",
       "observedSessions": 2,
       "observedDates": [
-        "2026-12-11",
-        "2026-12-18"
+        "2026-12-12",
+        "2026-12-19"
       ]
     },
     {
@@ -117,8 +287,8 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
       "kind": "page",
       "status": "ok",
-      "hash": "1c8241cb795a2e23b878e72066a15fe1afc542575dfe01f030769a59cbf9ab42",
-      "changed": false,
+      "hash": "4fc2a39f0f87888367d4bdcb9725d49706b3c01e7e0255911bcc1aebf3ebd4a2",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "$2 Parent Participation Playtime 0-5yrs JBCC Sunday 9:00am-11:00am | North Vancouver Recreation and Culture Commission Skip to main content Ski",
@@ -156,16 +326,44 @@
       "id": "thrive-calendar",
       "name": "Thrive family program calendar",
       "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
-      "kind": "page",
+      "kind": "page+thrive",
       "status": "ok",
-      "hash": "f24437829b201303ac4e3f5229c2024b32a0d7c34c142735b13ede0e28944f0c",
-      "changed": false,
+      "hash": "3122e1ea409c036650f12db8480cb6423276a49c882ff9a3270195f732734628",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
-        "28 29 30 31 1 2 Events for November 29th 9:30 am - 11:30 am Pancakes &#038; Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play &#8211; Morning Commun",
-        "Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play &#8211; Morning Community Hub 9:30 am - 11:30 am Learning Together Through Play &#8211; Morning Maplewood",
-        "er Through Play &#8211; Morning Maplewood 1:00 pm - 3:00 pm Baby Basics Community Hub 1:00 pm - 3:00 pm Artful Afternoons Maplewood Events for December 3rd 9:15 am - 11:30 am Learning Togethe"
-      ]
+        "28 29 30 31 1 2 Events for November 29th 9:30 am - 11:30 am Pancakes & Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play - Morning Community Hub 9:3",
+        "Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play - Morning Community Hub 9:30 am - 11:30 am Learning Together Through Play - Morning Maplewood 1:00 pm - 3:",
+        "Together Through Play - Morning Maplewood 1:00 pm - 3:00 pm Baby Basics Community Hub 1:00 pm - 3:00 pm Artful Afternoons Maplewood Events for December 3rd 9:15 am - 11:30 am Learning Togethe"
+      ],
+      "parsed": {
+        "blocks": 33,
+        "coverage": "2026-11-29..2026-12-31",
+        "programs": {
+          "pancakes": [
+            "2026-11-29",
+            "2026-12-06",
+            "2026-12-13",
+            "2026-12-20"
+          ],
+          "learningTogether": [
+            "2026-11-30",
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-21"
+          ],
+          "babyBasics": [
+            "2026-12-03",
+            "2026-12-10"
+          ]
+        }
+      }
     },
     {
       "id": "parkgate",
@@ -173,12 +371,12 @@
       "url": "https://parkgatesociety.ca/family/mother-goose/",
       "kind": "page",
       "status": "ok",
-      "hash": "741a98074c43ab6264e70a431fc7ece8eea7188fe085bc4f5384f683407a46ef",
-      "changed": false,
+      "hash": "af17a5fac10be4aca62631ceabc8ec9fae9036c7f058d8f295d39df2402bf74a",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "--> Mother Goose | Parkgate Society MENU MENU Society Membership 604.924.7300 [email&#160;protected] ✎ A Decrease font size. A Reset fon",
-        "Care School Age Care Summer Camps School Break Camps Family Playgroups Mother Goose Dad &#038; Tot Sports Night Baby and Me at Parkgate Summer in the Park Youth Youth Centre Youth Outreach"
+        "Care School Age Care Summer Camps School Break Camps Family Playgroups Mother Goose Dad & Tot Sports Night Baby and Me at Parkgate Summer in the Park Youth Youth Centre Youth Outreach Worke"
       ]
     },
     {
@@ -196,50 +394,64 @@
       "id": "nvdpl-december",
       "name": "NVDPL December at the library",
       "url": "https://www.nvdpl.ca/post/december-at-the-library",
-      "kind": "page",
+      "kind": "page+nvdpl-rss",
       "status": "ok",
       "hash": "bb5c6b35b32d235b08fdc3156c382b50d0dbbb854d3917c2d183dab310d33bea",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
-      "matches": []
+      "matches": [],
+      "parsed": {
+        "latestPosts": [
+          "2026 NVDPL Wrapped",
+          "December at the Library",
+          "Halloween at the Library",
+          "National Day for Truth &#38; Reconciliation",
+          "Bird Watching Kits Have Landed!"
+        ]
+      }
     },
     {
       "id": "nvcl-baby-storytime",
       "name": "NVCL Baby Storytime",
       "url": "https://www.nvcl.ca/events/baby-storytime-305",
-      "kind": "page",
+      "kind": "page+nvcl",
       "status": "ok",
-      "hash": "582569360054a6e8ac707e15e07759ce3a77fc53cca181bea72d6c7e2bf743aa",
-      "changed": false,
+      "hash": "ec0174a0b16364fe0dd172a0163f742c27ac14b747895527ed752b3c74d575a3",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "corate a winter ornament Friday, Dec 11 10:15 am - 10:45 am Baby storytime 11:15 am - 11:45 am Baby storytime 1:00 pm - 2:30 pm English Corner (virtual) — December 2026 3:00 pm - 6:00 pm Teen op"
-      ]
+      ],
+      "parsed": {
+        "datedMentions": []
+      },
+      "note": "No dated Baby Storytime mentions parsed; Friday rule stands."
     },
     {
       "id": "westvan-library",
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "ok",
-      "hash": "6d60ac65807c9447b67068557d8a0ffaee4ee60b8e4f3fa27f8be2e824d712a0",
-      "changed": false,
-      "contentType": "text/html; charset=UTF-8",
-      "matches": []
+      "status": "error",
+      "error": "HTTP 403"
     },
     {
       "id": "nsnh-family",
       "name": "North Shore Neighbourhood House family programs",
       "url": "https://www.nsnh.bc.ca/family-programs/",
-      "kind": "page",
+      "kind": "page+nsnh",
       "status": "ok",
-      "hash": "106cc692e4123bf8f8d18151ec83ec09222bcb10f23513fbd516983b39c62d77",
-      "changed": false,
+      "hash": "80c807342d38a0638054e906091a4f6e0cbfba53e38288abd975a3b907c2f36b",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "g a nurturing and inclusive environment in which to thrive. Family Playgroup Drop In - FREE A FREE drop in program for families and caregivers with children up to 6 years old. Participate in play",
         "26. Check out our schedule here: Family Playgroup Fall 2026 Sunshine Song & Play Time Drop-in - FREE A FREE drop in program for families with newborns up to 18 months old. Join us for a fun and"
-      ]
+      ],
+      "parsed": {
+        "monthDayMentions": []
+      },
+      "note": "No January schedule on the page yet."
     },
     {
       "id": "nsnh-playgroup-flyer",
@@ -255,15 +467,10 @@
     {
       "id": "capilano-family",
       "name": "Capilano Community Services family programs",
-      "url": "https://www.capservices.ca/programs-services/family-and-children/",
-      "kind": "page",
-      "status": "ok",
-      "hash": "6412afb1b9a66975eba17cc5c073c76f8f6bd508bf13bd20338bbfea66d265e5",
-      "changed": false,
-      "contentType": "text/html; charset=UTF-8",
-      "matches": [
-        "er Schedule July 6 &#8211; August 27, 2026 Drop-In Programs Family Playgroup (Newborn to 5 years) Mondays and Wednesdays: 10:30 am – 12:00 pm This is a parent/child participation program for famil"
-      ]
+      "url": "https://capservices.ca/programs-services/family-and-children/",
+      "kind": "page+capilano",
+      "status": "error",
+      "error": "blocked: redirected to https://www.google.com/"
     },
     {
       "id": "united-strangers",
