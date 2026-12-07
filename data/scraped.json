@@ -1,8 +1,8 @@
 {
-  "runAt": "2026-12-07T18:18:59.783Z",
+  "runAt": "2026-12-07T18:21:02.301Z",
   "runDate": "2026-12-07",
   "changes": [
-    "Source changed: Capilano Community Services family programs (https://www.capservices.ca/programs-services/family-and-children/)"
+    "Source changed: NVDPL December at the library (https://www.nvdpl.ca/post/december-at-the-library)"
   ],
   "sources": [
     {
@@ -198,8 +198,8 @@
       "url": "https://www.nvdpl.ca/post/december-at-the-library",
       "kind": "page",
       "status": "ok",
-      "hash": "315fc466773d391f81e630266b8ce5927cacfa22766bd58999966096b44b7df0",
-      "changed": false,
+      "hash": "bb5c6b35b32d235b08fdc3156c382b50d0dbbb854d3917c2d183dab310d33bea",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": []
     },
@@ -259,7 +259,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "6412afb1b9a66975eba17cc5c073c76f8f6bd508bf13bd20338bbfea66d265e5",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "er Schedule July 6 &#8211; August 27, 2026 Drop-In Programs Family Playgroup (Newborn to 5 years) Mondays and Wednesdays: 10:30 am – 12:00 pm This is a parent/child participation program for famil"
