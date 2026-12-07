@@ -1,9 +1,7 @@
 {
-  "runAt": "2026-12-07T18:54:00.387Z",
+  "runAt": "2026-12-07T18:58:00.902Z",
   "runDate": "2026-12-07",
-  "changes": [
-    "Source changed: NVDPL December at the library (https://www.nvdpl.ca/post/december-at-the-library)"
-  ],
+  "changes": [],
   "sources": [
     {
       "id": "nvrc-Lynn Creek-0-08:00",
@@ -391,7 +389,7 @@
       "kind": "page+nvdpl-rss",
       "status": "ok",
       "hash": "315fc466773d391f81e630266b8ce5927cacfa22766bd58999966096b44b7df0",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [],
       "parsed": {
