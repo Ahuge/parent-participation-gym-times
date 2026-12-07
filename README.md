@@ -4,7 +4,9 @@ A page listing North Vancouver parent participation gym times and toddler/baby
 activities for Jasper (2½) and Gemma (1 month), with a calendar, a day-view
 timeline, and browser-local picks ("Your Plan").
 
-Live site: https://ahuge.github.io/parent-participation-gym-times/
+Live site: https://alex-hughes.com/parent-participation-gym-times/
+(also reachable at https://ahuge.github.io/parent-participation-gym-times/,
+which redirects to the custom domain)
 
 ## How it updates
 
