@@ -1,14 +1,8 @@
 {
-  "runAt": "2026-12-07T18:51:56.562Z",
+  "runAt": "2026-12-07T18:54:00.387Z",
   "runDate": "2026-12-07",
   "changes": [
-    "Source changed: NVRC parent participation playtime (https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0)",
-    "Source changed: Thrive family program calendar (https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/)",
-    "Thrive learningTogether: rule exceptions [] -> [\"2026-12-10\",\"2026-12-17\"]",
-    "Thrive babyBasics: rule exceptions [] -> [\"2026-12-17\"]",
-    "Source changed: Parkgate Society family programs (https://parkgatesociety.ca/family/mother-goose/)",
-    "Source changed: NVCL Baby Storytime (https://www.nvcl.ca/events/baby-storytime-305)",
-    "Source changed: North Shore Neighbourhood House family programs (https://www.nsnh.bc.ca/family-programs/)"
+    "Source changed: NVDPL December at the library (https://www.nvdpl.ca/post/december-at-the-library)"
   ],
   "sources": [
     {
@@ -288,7 +282,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "4fc2a39f0f87888367d4bdcb9725d49706b3c01e7e0255911bcc1aebf3ebd4a2",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "$2 Parent Participation Playtime 0-5yrs JBCC Sunday 9:00am-11:00am | North Vancouver Recreation and Culture Commission Skip to main content Ski",
@@ -329,7 +323,7 @@
       "kind": "page+thrive",
       "status": "ok",
       "hash": "3122e1ea409c036650f12db8480cb6423276a49c882ff9a3270195f732734628",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "28 29 30 31 1 2 Events for November 29th 9:30 am - 11:30 am Pancakes & Play Maplewood Events for November 30th 9:15 am - 11:30 am Learning Together Through Play - Morning Community Hub 9:3",
@@ -372,7 +366,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "af17a5fac10be4aca62631ceabc8ec9fae9036c7f058d8f295d39df2402bf74a",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "--> Mother Goose | Parkgate Society MENU MENU Society Membership 604.924.7300 [email&#160;protected] ✎ A Decrease font size. A Reset fon",
@@ -396,8 +390,8 @@
       "url": "https://www.nvdpl.ca/post/december-at-the-library",
       "kind": "page+nvdpl-rss",
       "status": "ok",
-      "hash": "bb5c6b35b32d235b08fdc3156c382b50d0dbbb854d3917c2d183dab310d33bea",
-      "changed": false,
+      "hash": "315fc466773d391f81e630266b8ce5927cacfa22766bd58999966096b44b7df0",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [],
       "parsed": {
@@ -417,7 +411,7 @@
       "kind": "page+nvcl",
       "status": "ok",
       "hash": "ec0174a0b16364fe0dd172a0163f742c27ac14b747895527ed752b3c74d575a3",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "corate a winter ornament Friday, Dec 11 10:15 am - 10:45 am Baby storytime 11:15 am - 11:45 am Baby storytime 1:00 pm - 2:30 pm English Corner (virtual) — December 2026 3:00 pm - 6:00 pm Teen op"
@@ -432,8 +426,11 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "error",
-      "error": "HTTP 403"
+      "status": "ok",
+      "hash": "982ba4d0e464eac6e27e84fa5b9c782b403b8b89e513e8ac92e64a74e14123df",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": []
     },
     {
       "id": "nsnh-family",
@@ -442,7 +439,7 @@
       "kind": "page+nsnh",
       "status": "ok",
       "hash": "80c807342d38a0638054e906091a4f6e0cbfba53e38288abd975a3b907c2f36b",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "g a nurturing and inclusive environment in which to thrive. Family Playgroup Drop In - FREE A FREE drop in program for families and caregivers with children up to 6 years old. Participate in play",
@@ -469,8 +466,19 @@
       "name": "Capilano Community Services family programs",
       "url": "https://capservices.ca/programs-services/family-and-children/",
       "kind": "page+capilano",
-      "status": "error",
-      "error": "blocked: redirected to https://www.google.com/"
+      "status": "ok",
+      "hash": "7474c8ab797b4c23b62b3fcf4bd1a614c67076a5c583ce2c5d3b1d1f5337f707",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": [
+        "s Summer Schedule July 6 - August 27, 2026 Drop-In Programs Family Playgroup (Newborn to 5 years) Mondays and Wednesdays: 10:30 am – 12:00 pm This is a parent/child participation program for famil",
+        "days include NVDL Storytime. This is a by donation program. Play & Ask (Newborn to 30 months) Tuesdays: 10:30 am – 12:00 pm This is a parent/child participation program for families aged new"
+      ],
+      "parsed": {
+        "datedDropIns": 0,
+        "dates": []
+      },
+      "note": "No dated drop-ins parsed; kept last verified dates."
     },
     {
       "id": "united-strangers",
