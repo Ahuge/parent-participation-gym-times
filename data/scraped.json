@@ -1,7 +1,10 @@
 {
-  "runAt": "2026-12-07T18:58:00.902Z",
+  "runAt": "2026-12-08T01:02:21.989Z",
   "runDate": "2026-12-07",
-  "changes": [],
+  "changes": [
+    "Source changed: NVCL Baby Storytime (https://www.nvcl.ca/events/baby-storytime-305)",
+    "Source changed: United Strangers events (paused) (https://www.unitedstrangerscoffee.com/events-happenings)"
+  ],
   "sources": [
     {
       "id": "nvrc-Lynn Creek-0-08:00",
@@ -388,8 +391,9 @@
       "url": "https://www.nvdpl.ca/post/december-at-the-library",
       "kind": "page+nvdpl-rss",
       "status": "ok",
-      "hash": "315fc466773d391f81e630266b8ce5927cacfa22766bd58999966096b44b7df0",
+      "hash": null,
       "changed": false,
+      "note": "Hash skipped: page text shifts on every fetch; RSS watch is the change signal.",
       "contentType": "text/html; charset=UTF-8",
       "matches": [],
       "parsed": {
@@ -408,8 +412,8 @@
       "url": "https://www.nvcl.ca/events/baby-storytime-305",
       "kind": "page+nvcl",
       "status": "ok",
-      "hash": "ec0174a0b16364fe0dd172a0163f742c27ac14b747895527ed752b3c74d575a3",
-      "changed": false,
+      "hash": "4865d96554592ee3d9b79fa7c72528c055bc840e6e050787908e395edd9d7bde",
+      "changed": true,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "corate a winter ornament Friday, Dec 11 10:15 am - 10:45 am Baby storytime 11:15 am - 11:45 am Baby storytime 1:00 pm - 2:30 pm English Corner (virtual) — December 2026 3:00 pm - 6:00 pm Teen op"
@@ -424,11 +428,8 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "ok",
-      "hash": "982ba4d0e464eac6e27e84fa5b9c782b403b8b89e513e8ac92e64a74e14123df",
-      "changed": false,
-      "contentType": "text/html; charset=UTF-8",
-      "matches": []
+      "status": "error",
+      "error": "fetch failed"
     },
     {
       "id": "nsnh-family",
@@ -484,12 +485,12 @@
       "url": "https://www.unitedstrangerscoffee.com/events-happenings",
       "kind": "page",
       "status": "ok",
-      "hash": "e08f1ba4bd95ec83a6f1fa024e79013a5f1906eee1da0193d9dd0651c7c423ca",
-      "changed": false,
+      "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
+      "changed": true,
       "contentType": "text/html;charset=utf-8",
       "matches": [
-        "November 29th - 7 Languages of Sorrow with Stephen Garrett. parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be",
-        "th - 7 Languages of Sorrow with Stephen Garrett. parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be in com"
+        "a break in December and will return Sunday January 21 2027 parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be",
+        "December and will return Sunday January 21 2027 parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be in com"
       ]
     }
   ]

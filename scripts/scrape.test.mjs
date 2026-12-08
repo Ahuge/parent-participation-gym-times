@@ -1,0 +1,84 @@
+// Tests for the pure parsers in scripts/parsers.mjs.
+// Run: node --test scripts/scrape.test.mjs  (or: npm test)
+// Fixtures are small excerpts shaped like the real source pages, including
+// the December 2026 Thrive calendar that caught the Dec 10 / Dec 17 errors.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl } from './parsers.mjs';
+
+const TODAY = new Date(2026, 11, 7); // Monday Dec 7, 2026
+
+test('yearFor rolls a month/day more than 45 days past into next year', () => {
+  assert.equal(yearFor(TODAY, 'January', 6), 2027);
+  assert.equal(yearFor(TODAY, 'November', 20), 2026);
+  assert.equal(yearFor(TODAY, 'December', 25), 2026);
+});
+
+test('stripHtml drops scripts and decodes entities', () => {
+  assert.equal(
+    stripHtml('<script>var x = 1;</script><p>Hello &amp; goodbye &#8212; done</p>'),
+    'Hello & goodbye - done',
+  );
+});
+
+test('parsePerfectMindRows reads session rows', () => {
+  const rows = parsePerfectMindRows('Mon 12/14/26 09:30 AM - 11:30 AM Tue 12/15/26 11:00 AM - 12:00 PM');
+  assert.deepEqual(rows, [
+    { date: '2026-12-14', start: '09:30 AM', end: '11:30 AM' },
+    { date: '2026-12-15', start: '11:00 AM', end: '12:00 PM' },
+  ]);
+});
+
+test('parseThrive catches the real Dec 10 / Dec 17 Maplewood gaps', () => {
+  const plain = [
+    'Events for December 7th 9:30 am - 11:30 am Learning Together Through Play - Morning Maplewood 1:00 pm - 2:30 pm Baby Basics - Afternoon Maplewood',
+    'Events for December 10th 9:30 am - 11:30 am Learning Together Through Play - Morning Community Hub 1:00 pm - 2:30 pm Baby Basics - Afternoon Maplewood',
+    'Events for December 13th 9:30 am - 11:30 am Pancakes & Play',
+    'Events for December 17th 9:30 am - 11:30 am Learning Together Through Play - Morning Community Hub',
+  ].join(' ');
+  const { blocks, programs } = parseThrive(plain, TODAY);
+  assert.equal(blocks.length, 4);
+  // Dec 10 and Dec 17 have Learning Together at Community Hub only, never
+  // the Maplewood morning session the standing rule would show.
+  assert.deepEqual(programs.learningTogether, ['2026-12-07']);
+  // Baby Basics runs Dec 10 (afternoon) but not Dec 17.
+  assert.deepEqual(programs.babyBasics, ['2026-12-07', '2026-12-10']);
+  assert.deepEqual(programs.pancakes, ['2026-12-13']);
+});
+
+test('parseThrive skips empty days', () => {
+  const { blocks, programs } = parseThrive('Events for December 21st No Events', TODAY);
+  assert.equal(blocks.length, 1);
+  assert.equal(blocks[0].empty, true);
+  assert.deepEqual(programs, { pancakes: [], learningTogether: [], babyBasics: [] });
+});
+
+test('parseCapilano reads dated drop-ins and flags the Wednesday storytime', () => {
+  const plain = [
+    'December 21 @ 10:30 am - 12:00 pm # Family Playgroup (Newborn to 5 years)',
+    'December 22 @ 10:30 am - 12:00 pm # Play & Ask (Newborn to 30 months)',
+    'December 23 @ 10:30 am - 12:00 pm # Family Playgroup (Newborn to 5 years)',
+    'December 24 @ 10:30 am - 12:00 pm # Family Playgroup (Newborn to 30 months)',
+  ].join(' ');
+  const out = parseCapilano(plain, TODAY);
+  assert.equal(out.length, 4);
+  assert.deepEqual(out.map((e) => e.date), ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24']);
+  assert.equal(out[0].title, 'Family Playgroup (newborn–5) — Capilano at Lions Gate');
+  assert.equal(out[1].title, 'Play & Ask (newborn–30 mo) — Capilano at Lions Gate');
+  assert.equal(out[3].title, 'Family Playgroup (newborn–30 mo) — Capilano at Lions Gate');
+  // Dec 23, 2026 is a Wednesday, so the venue carries the storytime note.
+  assert.match(out[2].venue, /storytime/);
+  assert.doesNotMatch(out[0].venue, /storytime/);
+  for (const e of out) assert.deepEqual(e.kids, ['jasper', 'gemma']);
+});
+
+test('parseNsnh finds month/day mentions', () => {
+  assert.deepEqual(parseNsnh('Family Playgroup Drop In. January 5th. Sessions December 8 and December 10.'), ['January 5', 'December 8', 'December 10']);
+});
+
+test('parseNvcl finds dated mentions and rolls January forward', () => {
+  assert.deepEqual(
+    parseNvcl('Fri, December 11 Baby Storytime. Mon, January 11 Baby Storytime.', TODAY),
+    ['2026-12-11', '2027-01-11'],
+  );
+});

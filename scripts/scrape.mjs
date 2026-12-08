@@ -24,6 +24,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl } from './parsers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
@@ -36,28 +37,6 @@ try { ruleExceptions = JSON.parse(readFileSync(exceptionsPath, 'utf8')); } catch
 const today = new Date();
 const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
-
-const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const parseMDY = (s) => {
-  const [m, d, y] = s.split('/').map(Number);
-  return new Date(2000 + y, m - 1, d);
-};
-const MONTHS = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
-// Year for a month/day seen on a source page: the current year, unless the
-// date would be more than 45 days in the past, in which case next year.
-function yearFor(monthName, day) {
-  const cand = new Date(today.getFullYear(), MONTHS[monthName], day);
-  const floor = new Date(today);
-  floor.setDate(floor.getDate() - 45);
-  return cand < floor ? today.getFullYear() + 1 : today.getFullYear();
-}
-const stripHtml = (html) => html
-  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
-  .replace(/&#8211;|&#8212;/g, '-').replace(/&#038;/g, '&')
-  .replace(/\s+/g, ' ').trim();
 
 async function fetchText(url, timeoutMs = 20000) {
   const res = await fetch(url, {
@@ -123,10 +102,7 @@ for (const wired of sources.nvrc) {
         const url = `https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=${WIDGET_ID}&classId=${classId}`;
         const { text } = await fetchText(url);
         const plain = stripHtml(text);
-        // Session rows look like: Mon 12/14/26 09:30 AM - 11:30 AM
-        for (const m of plain.matchAll(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2}\/\d{1,2}\/\d{2})\s+(\d{1,2}:\d{2}\s*[AP]M)\s*-\s*(\d{1,2}:\d{2}\s*[AP]M)/g)) {
-          observed.push({ date: iso(parseMDY(m[1])), start: m[2], end: m[3] });
-        }
+        observed.push(...parsePerfectMindRows(plain));
       }
     }
     check.status = 'ok';
@@ -201,88 +177,12 @@ for (const wired of sources.nvrc) {
 
 // ---- Structured parsers for the other providers ----------------------------
 
-// Thrive: the calendar page lists "Events for December 7th 9:30 am - 11:30 am
-// Learning Together Through Play - Morning Maplewood ...". Compare the dated
-// events against the template's standing rules and record exceptions.
-function parseThrive(plain) {
-  const blocks = [];
-  const re = /Events for (January|February|March|April|May|June|July|August|September|October|November|December) (\d+)(?:st|nd|rd|th)\s+/g;
-  let m;
-  const starts = [];
-  while ((m = re.exec(plain))) starts.push({ month: m[1], day: Number(m[2]), idx: m.index + m[0].length });
-  for (let i = 0; i < starts.length; i++) {
-    // slice from this block's start to the next "Events for" marker
-    const nextIdx = plain.indexOf('Events for ', starts[i].idx);
-    const body = plain.slice(starts[i].idx, nextIdx >= 0 ? nextIdx : plain.length);
-    const year = yearFor(starts[i].month, starts[i].day);
-    const ds = `${year}-${String(MONTHS[starts[i].month] + 1).padStart(2, '0')}-${String(starts[i].day).padStart(2, '0')}`;
-    blocks.push({ date: ds, body, empty: /^\s*No Events/.test(body) });
-  }
-  const programs = { pancakes: [], learningTogether: [], babyBasics: [] };
-  for (const b of blocks) {
-    if (b.empty) continue;
-    const entries = [...b.body.matchAll(/(\d{1,2}:\d{2}\s*[ap]m)\s*-\s*(\d{1,2}:\d{2}\s*[ap]m)\s+([^0-9]+?)(?=\d{1,2}:\d{2}\s*[ap]m|$)/gi)]
-      .map((e) => ({ start: e[1].trim(), title: e[3].trim() }));
-    for (const { start, title } of entries) {
-      if (/Pancakes/.test(title)) programs.pancakes.push(b.date);
-      else if (/Learning Together Through Play/.test(title) && /Maplewood/.test(title) && /Morning/.test(title)) programs.learningTogether.push(b.date);
-      // Baby Basics runs twice some Thursdays (morning + afternoon); the
-      // page's standing entry is the 1:00-2:30 afternoon session.
-      else if (/Baby Basics/.test(title) && /Maplewood/.test(title) && (/Afternoon/.test(title) || /^1:00 pm/.test(start))) programs.babyBasics.push(b.date);
-    }
-  }
-  for (const k of Object.keys(programs)) programs[k] = [...new Set(programs[k])].sort();
-  return { blocks, programs };
-}
-
-// Capilano: the Tribe calendar lists "December 7 @ 10:30 am - 12:00 pm" then
-// "# Family Playgroup (Newborn to 5 years)". Merge dated drop-ins.
-function parseCapilano(plain) {
-  const out = [];
-  const re = /(January|February|March|April|May|June|July|August|September|October|November|December) (\d+)\s+@\s+10:30 am - 12:00 pm\s+# (Family Playgroup \(Newborn to 5 years\)|Play & Ask \(Newborn to 30 months\)|Family Playgroup \(Newborn to 30 months\))/g;
-  let m;
-  while ((m = re.exec(plain))) {
-    const year = yearFor(m[1], Number(m[2]));
-    const ds = `${year}-${String(MONTHS[m[1]] + 1).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`;
-    const isWed = new Date(year, MONTHS[m[1]], Number(m[2])).getDay() === 3;
-    if (m[3] === 'Family Playgroup (Newborn to 5 years)') {
-      out.push({ date: ds, title: 'Family Playgroup (newborn–5) — Capilano at Lions Gate', venue: isWed ? 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime' : 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
-    } else if (m[3] === 'Play & Ask (Newborn to 30 months)') {
-      out.push({ date: ds, title: 'Play & Ask (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
-    } else {
-      out.push({ date: ds, title: 'Family Playgroup (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
-    }
-  }
-  return out;
-}
-
-// NSNH: the family-programs page text carries no session dates (they live in
-// the flyer PDF), so this watches for a January schedule and any explicit
-// dated playgroup mentions, and flags the watched Sunshine Song series.
-function parseNsnh(plain) {
-  const found = [];
-  const re = /(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})(?:st|nd|rd|th)?/g;
-  let m;
-  while ((m = re.exec(plain))) found.push(`${m[1]} ${m[2]}`);
-  return found;
-}
-
-// NVCL: best effort — the calendar is a JS app, so look for dated
-// "Baby Storytime" mentions in whatever text the page returns.
-function parseNvcl(plain) {
-  const out = [];
-  const re = /(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g;
-  let m;
-  while ((m = re.exec(plain))) {
-    const year = yearFor(m[1], Number(m[2]));
-    out.push(`${year}-${String(MONTHS[m[1]] + 1).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`);
-  }
-  return [...new Set(out)].sort();
-}
+// Thrive: compare the dated calendar events against the template's standing
+// rules and record exceptions (see parsers.mjs for the page parsing).
 
 const parsers = {
   async thrive(check, plain) {
-    const { blocks, programs } = parseThrive(plain);
+    const { blocks, programs } = parseThrive(plain, today);
     check.parsed = { blocks: blocks.length, coverage: blocks.length ? `${blocks[0].date}..${blocks.at(-1).date}` : null, programs };
     if (!blocks.length) { check.note = 'No date blocks parsed; left unchanged.'; return; }
     const lo = blocks[0].date, hi = blocks.at(-1).date;
@@ -313,7 +213,7 @@ const parsers = {
     }
   },
   async capilano(check, plain) {
-    const found = parseCapilano(plain);
+    const found = parseCapilano(plain, today);
     check.parsed = { datedDropIns: found.length, dates: found.map((f) => f.date) };
     if (!found.length) { check.note = 'No dated drop-ins parsed; kept last verified dates.'; return; }
     let added = 0, removed = 0;
@@ -335,7 +235,7 @@ const parsers = {
     if (january) changes.push('NSNH: "January" now appears on the family-programs page — review whether the January playgroup schedule is posted');
   },
   async nvcl(check, plain) {
-    const dates = parseNvcl(plain);
+    const dates = parseNvcl(plain, today);
     check.parsed = { datedMentions: dates };
     if (!dates.length) { check.note = 'No dated Baby Storytime mentions parsed; Friday rule stands.'; return; }
     // Baby Storytime runs Fridays except Dec 25 and Jan 1.
@@ -369,11 +269,19 @@ for (const page of sources.pages) {
     const plain = contentType.includes('pdf') ? '' : stripHtml(text);
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
-    // the content is identical. PDFs are hashed raw.
-    const hash = createHash('sha256').update(contentType.includes('pdf') ? text : plain).digest('hex');
+    // the content is identical. PDFs are hashed raw. A source with
+    // skipHash (NVDPL's Wix page: its text shifts on every fetch) is not
+    // hashed at all — its RSS parser is the change signal instead.
     check.status = 'ok';
-    check.hash = hash;
-    check.changed = previousChecks[page.id]?.hash !== undefined && previousChecks[page.id].hash !== hash;
+    if (page.skipHash) {
+      check.hash = null;
+      check.changed = false;
+      check.note = 'Hash skipped: page text shifts on every fetch; RSS watch is the change signal.';
+    } else {
+      const hash = createHash('sha256').update(contentType.includes('pdf') ? text : plain).digest('hex');
+      check.hash = hash;
+      check.changed = previousChecks[page.id]?.hash !== undefined && previousChecks[page.id].hash !== hash;
+    }
     check.contentType = contentType;
     check.matches = [];
     for (const kw of page.keywords ?? []) {

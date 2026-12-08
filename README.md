@@ -13,7 +13,9 @@ which redirects to the custom domain)
 A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
 morning at 8:00am Pacific and:
 
-1. Runs `node scripts/scrape.mjs`, which
+1. Runs the parser tests (`node --test "scripts/*.test.mjs"`), so a broken parser fails
+   the run before it can silently drop sessions.
+2. Runs `node scripts/scrape.mjs`, which
    - fetches all 20 wired NVRC sessions and reconciles the weekly session
      dates they list against `data/events.json` (adding/removing `skip`
      dates and updating `only` dates). A class gets a new PerfectMind ID
@@ -33,9 +35,14 @@ morning at 8:00am Pacific and:
 2. Runs `node scripts/build.mjs`, which injects `data/events.json` and
    `data/rule-exceptions.json` into `site/template.html` and writes
    `index.html` at the repo root. The build also stamps the visible
-   "Schedules last checked …" line under the calendar.
-3. Commits any changes to `data/` and `index.html`, pushes, and deploys the
-   result to GitHub Pages.
+   "Schedules last checked …" line under the calendar. `index.html` is a
+   build artifact and is not committed; the workflow uploads the workspace
+   as built.
+3. Commits any changes to `data/`, pushes (rebasing first, so a push that
+   lands on main mid-run does not break it), and deploys the result to
+   GitHub Pages. If the run fails, a second job opens one `scrape-failure`
+   issue (only if none is already open) so the breakage is visible without
+   watching the Actions tab.
 
 ## Sources
 
@@ -51,8 +58,10 @@ Known fetch limits (recorded, not silently skipped):
   records it as blocked and keeps the last verified dates. Its Dec 21–31
   holiday drop-ins were verified against the live calendar (crawled
   Dec 6, 2026) and are in the calendar.
-- NVDPL's December post is a JS-rendered Wix page; the scraper watches its
-  RSS feed for a new post instead (e.g. "January at the Library").
+- NVDPL's December post is a JS-rendered Wix page whose text shifts on
+  every fetch, so the scraper skips hashing it (its `skipHash` flag) and
+  watches its RSS feed for a new post instead (e.g. "January at the
+  Library"). Before this fix the page flagged "changed" on every run.
 - West Vancouver library returns 403 to the scraper.
 
 Standing rules carried over from the original page:
@@ -68,11 +77,15 @@ Standing rules carried over from the original page:
 ## Running it locally
 
 ```sh
+npm test                 # parser tests (node --test "scripts/*.test.mjs")
 node scripts/scrape.mjs   # fetch sources, update data/events.json + data/scraped.json
 node scripts/build.mjs     # rebuild index.html from site/template.html
 ```
 
 Node 20+, no dependencies. Open `index.html` in a browser to preview.
+The parsers live in `scripts/parsers.mjs`, kept free of I/O so the tests can
+import them; `scripts/scrape.mjs` is the daily runner that fetches and writes
+data.
 
 ## Adding a new NVRC session
 
