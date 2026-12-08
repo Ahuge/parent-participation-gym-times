@@ -13,7 +13,7 @@ which redirects to the custom domain)
 A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
 morning at 8:00am Pacific and:
 
-1. Runs the parser tests (`node --test "scripts/*.test.mjs"`), so a broken parser fails
+1. Runs the parser tests (`node --test scripts/*.test.mjs`), so a broken parser fails
    the run before it can silently drop sessions.
 2. Runs `node scripts/scrape.mjs`, which
    - fetches all 20 wired NVRC sessions and reconciles the weekly session
@@ -77,7 +77,7 @@ Standing rules carried over from the original page:
 ## Running it locally
 
 ```sh
-npm test                 # parser tests (node --test "scripts/*.test.mjs")
+npm test                 # parser tests (node --test scripts/*.test.mjs)
 node scripts/scrape.mjs   # fetch sources, update data/events.json + data/scraped.json
 node scripts/build.mjs     # rebuild index.html from site/template.html
 ```
