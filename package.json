@@ -1,1 +1,19 @@
-{"description":"Daily scraper and static site for North Shore parent participation gym times.","engines":{"node":">=20"},"name":"parent-participation-gym-times","private":true,"scripts":{"build":"node scripts/build.mjs","scrape":"node scripts/scrape.mjs","test":"node --test scripts/*.test.mjs","validate":"node scripts/validate-data.mjs"},"type":"module"}
+{
+  "description": "Daily scraper and static site for North Shore parent participation gym times.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "parent-participation-gym-times",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "scrape": "node scripts/scrape.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "lint": "biome lint scripts/ site/app.js"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10"
+  }
+}

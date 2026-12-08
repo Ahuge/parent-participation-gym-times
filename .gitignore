@@ -2,5 +2,9 @@
 # uploads the workspace to Pages, so it is not committed.
 /index.html
 /dist/
+# Per-run scraper logs and the last-checked stamp: written every run, never
+# committed, so a quiet day produces no git diff.
+/data/scraped.json
+/data/last-checked.json
 node_modules/
 .DS_Store

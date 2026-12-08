@@ -53,9 +53,12 @@ html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\
 if (!html.includes('<script src="app.js"></script>')) throw new Error('site/index.html is missing the app.js script');
 html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n</script>`);
 
-// Last: the build date appears in both the HTML comment and the inlined
-// app.js (DATA_UPDATED), so replace it after inlining.
-const updated = events.updated ?? new Date().toISOString().slice(0, 10);
+// The visible "last checked" stamp: the date of the most recent scrape
+// (data/last-checked.json, written by the scraper and never committed), so
+// the page shows today's check even on a quiet day with no data changes.
+// Falls back to the last data change when no scrape has run here.
+const lastChecked = readJsonOrDefault(join(root, 'data', 'last-checked.json'), null);
+const updated = lastChecked?.date ?? events.updated ?? new Date().toISOString().slice(0, 10);
 html = html.replaceAll('__UPDATED__', updated);
 
 mkdirSync(join(root, 'dist'), { recursive: true });

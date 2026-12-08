@@ -69,9 +69,12 @@ export function parsePerfectMindRows(plain) {
 export function parseThrive(plain, today) {
   const blocks = [];
   const re = /Events for (January|February|March|April|May|June|July|August|September|October|November|December) (\d+)(?:st|nd|rd|th)\s+/g;
-  let m;
   const starts = [];
-  while ((m = re.exec(plain))) starts.push({ month: m[1], day: Number(m[2]), idx: m.index + m[0].length });
+  let m = re.exec(plain);
+  while (m) {
+    starts.push({ month: m[1], day: Number(m[2]), idx: m.index + m[0].length });
+    m = re.exec(plain);
+  }
   for (let i = 0; i < starts.length; i++) {
     // slice from this block's start to the next "Events for" marker
     const nextIdx = plain.indexOf('Events for ', starts[i].idx);
@@ -102,18 +105,19 @@ export function parseThrive(plain, today) {
 export function parseCapilano(plain, today) {
   const out = [];
   const re = /(January|February|March|April|May|June|July|August|September|October|November|December) (\d+)\s+@\s+10:30 am - 12:00 pm\s+# (Family Playgroup \(Newborn to 5 years\)|Play & Ask \(Newborn to 30 months\)|Family Playgroup \(Newborn to 30 months\))/g;
-  let m;
-  while ((m = re.exec(plain))) {
-    const year = yearFor(today, m[1], Number(m[2]));
-    const ds = `${year}-${String(MONTHS[m[1]] + 1).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`;
-    const isWed = new Date(year, MONTHS[m[1]], Number(m[2])).getDay() === 3;
-    if (m[3] === 'Family Playgroup (Newborn to 5 years)') {
+  let match = re.exec(plain);
+  while (match) {
+    const year = yearFor(today, match[1], Number(match[2]));
+    const ds = `${year}-${String(MONTHS[match[1]] + 1).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`;
+    const isWed = new Date(year, MONTHS[match[1]], Number(match[2])).getDay() === 3;
+    if (match[3] === 'Family Playgroup (Newborn to 5 years)') {
       out.push({ date: ds, title: 'Family Playgroup (newborn–5) — Capilano at Lions Gate', venue: isWed ? 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime' : 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
-    } else if (m[3] === 'Play & Ask (Newborn to 30 months)') {
+    } else if (match[3] === 'Play & Ask (Newborn to 30 months)') {
       out.push({ date: ds, title: 'Play & Ask (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
     } else {
       out.push({ date: ds, title: 'Family Playgroup (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
     }
+    match = re.exec(plain);
   }
   return out;
 }
@@ -124,8 +128,11 @@ export function parseCapilano(plain, today) {
 export function parseNsnh(plain) {
   const found = [];
   const re = /(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})(?:st|nd|rd|th)?/g;
-  let m;
-  while ((m = re.exec(plain))) found.push(`${m[1]} ${m[2]}`);
+  let m = re.exec(plain);
+  while (m) {
+    found.push(`${m[1]} ${m[2]}`);
+    m = re.exec(plain);
+  }
   return found;
 }
 
@@ -134,10 +141,39 @@ export function parseNsnh(plain) {
 export function parseNvcl(plain, today) {
   const out = [];
   const re = /(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g;
-  let m;
-  while ((m = re.exec(plain))) {
-    const year = yearFor(today, m[1], Number(m[2]));
-    out.push(`${year}-${String(MONTHS[m[1]] + 1).padStart(2, '0')}-${String(Number(m[2])).padStart(2, '0')}`);
+  let match = re.exec(plain);
+  while (match) {
+    const year = yearFor(today, match[1], Number(match[2]));
+    out.push(`${year}-${String(MONTHS[match[1]] + 1).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`);
+    match = re.exec(plain);
   }
   return [...new Set(out)].sort();
 }
+
+// Bounded concurrency: run up to `limit` async jobs at once, keeping
+// results in input order. The scraper uses it to fetch sources in parallel
+// without hammering any one host.
+export function mapWithConcurrency(items, limit, fn) {
+  return new Promise((resolve, reject) => {
+    const results = new Array(items.length);
+    let next = 0, done = 0, failed = false;
+    if (!items.length) return resolve(results);
+    const run = async () => {
+      while (!failed) {
+        const idx = next++;
+        if (idx >= items.length) return;
+        try {
+          results[idx] = await fn(items[idx], idx);
+        } catch (e) {
+          failed = true;
+          reject(e);
+          return;
+        }
+        if (++done === items.length) resolve(results);
+      }
+    };
+    for (let i = 0; i < Math.min(limit, items.length); i++) run();
+  });
+}
+
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

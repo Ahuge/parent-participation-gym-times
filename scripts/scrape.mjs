@@ -22,9 +22,9 @@
 //   are kept. Never fails the workflow on one bad source.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString, mapWithConcurrency, sleep } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -34,30 +34,60 @@ const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
 const sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8'));
 const standingRules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules;
 const ruleById = Object.fromEntries(standingRules.map((r) => [r.id, r]));
+
+// --dry-run prints what would change and writes nothing.
+const DRY_RUN = process.argv.includes('--dry-run');
+function writeJson(path, obj) {
+  const text = `${JSON.stringify(obj, null, 2)}\n`;
+  if (DRY_RUN) { console.log(`[dry-run] would write ${basename(path)}`); return; }
+  writeFileSync(path, text);
+}
 const events = JSON.parse(readFileSync(eventsPath, 'utf8'));
 const ruleExceptions = readJsonOrDefault(exceptionsPath, {});
+// Snapshots for change detection: only files whose content actually changed
+// get rewritten, so a quiet day produces no git diff at all.
+const stripUpdated = (obj) => JSON.stringify(obj, (k, v) => (k === 'updated' ? undefined : v));
+const eventsBefore = stripUpdated(events);
+const exceptionsBefore = JSON.stringify(ruleExceptions);
 
 // "Today" in America/Vancouver, not the machine's local date: GitHub
 // Actions runners run on UTC, so after 5pm Pacific a machine-local date
 // would already be tomorrow there. `today` is that Vancouver date at noon
 // local time, so iso() renders it identically on any machine.
 const todayStr = vancouverDateString();
-const today = new Date(todayStr + 'T12:00:00');
+const today = new Date(`${todayStr}T12:00:00`);
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
 
-async function fetchText(url, timeoutMs = 20000) {
-  const res = await fetch(url, {
-    signal: AbortSignal.timeout(timeoutMs),
-    headers: { 'user-agent': 'parent-participation-gym-times daily scraper (personal family calendar; +https://github.com/Ahuge/parent-participation-gym-times)', accept: 'text/html,application/pdf,*/*' },
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const finalUrl = res.url;
-  if (/google\.com/.test(new URL(finalUrl).hostname)) throw new Error(`blocked: redirected to ${finalUrl}`);
-  const contentType = res.headers.get('content-type') ?? '';
-  const buffer = Buffer.from(await res.arrayBuffer());
-  // PDFs are binary: keep the raw bytes for hashing instead of a lossy
-  // UTF-8 decode. HTML/XML/text decode as UTF-8.
-  return { status: res.status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
+async function fetchText(url, timeoutMs = 20000, retries = 2) {
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { 'user-agent': 'parent-participation-gym-times daily scraper (personal family calendar; +https://github.com/Ahuge/parent-participation-gym-times)', accept: 'text/html,application/pdf,*/*' },
+      });
+      // 429 and 5xx are worth one more try; 403/404 and other client errors
+      // are final (a retry would only repeat the block).
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = new Error(`HTTP ${res.status}`);
+        if (attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
+        throw lastErr;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const finalUrl = res.url;
+      if (/google\.com/.test(new URL(finalUrl).hostname)) throw new Error(`blocked: redirected to ${finalUrl}`);
+      const contentType = res.headers.get('content-type') ?? '';
+      const buffer = Buffer.from(await res.arrayBuffer());
+      // PDFs are binary: keep the raw bytes for hashing instead of a lossy
+      // UTF-8 decode. HTML/XML/text decode as UTF-8.
+      return { status: res.status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
+    } catch (err) {
+      if (err.message.startsWith('blocked:') || /^HTTP [34]/.test(err.message)) throw err;
+      lastErr = err;
+      if (attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
+      throw lastErr;
+    }
+  }
 }
 
 const changes = [];
@@ -86,11 +116,13 @@ function removeSpecial(predicate, why) {
 }
 
 // ---- NVRC: reconcile weekly session dates ---------------------------------
-for (const wired of sources.nvrc) {
+// Each wired session is independent (its own session object), so they run
+// concurrently with a limit of 4; results merge back in registry order.
+async function checkNvrc(wired) {
   const label = `NVRC ${wired.centre} (day ${wired.day}, ${wired.start})`;
   const check = { id: `nvrc-${wired.centre}-${wired.day}-${wired.start}`, name: label, kind: wired.scoutUrl ? 'scout' : 'perfectmind' };
   try {
-    let observed = [];
+    const observed = [];
     if (wired.scoutUrl) {
       check.url = wired.scoutUrl;
       const { text } = await fetchText(wired.scoutUrl);
@@ -120,15 +152,13 @@ for (const wired of sources.nvrc) {
     check.observedDates = [...new Set(observed.map((o) => o.date))].sort();
     if (!observed.length) {
       check.note = 'No session rows parsed; left unchanged.';
-      sourceChecks.push(check);
-      continue;
+      return check;
     }
     const maxObserved = check.observedDates.at(-1);
     const session = events.sessions.find((s) => s.centre === wired.centre && s.day === wired.day && s.start === wired.start);
     if (!session) {
       check.note = 'No matching weekly session in events.json; left unchanged.';
-      sourceChecks.push(check);
-      continue;
+      return check;
     }
     // Expected weekly dates from tomorrow through the latest date the page
     // lists. PerfectMind lists upcoming sessions, so today's session is
@@ -180,8 +210,11 @@ for (const wired of sources.nvrc) {
     check.status = 'error';
     check.error = String(err.message ?? err);
   }
-  sourceChecks.push(check);
+  return check;
 }
+
+const nvrcResults = await mapWithConcurrency(sources.nvrc, 4, checkNvrc);
+sourceChecks.push(...nvrcResults);
 
 // ---- Structured parsers for the other providers ----------------------------
 
@@ -208,8 +241,9 @@ const parsers = {
     for (const rule of rules) {
       const have = new Set(rule.dates);
       const off = [];
-      const startFrom = lo < todayStr ? todayStr : lo;
-      for (let d = new Date(startFrom + 'T12:00:00'); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
+      let startFrom = lo;
+      if (todayStr > startFrom) startFrom = todayStr;
+      for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
         const ds = iso(d);
         if (rule.expected(d) && !have.has(ds)) off.push(ds);
       }
@@ -250,8 +284,9 @@ const parsers = {
     // becomes a rule exception.
     const off = [];
     const lo = dates[0], hi = dates.at(-1);
-    const startFrom = lo < todayStr ? todayStr : lo;
-    for (let d = new Date(startFrom + 'T12:00:00'); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
+    let startFrom = lo;
+    if (todayStr > startFrom) startFrom = todayStr;
+    for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
       const ds = iso(d);
       if (ruleApplies(ruleById.babyStorytime, ds) && !dates.includes(ds)) off.push(ds);
     }
@@ -272,7 +307,10 @@ const parsers = {
 };
 
 // ---- Every other source: fetch, hash, keyword-scan, then parse -------------
-for (const page of sources.pages) {
+// Same concurrency as NVRC. Parsers only mutate their own rule ids or the
+// Capilano special events, and each mutation runs synchronously between
+// awaits, so concurrent pages cannot interleave mid-write.
+async function checkPage(page) {
   const check = { id: page.id, name: page.name, url: page.url, kind: page.parser ? `page+${page.parser}` : 'page' };
   try {
     const { text, buffer, contentType } = await fetchText(page.url);
@@ -307,13 +345,25 @@ for (const page of sources.pages) {
     check.status = 'error';
     check.error = String(err.message ?? err);
   }
-  sourceChecks.push(check);
+  return check;
 }
 
-events.updated = todayStr;
+const pageResults = await mapWithConcurrency(sources.pages, 4, checkPage);
+sourceChecks.push(...pageResults);
+
+// Only rewrite data files whose content actually changed, and only then
+// move the `updated` stamp forward — a quiet day produces no git diff.
 events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
-writeFileSync(eventsPath, JSON.stringify(events, null, 2) + '\n');
-writeFileSync(exceptionsPath, JSON.stringify(ruleExceptions, null, 2) + '\n');
+const eventsChanged = stripUpdated(events) !== eventsBefore;
+if (eventsChanged) {
+  events.updated = todayStr;
+  writeJson(eventsPath, events);
+} else if (DRY_RUN) {
+  console.log('[dry-run] events.json unchanged');
+}
+const exceptionsChanged = JSON.stringify(ruleExceptions) !== exceptionsBefore;
+if (exceptionsChanged) writeJson(exceptionsPath, ruleExceptions);
+else if (DRY_RUN) console.log('[dry-run] rule-exceptions.json unchanged');
 
 const scraped = {
   runAt: new Date().toISOString(),
@@ -321,10 +371,13 @@ const scraped = {
   changes,
   sources: sourceChecks,
 };
-writeFileSync(join(root, 'data', 'scraped.json'), JSON.stringify(scraped, null, 2) + '\n');
+writeJson(join(root, 'data', 'scraped.json'), scraped);
 const byId = {};
-for (const c of sourceChecks) byId[c.id] = { hash: c.hash, status: c.status, checkedAt: scraped.runAt };
-writeFileSync(join(root, 'data', 'source-checks.json'), JSON.stringify({ updated: scraped.runAt, byId }, null, 2) + '\n');
+for (const c of sourceChecks) byId[c.id] = { hash: c.hash, status: c.status };
+writeJson(join(root, 'data', 'source-checks.json'), { byId });
+// The visible "last checked" stamp lives here, not in events.json, so the
+// page can show today's check without a commit on a quiet day.
+writeJson(join(root, 'data', 'last-checked.json'), { date: todayStr });
 
 console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok`);
 for (const c of changes) console.log(' -', c);

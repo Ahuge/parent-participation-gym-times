@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString, mapWithConcurrency, sleep } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -125,6 +125,21 @@ test('readJsonOrDefault falls back only when the file is missing', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('mapWithConcurrency keeps results in input order', async () => {
+  const out = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => {
+    await sleep(5 * (6 - n));
+    return n * 2;
+  });
+  assert.deepEqual(out, [2, 4, 6, 8, 10]);
+});
+
+test('mapWithConcurrency rejects when a job fails', async () => {
+  await assert.rejects(() => mapWithConcurrency([1, 2], 2, async (n) => {
+    if (n === 2) throw new Error('boom');
+    return n;
+  }), /boom/);
 });
 
 test('ruleApplies follows the real standing rules', () => {

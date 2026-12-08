@@ -18,33 +18,61 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches all 20 wired NVRC sessions and reconciles the weekly session
-     dates they list against `data/events.json` (adding/removing `skip`
-     dates and updating `only` dates). A class gets a new PerfectMind ID
-     each term, so `data/sources.json` can list several IDs per session and
-     the scraper merges them. Harry Jerome Toddler & Me is a course with a
-     new ID every week, so it is read from ScoutMySpot's JSON-LD instead.
+   - fetches the 20 wired NVRC sessions (up to 4 at a time) and reconciles
+     the weekly session dates they list against `data/events.json`
+     (adding/removing `skip` dates and updating `only` dates). A class gets
+     a new PerfectMind ID each term, so `data/sources.json` can list several
+     IDs per session and the scraper merges them. Harry Jerome Toddler & Me
+     is a course with a new ID every week, so it is read from ScoutMySpot's
+     JSON-LD instead. Fetches retry twice on network errors and HTTP
+     429/5xx; 403/404 and blocks are final.
    - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
-     `data/rule-exceptions.json`, which the template applies at render.
+     `data/rule-exceptions.json`, which the page applies at render.
      (First catch, Dec 7, 2026: the Thrive calendar has no Learning
      Together at Maplewood on Thu Dec 10 or Thu Dec 17, and no Baby Basics
      on Dec 17, even though the standing rules said otherwise.)
    - fetches every other source page, hashes its visible text, and records
-     changes in `data/scraped.json` for review. It never invents event dates
-     from a page it cannot parse.
-2. Runs `node scripts/build.mjs`, which injects `data/events.json` and
-   `data/rule-exceptions.json` into `site/template.html` and writes
-   `index.html` at the repo root. The build also stamps the visible
-   "Schedules last checked …" line under the calendar. `index.html` is a
-   build artifact and is not committed; the workflow uploads the workspace
-   as built.
-3. Commits any changes to `data/`, pushes (rebasing first, so a push that
+     changes in the run log. It never invents event dates from a page it
+     cannot parse.
+   - Only rewrites a data file when its content actually changed, so a
+     quiet day produces no git diff. The per-run log
+     (`data/scraped.json`) and the last-checked stamp
+     (`data/last-checked.json`) are never committed.
+3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
+   `data/rule-exceptions.json`, `data/standing-rules.json` and
+   `data/highlights.json` into `site/app.js`, inlines `site/styles.css`
+   and `site/app.js` into `site/index.html`, and writes one
+   self-contained `dist/index.html` (plus `index.html` at the repo root
+   for local preview). The build stamps the visible "Schedules last
+   checked …" line from `data/last-checked.json`, so it shows the most
+   recent check even on a day with no data changes. Neither output is
+   committed; the workflow uploads `dist/` only.
+4. Commits any changes to `data/`, pushes (rebasing first, so a push that
    lands on main mid-run does not break it), and deploys the result to
    GitHub Pages. If the run fails, a second job opens one `scrape-failure`
    issue (only if none is already open) so the breakage is visible without
    watching the Actions tab.
+
+## Layout
+
+- `site/index.html` — the page shell (markup only).
+- `site/styles.css` — all styling, including the dark-mode custom properties.
+- `site/app.js` — all page logic: calendar, day timeline, picks, holidays
+  and sign-ups (rendered from `data/highlights.json`), source tabs.
+- `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
+- `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
+  the tests without network or filesystem side effects).
+- `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
+  and inlined into the page by the build.
+- `scripts/validate-data.mjs` — data integrity checks; also run by the build.
+- `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
+  (only a missing file falls back to a default).
+- `data/standing-rules.json` — the standing weekly rules (StrongStart,
+  Thrive, library baby sessions, Parkgate) used by both scraper and page.
+- `data/highlights.json` — the seasonal holiday list and sign-up cards,
+  with `expiresAfter` dates so stale items hide themselves.
 
 ## Sources
 
@@ -81,11 +109,14 @@ Standing rules carried over from the original page:
 ```sh
 npm test                 # parser tests (node --test scripts/*.test.mjs)
 npm run validate         # data integrity checks for data/*.json
-node scripts/scrape.mjs   # fetch sources, update data/events.json + data/scraped.json
-node scripts/build.mjs     # rebuild index.html from site/template.html
+npm run lint             # Biome lint for scripts/ and site/app.js
+node scripts/scrape.mjs   # fetch sources, update data/*.json (quiet days: no diff)
+node scripts/scrape.mjs --dry-run  # report what would change, write nothing
+node scripts/build.mjs     # rebuild dist/index.html (+ index.html for preview)
 ```
 
-Node 20+, no dependencies. Open `index.html` in a browser to preview.
+Node 20+, no runtime dependencies (Biome is a devDependency for linting).
+Open `dist/index.html` (or the root `index.html`) in a browser to preview.
 The parsers live in `scripts/parsers.mjs`, kept free of I/O so the tests can
 import them; `scripts/scrape.mjs` is the daily runner that fetches and writes
 data. Dates are computed in America/Vancouver (the scraper runs on UTC

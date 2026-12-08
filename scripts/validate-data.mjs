@@ -93,7 +93,7 @@ export function validateData(root) {
     checkTime(where, r.start, r.end);
     if (!Array.isArray(r.kids) || r.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
     if (!KNOWN_SOURCES.has(r.source)) err(where, `unknown source ${JSON.stringify(r.source)}`);
-    if (r.daysOfWeek && r.daysOfWeek.some((d) => typeof d !== 'number' || d < 0 || d > 6)) err(where, 'daysOfWeek must be 0-6');
+    if (r.daysOfWeek?.some((d) => typeof d !== 'number' || d < 0 || d > 6)) err(where, 'daysOfWeek must be 0-6');
     checkDates(where, r.dates);
     checkDates(where, r.excludeDates);
     for (const range of r.excludeRanges ?? []) {
@@ -146,7 +146,7 @@ export function validateData(root) {
     const raw = readFileSync(join(root, 'data', f), 'utf8');
     let parsed;
     try { parsed = JSON.parse(raw); } catch { continue; } // unreadable already reported above
-    if (raw !== JSON.stringify(parsed, null, 2) + '\n') err(`data/${f}`, 'not 2-space pretty-printed; run the formatter');
+    if (raw !== `${JSON.stringify(parsed, null, 2)}\n`) err(`data/${f}`, 'not 2-space pretty-printed; run the formatter');
   }
 
   return { errors, warnings };

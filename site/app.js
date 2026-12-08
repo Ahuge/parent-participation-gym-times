@@ -8,14 +8,14 @@ const SESSIONS = /*__SESSIONS__*/[];
    (data/rule-exceptions.json). Keyed by program: pancakes, learningTogether,
    babyBasics, babyStorytime. */
 const RULE_EXCEPTIONS = /*__RULE_EXCEPTIONS__*/{};
-function ruleOff(id, ds){ const e=RULE_EXCEPTIONS[id]; return !!(e && e.off && e.off.indexOf(ds)>-1); }
+function ruleOff(id, ds){ const e=RULE_EXCEPTIONS[id]; return !!(e?.off && e.off.indexOf(ds)>-1); }
 /* Date the data was last checked, injected by the build (data/events.json). */
 const DATA_UPDATED = "__UPDATED__";
 /* Effective end time for a weekly session on a date, or null when it doesn't run that day. */
 function sessionEndOn(s, ds){
   if(s.only && s.only.indexOf(ds)===-1) return null;
   if(s.skip && s.skip.indexOf(ds)>-1) return null;
-  return (s.endOverrides && s.endOverrides[ds]) || s.end;
+  return (s.endOverrides?.[ds]) || s.end;
 }
 /* Source pages behind each day-view item's title link. Gym sessions link to
    NVRC's own program page for that exact session where NVRC publishes one;
@@ -23,7 +23,7 @@ function sessionEndOn(s, ds){
    one of these sessions by centre, day and time. */
 const GYM_URLS = /*__GYM_URLS__*/{};
 const GYM_FALLBACK_URL="https://momiga.com/toddler-activities-north-vancouver/";
-function gymUrl(s){ return GYM_URLS[s.centre+"|"+s.day+"|"+s.start] || GYM_FALLBACK_URL; }
+function gymUrl(s){ return GYM_URLS[`${s.centre}|${s.day}|${s.start}`] || GYM_FALLBACK_URL; }
 const SWIM_URL="https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/";
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -80,7 +80,7 @@ function sourceMatch(source){
   return list.includes(activeSource);
 }
 const SOURCE_HINTS = {
-  all: '<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources" style="font-weight:800;text-decoration:underline;text-underline-offset:2px">About the sources</a> at the bottom for what each one is.',
+  all: '<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources">About the sources</a> at the bottom for what each one is.',
   nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
   sd44: '<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.',
   thrive: '<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.',
@@ -103,11 +103,13 @@ function applyKidFilterToPage(){
   if(hint) hint.innerHTML = FILTER_HINTS[activeFilter] || FILTER_HINTS.both;
   document.querySelectorAll("[data-kid-filter]").forEach(b=>{
     b.classList.toggle("active", b.getAttribute("data-kid-filter")===activeFilter);
+    b.setAttribute("aria-pressed", b.getAttribute("data-kid-filter")===activeFilter ? "true" : "false");
   });
   const shint=document.getElementById("sourceHint");
   if(shint) shint.innerHTML = SOURCE_HINTS[activeSource] || SOURCE_HINTS.all;
   document.querySelectorAll("[data-source-filter]").forEach(b=>{
     b.classList.toggle("active", b.getAttribute("data-source-filter")===activeSource);
+    b.setAttribute("aria-pressed", b.getAttribute("data-source-filter")===activeSource ? "true" : "false");
   });
   // Up Next card is an NVRC gym session — hide it when the source filter excludes NVRC
   const nc=document.getElementById("nextCard");
@@ -176,7 +178,7 @@ function renderUpNext(){
     // widget
     document.getElementById("wCentre").textContent = next.centre;
     document.getElementById("wTime").textContent = `${DAY_SHORT[next.date.getDay()]} ${fmtRange(next)}`;
-    document.getElementById("wWhen").textContent = relativeLabel(next, now) + ` • ${MONTHS[next.date.getMonth()]} ${next.date.getDate()}`;
+    document.getElementById("wWhen").textContent = `${relativeLabel(next, now)} • ${MONTHS[next.date.getMonth()]} ${next.date.getDate()}`;
   }
   // Widget list next 3
   const wList=document.getElementById("wList");
@@ -186,16 +188,18 @@ function renderUpNext(){
   document.querySelectorAll("[data-kid-filter]").forEach(b=>{
     if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeFilter=b.getAttribute("data-kid-filter"); render();}; }
     b.classList.toggle("active", b.getAttribute("data-kid-filter")===activeFilter);
+    b.setAttribute("aria-pressed", b.getAttribute("data-kid-filter")===activeFilter ? "true" : "false");
   });
   document.querySelectorAll("[data-source-filter]").forEach(b=>{
     if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeSource=b.getAttribute("data-source-filter"); render();}; }
     b.classList.toggle("active", b.getAttribute("data-source-filter")===activeSource);
+    b.setAttribute("aria-pressed", b.getAttribute("data-source-filter")===activeSource ? "true" : "false");
   });
 
 }
 /* ===== CALENDAR + PICKS (browser-local) ===== */
 const MONTHS_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
-function dateStrOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dateStrOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
@@ -212,7 +216,7 @@ const HIGHLIGHTS = /*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null }
 
 const EVENT_REGISTRY={};
 function registerEvent(ev){
-  const id=ev.id || (slugify(ev.kind||"event")+"-"+ev.dateStr+"-"+slugify(ev.title)+"-"+(ev.start||""));
+  const id=ev.id || (`${slugify(ev.kind||"event")}-${ev.dateStr}-${slugify(ev.title)}-${ev.start||""}`);
   const full={...ev, id, timeLabel: ev.timeLabel || (ev.start? fmtRange(ev):"")};
   EVENT_REGISTRY[id]=full;
   return full;
@@ -249,15 +253,24 @@ function getEventsForDate(date){
       out.push({dateStr:ds, title:rule.title, venue:rule.venue, start:rule.start, end:rule.end, timeLabel:rule.timeLabel, kids:rule.kids, kind:rule.kind, source:rule.source, url:rule.url});
     }
   }
-  SPECIAL_EVENTS.filter(e=>e.date===ds).forEach(e=>out.push({dateStr:ds, title:e.title, venue:e.venue, start:e.start, end:e.end, kids:e.kids, kind:e.kind, source:e.source||"other", url:SPECIAL_URLS[e.title]||""}));
+  for (const e of SPECIAL_EVENTS.filter((e) => e.date === ds)) {
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, kids: e.kids, kind: e.kind, source: e.source || 'other', url: SPECIAL_URLS[e.title] || '' });
+  }
   return out.map(registerEvent).sort((a,b)=>(a.start||"99").localeCompare(b.start||"99"));
 }
 
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
-try{ const raw=localStorage.getItem(PICKS_KEY); if(raw) picks=JSON.parse(raw)||[]; }catch(e){ picks=[]; }
-function savePicks(){ try{ localStorage.setItem(PICKS_KEY, JSON.stringify(picks)); }catch(e){} }
+let planStatusPending = null, planStatusTimer = null;
+function showPlanStatus(msg){
+  const el=document.getElementById("planStatus"); if(!el) return;
+  el.textContent = msg; el.classList.remove("hidden");
+  clearTimeout(planStatusTimer);
+  planStatusTimer = setTimeout(()=>{ el.classList.add("hidden"); el.textContent=""; }, 6000);
+}
+try{ const raw=localStorage.getItem(PICKS_KEY); if(raw) picks=JSON.parse(raw)||[]; }catch(_e){ picks=[]; planStatusPending="Couldn't read saved picks — starting with an empty plan."; }
+function savePicks(){ try{ localStorage.setItem(PICKS_KEY, JSON.stringify(picks)); }catch(_e){ showPlanStatus("Couldn't save your picks — this browser is blocking storage, so they won't survive a reload."); } }
 function isPicked(id){ return picks.some(p=>p.id===id); }
 function togglePick(id){
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
@@ -275,7 +288,7 @@ let tlWindow=null;
 
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
-  title.textContent=MONTHS_FULL[calCursor.m]+" "+calCursor.y;
+  title.textContent=`${MONTHS_FULL[calCursor.m]} ${calCursor.y}`;
   const grid=document.getElementById("calGrid");
   const first=new Date(calCursor.y, calCursor.m, 1);
   const startDate=new Date(first); startDate.setDate(1-first.getDay());
@@ -361,10 +374,10 @@ function renderDayDetail(){
   let grid="";
   for(let h=startHour; h<endHour; h++){
     const top=(h-startHour)*HOUR_PX;
-    grid+=`<div class="tl-hour" style="top:${top}px"><span class="tl-hour-label">${fmtTime(String(h).padStart(2,"0")+":00")}</span></div>`;
+    grid+=`<div class="tl-hour" style="top:${top}px"><span class="tl-hour-label">${fmtTime(`${String(h).padStart(2,"0")}:00`)}</span></div>`;
     grid+=`<div class="tl-hour-half" style="top:${top+HOUR_PX/2}px"></div>`;
   }
-  grid+=`<div class="tl-hour" style="top:${totalMin/60*HOUR_PX}px"><span class="tl-hour-label">${fmtTime(String(endHour).padStart(2,"0")+":00")}</span></div>`;
+  grid+=`<div class="tl-hour" style="top:${totalMin/60*HOUR_PX}px"><span class="tl-hour-label">${fmtTime(`${String(endHour).padStart(2,"0")}:00`)}</span></div>`;
 
   // "Now" line when the selected day is today
   const now=new Date();
@@ -398,27 +411,31 @@ function renderDayDetail(){
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?" • "+SOURCE_LABELS[e.source]:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><h3>${label}</h3><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
     <p class="day-detail-note">Hour by hour, like a day view in Google Calendar — each block's height is how long it runs, and things that overlap sit side by side instead of hiding each other. Tap a block's <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.</p>
     <div class="tl-scroll"><div class="tl-body" style="height:${totalMin/60*HOUR_PX}px">${grid}${nowLine}${blocks}</div></div>
-    <h4 style="font-family:'Fraunces',serif;font-size:18px;margin:20px 0 10px">Same day, as a list</h4>
+    <h4 class="tl-section-title">Same day, as a list</h4>
     <div>${listRows}</div>`;
 }
 function renderPlan(){
   const list=document.getElementById("planList"), count=document.getElementById("planCount"); if(!list||!count) return;
-  count.textContent=picks.length+" picked";
+  count.textContent=`${picks.length} picked`;
   if(!picks.length){
     list.innerHTML=`<p class="plan-empty">Nothing picked yet. Open a day in the calendar above and tap <strong>+ Pick</strong> on its timeline, and everything you choose will show up here as your menu — in date order, grouped by day.</p>`;
     return;
   }
-  const groups={}; picks.forEach(p=>{ (groups[p.dateStr]=groups[p.dateStr]||[]).push(p); });
+  const groups={};
+  for (const p of picks) {
+    if (!groups[p.dateStr]) groups[p.dateStr] = [];
+    groups[p.dateStr].push(p);
+  }
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?escapeHtml(p.kind)+" • ":""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -434,7 +451,7 @@ function renderPlan(){
     if(!picks.length) return;
     const lines=["Our plan — Parent Participation & family activities",""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push("    "+p.url); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); });
     const blob=new Blob([lines.join("\n")],{type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -450,7 +467,7 @@ function renderPlan(){
   if(im && imFile){
     im.onclick=()=>imFile.click();
     imFile.onchange=()=>{
-      const f=imFile.files && imFile.files[0]; if(!f) return;
+      const f=imFile.files?.[0]; if(!f) return;
       const r=new FileReader();
       r.onload=()=>{
         try{
@@ -461,7 +478,7 @@ function renderPlan(){
             // Validate shape before trusting anything from the file: ids and
             // titles must be strings, dates must be real YYYY-MM-DD dates,
             // and urls must be http(s) — anything else is dropped.
-            const okDate = typeof p.dateStr==="string" && /^\d{4}-\d{2}-\d{2}$/.test(p.dateStr) && !isNaN(parseDateStr(p.dateStr));
+            const okDate = typeof p.dateStr==="string" && /^\d{4}-\d{2}-\d{2}$/.test(p.dateStr) && !Number.isNaN(parseDateStr(p.dateStr));
             const url = safeUrl(p.url);
             if(p && typeof p.id==="string" && okDate && typeof p.title==="string" && !isPicked(p.id)){
               picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:typeof p.venue==="string"?p.venue:"", timeLabel:typeof p.timeLabel==="string"?p.timeLabel:"", kids:Array.isArray(p.kids)?p.kids.filter(k=>k==="jasper"||k==="gemma"):[], kind:typeof p.kind==="string"?p.kind:"", source:typeof p.source==="string"?p.source:"", url});
@@ -470,8 +487,9 @@ function renderPlan(){
           });
           picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
           savePicks(); render();
-          if(added===0) alert("No new picks in that file — they are already in your plan.");
-        }catch(e){ alert("Could not read that picks file. Export picks from the other page and try the .json it downloads."); }
+          if(added===0) showPlanStatus("No new picks in that file — they are already in your plan.");
+          else showPlanStatus(`Imported ${added} pick${added===1?"":"s"}.`);
+        }catch(_e){ showPlanStatus("Could not read that picks file. Export picks from the other page and try the .json it downloads."); }
         imFile.value="";
       };
       r.readAsText(f);
@@ -496,15 +514,24 @@ function renderPlan(){
 })();
 /* Sources tabs (bottom section) */
 (function wireSourceTabs(){
-  const tabs=document.querySelectorAll("[data-src-tab]");
+  const tabs=[...document.querySelectorAll("[data-src-tab]")];
   if(!tabs.length) return;
-  tabs.forEach(tab=>{
-    tab.onclick=()=>{
-      const key=tab.getAttribute("data-src-tab");
-      tabs.forEach(x=>{ const on=x===tab; x.classList.toggle("active",on); x.setAttribute("aria-selected", on?"true":"false"); });
-      document.querySelectorAll("[data-src-panel]").forEach(panel=>{
-        panel.classList.toggle("hidden", panel.getAttribute("data-src-panel")!==key);
-      });
+  const activate=(tab)=>{
+    const key=tab.getAttribute("data-src-tab");
+    tabs.forEach(x=>{ const on=x===tab; x.classList.toggle("active",on); x.setAttribute("aria-selected", on?"true":"false"); });
+    document.querySelectorAll("[data-src-panel]").forEach(panel=>{
+      panel.classList.toggle("hidden", panel.getAttribute("data-src-panel")!==key);
+    });
+  };
+  tabs.forEach((tab, i)=>{
+    tab.onclick=()=>activate(tab);
+    // Arrow keys move between tabs and activate the new one.
+    tab.onkeydown=(e)=>{
+      if(e.key!=="ArrowRight" && e.key!=="ArrowLeft") return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key==="ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      activate(next);
     };
   });
 })();
@@ -521,6 +548,7 @@ function render(){
   renderHolidays();
   renderSignups();
   document.querySelectorAll('[data-age]').forEach((el) => { el.textContent = ageLabel(el.getAttribute('data-age')); });
+  if (planStatusPending) { showPlanStatus(planStatusPending); planStatusPending = null; }
 }
 
 /* Seasonal highlights and sign-up cards, from data/highlights.json.
