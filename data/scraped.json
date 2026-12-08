@@ -1,10 +1,7 @@
 {
-  "runAt": "2026-12-08T01:02:21.989Z",
-  "runDate": "2026-12-07",
-  "changes": [
-    "Source changed: NVCL Baby Storytime (https://www.nvcl.ca/events/baby-storytime-305)",
-    "Source changed: United Strangers events (paused) (https://www.unitedstrangerscoffee.com/events-happenings)"
-  ],
+  "runAt": "2026-12-08T01:05:44.822Z",
+  "runDate": "2026-12-08",
+  "changes": [],
   "sources": [
     {
       "id": "nvrc-Lynn Creek-0-08:00",
@@ -413,7 +410,7 @@
       "kind": "page+nvcl",
       "status": "ok",
       "hash": "4865d96554592ee3d9b79fa7c72528c055bc840e6e050787908e395edd9d7bde",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html; charset=UTF-8",
       "matches": [
         "corate a winter ornament Friday, Dec 11 10:15 am - 10:45 am Baby storytime 11:15 am - 11:45 am Baby storytime 1:00 pm - 2:30 pm English Corner (virtual) — December 2026 3:00 pm - 6:00 pm Teen op"
@@ -428,8 +425,11 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "error",
-      "error": "fetch failed"
+      "status": "ok",
+      "hash": "7ba631812798df75fb905edc1d2993c9b5518106b87ebe70a443e83c4eb8e04b",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": []
     },
     {
       "id": "nsnh-family",
@@ -486,7 +486,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
-      "changed": true,
+      "changed": false,
       "contentType": "text/html;charset=utf-8",
       "matches": [
         "a break in December and will return Sunday January 21 2027 parenthood meetup Tuesdays at 10am The Parenthood Meetup is a space for parents to come, bring their littles, have a coffee and be",
