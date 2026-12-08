@@ -1,0 +1,113 @@
+// Data integrity checks for data/*.json. Run: node scripts/validate-data.mjs
+// (or: npm run validate). build.mjs runs it before building, and CI runs it
+// on every push. Errors exit non-zero; warnings are printed but pass.
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const KNOWN_SOURCES = new Set(['nvrc', 'sd44', 'thrive', 'parkgate', 'libraries', 'nsnh', 'capilano', 'other']);
+
+function isRealDate(s) {
+  if (!DATE_RE.test(s)) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
+export function validateData(root) {
+  const errors = [];
+  const warnings = [];
+  const err = (where, msg) => errors.push(`${where}: ${msg}`);
+  const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+
+  let sources, events, exceptions = {};
+  try { sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8')); }
+  catch (e) { err('data/sources.json', `unreadable: ${e.message}`); return { errors, warnings }; }
+  try { events = JSON.parse(readFileSync(join(root, 'data', 'events.json'), 'utf8')); }
+  catch (e) { err('data/events.json', `unreadable: ${e.message}`); return { errors, warnings }; }
+  try { exceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); }
+  catch (e) { if (e.code !== 'ENOENT') err('data/rule-exceptions.json', `unreadable: ${e.message}`); }
+
+  // NVRC registry and sessions must match by (centre, day, start).
+  const key = (s) => `${s.centre}|${s.day}|${s.start}`;
+  const sessionKeys = new Set((events.sessions ?? []).map(key));
+  for (const [i, w] of (sources.nvrc ?? []).entries()) {
+    if (!sessionKeys.has(key(w))) err(`data/sources.json nvrc[${i}]`, `no matching session in events.json for ${w.centre} day ${w.day} ${w.start}`);
+  }
+  const wiredKeys = new Set((sources.nvrc ?? []).map(key));
+  for (const [i, s] of (events.sessions ?? []).entries()) {
+    if (!wiredKeys.has(key(s))) err(`data/events.json sessions[${i}]`, `no wired source in sources.json for ${s.centre} day ${s.day} ${s.start}`);
+  }
+
+  const checkTime = (where, start, end) => {
+    if (start !== undefined && !TIME_RE.test(start)) err(where, `bad start time ${JSON.stringify(start)}`);
+    if (end !== undefined && !TIME_RE.test(end)) err(where, `bad end time ${JSON.stringify(end)}`);
+    if (TIME_RE.test(start ?? '') && TIME_RE.test(end ?? '') && start >= end) err(where, `start ${start} is not before end ${end}`);
+  };
+  const checkDates = (where, dates) => {
+    for (const ds of dates ?? []) if (!isRealDate(ds)) err(where, `bad date ${JSON.stringify(ds)}`);
+  };
+
+  for (const [i, s] of (events.sessions ?? []).entries()) {
+    const where = `data/events.json sessions[${i}] (${s.centre ?? '?'})`;
+    checkTime(where, s.start, s.end);
+    checkDates(where, s.skip);
+    checkDates(where, s.only);
+    for (const [ds, end] of Object.entries(s.endOverrides ?? {})) {
+      if (!isRealDate(ds)) err(where, `bad endOverrides date ${JSON.stringify(ds)}`);
+      if (!TIME_RE.test(end)) err(where, `bad endOverrides time ${JSON.stringify(end)} for ${ds}`);
+    }
+    if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    if (!s.centre || typeof s.day !== 'number' || s.day < 0 || s.day > 6) err(where, 'missing/invalid centre or day');
+  }
+  for (const [i, s] of (events.swimSessions ?? []).entries()) {
+    const where = `data/events.json swimSessions[${i}] (${s.label ?? '?'})`;
+    checkTime(where, s.start, s.end);
+    if (typeof s.day !== 'number' || s.day < 0 || s.day > 6) err(where, 'missing/invalid day');
+  }
+  for (const [i, e] of (events.specialEvents ?? []).entries()) {
+    const where = `data/events.json specialEvents[${i}] (${e.title ?? '?'})`;
+    if (!isRealDate(e.date)) err(where, `bad date ${JSON.stringify(e.date)}`);
+    checkTime(where, e.start, e.end);
+    if (!KNOWN_SOURCES.has(e.source)) err(where, `unknown source ${JSON.stringify(e.source)}`);
+    if (!Array.isArray(e.kids) || e.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+  }
+  for (const [id, ex] of Object.entries(exceptions)) {
+    checkDates(`data/rule-exceptions.json ${id}`, ex.off);
+    if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
+  }
+
+  // Warnings, not errors: sessions without a source page fall back to momiga.
+  // gymUrls is keyed "centre|day|start".
+  for (const s of events.sessions ?? []) {
+    if (!events.gymUrls?.[`${s.centre}|${s.day}|${s.start}`]) warn(`data/events.json sessions (${s.centre} day ${s.day} ${s.start})`, 'no entry in gymUrls; page falls back to momiga.com');
+  }
+  for (const e of events.specialEvents ?? []) {
+    if (!events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+  }
+
+  // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).
+  for (const f of readdirSync(join(root, 'data')).filter((n) => n.endsWith('.json'))) {
+    const raw = readFileSync(join(root, 'data', f), 'utf8');
+    let parsed;
+    try { parsed = JSON.parse(raw); } catch { continue; } // unreadable already reported above
+    if (raw !== JSON.stringify(parsed, null, 2) + '\n') err(`data/${f}`, 'not 2-space pretty-printed; run the formatter');
+  }
+
+  return { errors, warnings };
+}
+
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain) {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const { errors, warnings } = validateData(root);
+  for (const w of warnings) console.log(`warning: ${w}`);
+  if (errors.length) {
+    for (const e of errors) console.error(`error: ${e}`);
+    console.error(`${errors.length} error(s), ${warnings.length} warning(s)`);
+    process.exit(1);
+  }
+  console.log(`Data OK (${warnings.length} warning(s))`);
+}

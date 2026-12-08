@@ -775,6 +775,15 @@ const PARKGATE_GUIDE_URL="https://parkgatesociety.ca/wp-content/uploads/2026/09/
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// Event fields come from scraped data and from imported pick files, so
+// nothing dynamic goes into innerHTML or an href unescaped. FILTER_HINTS /
+// SOURCE_HINTS above are author-written static HTML and stay as they are.
+function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function safeUrl(u){
+  if(!u || typeof u!=="string") return "";
+  try{ const p=new URL(u); return (p.protocol==="http:"||p.protocol==="https:") ? u : ""; }
+  catch{ return ""; }
+}
 
 let activeFilter = "both"; // "jasper" | "gemma" | "both" (both = show everything for either child)
 function kidMatch(kids){
@@ -809,7 +818,7 @@ const SOURCE_HINTS = {
   parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
   libraries: '<strong>Libraries only</strong> — NVDPL, City Library and West Van library times: Babytime, Baby Social, Baby Storytime, storytimes and library Mother Goose sign-ups.',
   nsnh: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In at John Braithwaite (Dec 8 &amp; 10), the Easter Bunny Breakfast (Mar 13, 2027), and Sunshine Song &amp; Play Time as a watched item in Sign-ups (fall series ended Nov 16, January not posted).',
-  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7–17): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
+  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7–31, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
 };
 function applyKidFilterToPage(){
   const seen=new Set();
@@ -903,7 +912,7 @@ function render(){
   }
   // Widget list next 3
   const wList=document.getElementById("wList");
-  wList.innerHTML = upcomingAll.slice(1,3).map(s=>`<div><span>${DAY_SHORT[s.date.getDay()]} • ${s.centre}</span><span>${fmtTime(s.start)}</span></div>`).join("");
+  wList.innerHTML = upcomingAll.slice(1,3).map(s=>`<div><span>${DAY_SHORT[s.date.getDay()]} • ${escapeHtml(s.centre)}</span><span>${fmtTime(s.start)}</span></div>`).join("");
 
   // Chips (static in HTML) — wire clicks once
   document.querySelectorAll("[data-kid-filter]").forEach(b=>{
@@ -1048,7 +1057,7 @@ function renderCalendar(){
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     html+=`<button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" aria-label="${DAY_NAMES[d.getDay()]} ${MONTHS_FULL[d.getMonth()]} ${d.getDate()} — ${evs.length} activities">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">${pickedCount} picked</span>`:""}
-      ${evs.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${e.title.split(" — ")[0]}</span>`).join("")}
+      ${evs.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
       ${evs.length>2?`<span class="cal-more">+${evs.length-2} more</span>`:""}
       ${evs.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
     </button>`;
@@ -1141,20 +1150,22 @@ function renderDayDetail(){
     const widthPct=100/e.cols, leftPct=e.col*widthPct;
     const picked=isPicked(e.id);
     const showVenue = dur>=75 && e.cols<=2;
+    const safe = safeUrl(e.url);
     return `<article class="tl-ev ${tlKindClass(e.kind)} ${picked?'picked':''} ${dur<45?'short':''}" style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
       <div class="tl-ev-main">
-        <span class="tl-ev-time">${e.timeLabel || fmtRange(e)}</span>
-        ${e.url?`<a class="tl-ev-title" href="${e.url}" target="_blank" rel="noopener" title="Open the page about this activity">${e.title} ↗</a>`:`<span class="tl-ev-title">${e.title}</span>`}
-        ${showVenue?`<span class="tl-ev-venue">${e.kind} • ${e.venue}</span>`:`<span class="tl-ev-venue">${e.kind}</span>`}
+        <span class="tl-ev-time">${escapeHtml(e.timeLabel || fmtRange(e))}</span>
+        ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="Open the page about this activity">${escapeHtml(e.title)} ↗</a>`:`<span class="tl-ev-title">${escapeHtml(e.title)}</span>`}
+        ${showVenue?`<span class="tl-ev-venue">${escapeHtml(e.kind)} • ${escapeHtml(e.venue)}</span>`:`<span class="tl-ev-venue">${escapeHtml(e.kind)}</span>`}
       </div>
-      <button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${e.id}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${e.title}">${picked?'✓':'+ Pick'}</button>
+      <button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓':'+ Pick'}</button>
     </article>`;
   }).join("");
 
   // Same items again as a plain chronological list under the timeline
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${e.url?`<a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>`:e.title} ${kidTagHTML(e.kids)}</strong><span>${e.kind}${e.source&&SOURCE_LABELS[e.source]?" • "+SOURCE_LABELS[e.source]:""} • ${e.timeLabel||fmtRange(e)} • ${e.venue}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${e.id}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${e.title}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    const safe = safeUrl(e.url);
+    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?" • "+SOURCE_LABELS[e.source]:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><h3>${label}</h3><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
@@ -1165,7 +1176,7 @@ function renderDayDetail(){
 }
 function renderPlan(){
   const list=document.getElementById("planList"), count=document.getElementById("planCount"); if(!list||!count) return;
-  count.textContent=picks.length+(picks.length===1?" picked":" picked");
+  count.textContent=picks.length+" picked";
   if(!picks.length){
     list.innerHTML=`<p class="plan-empty">Nothing picked yet. Open a day in the calendar above and tap <strong>+ Pick</strong> on its timeline, and everything you choose will show up here as your menu — in date order, grouped by day.</p>`;
     return;
@@ -1174,7 +1185,7 @@ function renderPlan(){
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>`<div class="plan-item"><div class="up-info"><strong>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>`:p.title} ${kidTagHTML(p.kids)}</strong><span>${p.kind?p.kind+" • ":""}${p.timeLabel||""} • ${p.venue}</span></div><button type="button" class="remove-btn" data-remove-id="${p.id}" aria-label="Remove ${p.title}">✕</button></div>`).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?escapeHtml(p.kind)+" • ":""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -1214,8 +1225,13 @@ function renderPlan(){
           if(!Array.isArray(data)) throw new Error("not a list");
           let added=0;
           data.forEach(p=>{
-            if(p && typeof p.id==="string" && typeof p.dateStr==="string" && typeof p.title==="string" && !isPicked(p.id)){
-              picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:p.venue||"", timeLabel:p.timeLabel||"", kids:Array.isArray(p.kids)?p.kids:[], kind:p.kind||"", source:p.source||"", url:p.url||""});
+            // Validate shape before trusting anything from the file: ids and
+            // titles must be strings, dates must be real YYYY-MM-DD dates,
+            // and urls must be http(s) — anything else is dropped.
+            const okDate = typeof p.dateStr==="string" && /^\d{4}-\d{2}-\d{2}$/.test(p.dateStr) && !isNaN(parseDateStr(p.dateStr));
+            const url = safeUrl(p.url);
+            if(p && typeof p.id==="string" && okDate && typeof p.title==="string" && !isPicked(p.id)){
+              picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:typeof p.venue==="string"?p.venue:"", timeLabel:typeof p.timeLabel==="string"?p.timeLabel:"", kids:Array.isArray(p.kids)?p.kids.filter(k=>k==="jasper"||k==="gemma"):[], kind:typeof p.kind==="string"?p.kind:"", source:typeof p.source==="string"?p.source:"", url});
               added++;
             }
           });
@@ -1234,8 +1250,7 @@ function renderPlan(){
     if(!el || typeof DATA_UPDATED!=="string") return;
     const parts=DATA_UPDATED.split("-");
     if(parts.length!==3) return;
-    const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    el.textContent=`Schedules last checked ${months[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
+    el.textContent=`Schedules last checked ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
   })();
   document.addEventListener("click",e=>{
     const cell=e.target.closest("[data-cal-date]");

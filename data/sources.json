@@ -1,1 +1,293 @@
-{"notes":"Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano and NVCL are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403.","nvrc":[{"centre":"Lynn Creek","day":0,"perfectMindClassIds":["dd649241-a733-4cac-9764-0475ec52d875"],"start":"08:00"},{"centre":"Lynn Creek","day":0,"perfectMindClassIds":["e65d3be2-6561-4b4e-ad1b-312403edc730","67eace8c-6907-4ee8-b770-b7618f18d4e9"],"start":"12:15"},{"centre":"Harry Jerome","day":0,"scoutMatch":"Toddler & Me 1-5yrs Sunday 8:00-10:00am","scoutUrl":"https://scoutmyspot.com/north-vancouver/early-learning/toddler-me-1-5yrs","start":"08:00"},{"centre":"Delbrook","day":0,"perfectMindClassIds":["2c6eb6c3-20d2-4646-8dcb-fa1e7e729390"],"start":"08:30"},{"centre":"John Braithwaite","day":0,"perfectMindClassIds":["81d3277a-b1f2-4052-bdb7-6bf783f8ead6"],"start":"09:00"},{"centre":"Ron Andrews","day":0,"perfectMindClassIds":["4048e0b5-79f8-40bf-9f3a-8d957eb2ab69"],"start":"15:00"},{"centre":"John Braithwaite","day":1,"perfectMindClassIds":["c7ff1f85-1394-41fd-a129-7ca456c454f0"],"start":"09:30"},{"centre":"Ron Andrews","day":2,"perfectMindClassIds":["e2b7559d-dea8-427e-984b-3dc88b9cd44d"],"start":"11:00"},{"centre":"Lynn Creek","day":3,"perfectMindClassIds":["b196a68c-0ebf-4692-8979-7841a9c81c20"],"start":"09:00"},{"centre":"Lions Gate","day":3,"perfectMindClassIds":["1171394b-99b7-4dd9-a47e-22f1ce18804c"],"start":"09:30"},{"centre":"Delbrook","day":4,"perfectMindClassIds":["76f8f444-ad8f-4ec9-b26b-94fe3a5a7beb"],"start":"08:30"},{"centre":"Ron Andrews","day":4,"perfectMindClassIds":["238e1bd3-549d-4c4e-b9d3-1a46a45a6b82"],"start":"10:30"},{"centre":"John Braithwaite","day":5,"perfectMindClassIds":["10d0f052-c428-4df6-b377-ee4d1358dec0"],"start":"09:30"},{"centre":"Lions Gate","day":5,"perfectMindClassIds":["c086cccd-5756-47f8-8a8b-0073d0747491"],"start":"09:30"},{"centre":"Lynn Creek","day":5,"perfectMindClassIds":["d68d1e75-10bf-4c93-be23-4860f1d95150"],"start":"14:00"},{"centre":"Parkgate","day":5,"perfectMindClassIds":["e14a5ff0-de4a-4bc0-aecf-6196e0ae84a9"],"start":"15:15"},{"centre":"Delbrook","day":6,"perfectMindClassIds":["fb14c842-165b-4559-adf7-655b84d9e33e"],"start":"08:30"},{"centre":"Lynn Creek","day":6,"perfectMindClassIds":["a5ea65c4-06e2-44c6-b349-f11ab6daab0b"],"start":"08:30"},{"centre":"Ron Andrews","day":6,"perfectMindClassIds":["b32a5a19-91cd-4636-8676-4bf1955755d5"],"start":"08:30"},{"centre":"Lions Gate","day":6,"perfectMindClassIds":["94564f3e-ecbd-434e-8d40-a3fff16aa7ae"],"start":"15:30"}],"pages":[{"id":"nvrc-playtime","keywords":["Parent Participation","Playtime"],"name":"NVRC parent participation playtime","url":"https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0"},{"id":"nvrc-swims","keywords":["Early Years","Public Swim"],"name":"Karen Magnussen swims (SwimScout mirror)","url":"https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"},{"id":"sd44-strongstart","keywords":["StrongStart","closed","Winter break"],"name":"SD44 StrongStart","url":"https://www.sd44.ca/programs--services/early-learning/strongstart/"},{"id":"thrive-calendar","keywords":["Pancakes","Learning Together","Baby Basics"],"name":"Thrive family program calendar","parser":"thrive","url":"https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"},{"id":"parkgate","keywords":["Mother Goose","Baby & Me","Playgroup"],"name":"Parkgate Society family programs","url":"https://parkgatesociety.ca/family/mother-goose/"},{"id":"parkgate-guide","keywords":[],"name":"Parkgate fall/winter program guide (PDF)","url":"https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf"},{"id":"nvdpl-december","keywords":["Baby Social","Babytime","Family Funtime","Dad & Me"],"name":"NVDPL December at the library","parser":"nvdpl-rss","skipHash":true,"url":"https://www.nvdpl.ca/post/december-at-the-library"},{"id":"nvcl-baby-storytime","keywords":["Baby Storytime","Mother Goose"],"name":"NVCL Baby Storytime","parser":"nvcl","url":"https://www.nvcl.ca/events/baby-storytime-305"},{"id":"westvan-library","keywords":["Mother Goose","Babytime"],"name":"West Vancouver library","url":"https://westvanlibrary.ca"},{"id":"nsnh-family","keywords":["Family Playgroup","Sunshine Song","Easter Bunny"],"name":"North Shore Neighbourhood House family programs","parser":"nsnh","url":"https://www.nsnh.bc.ca/family-programs/"},{"id":"nsnh-playgroup-flyer","keywords":[],"name":"NSNH family playgroup flyer (PDF)","url":"https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf"},{"id":"capilano-family","keywords":["Family Playgroup","Play & Ask","Mother Goose"],"name":"Capilano Community Services family programs","parser":"capilano","url":"https://capservices.ca/programs-services/family-and-children/"},{"id":"united-strangers","keywords":["Parenthood","paused","Meetup"],"name":"United Strangers events (paused)","url":"https://www.unitedstrangerscoffee.com/events-happenings"}],"poolRule":"Only Karen Magnussen swims fitting entirely inside 8:00am-5:00pm are shown."}
+{
+  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano and NVCL are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403.",
+  "nvrc": [
+    {
+      "centre": "Lynn Creek",
+      "day": 0,
+      "perfectMindClassIds": [
+        "dd649241-a733-4cac-9764-0475ec52d875"
+      ],
+      "start": "08:00"
+    },
+    {
+      "centre": "Lynn Creek",
+      "day": 0,
+      "perfectMindClassIds": [
+        "e65d3be2-6561-4b4e-ad1b-312403edc730",
+        "67eace8c-6907-4ee8-b770-b7618f18d4e9"
+      ],
+      "start": "12:15"
+    },
+    {
+      "centre": "Harry Jerome",
+      "day": 0,
+      "scoutMatch": "Toddler & Me 1-5yrs Sunday 8:00-10:00am",
+      "scoutUrl": "https://scoutmyspot.com/north-vancouver/early-learning/toddler-me-1-5yrs",
+      "start": "08:00"
+    },
+    {
+      "centre": "Delbrook",
+      "day": 0,
+      "perfectMindClassIds": [
+        "2c6eb6c3-20d2-4646-8dcb-fa1e7e729390"
+      ],
+      "start": "08:30"
+    },
+    {
+      "centre": "John Braithwaite",
+      "day": 0,
+      "perfectMindClassIds": [
+        "81d3277a-b1f2-4052-bdb7-6bf783f8ead6"
+      ],
+      "start": "09:00"
+    },
+    {
+      "centre": "Ron Andrews",
+      "day": 0,
+      "perfectMindClassIds": [
+        "4048e0b5-79f8-40bf-9f3a-8d957eb2ab69"
+      ],
+      "start": "15:00"
+    },
+    {
+      "centre": "John Braithwaite",
+      "day": 1,
+      "perfectMindClassIds": [
+        "c7ff1f85-1394-41fd-a129-7ca456c454f0"
+      ],
+      "start": "09:30"
+    },
+    {
+      "centre": "Ron Andrews",
+      "day": 2,
+      "perfectMindClassIds": [
+        "e2b7559d-dea8-427e-984b-3dc88b9cd44d"
+      ],
+      "start": "11:00"
+    },
+    {
+      "centre": "Lynn Creek",
+      "day": 3,
+      "perfectMindClassIds": [
+        "b196a68c-0ebf-4692-8979-7841a9c81c20"
+      ],
+      "start": "09:00"
+    },
+    {
+      "centre": "Lions Gate",
+      "day": 3,
+      "perfectMindClassIds": [
+        "1171394b-99b7-4dd9-a47e-22f1ce18804c"
+      ],
+      "start": "09:30"
+    },
+    {
+      "centre": "Delbrook",
+      "day": 4,
+      "perfectMindClassIds": [
+        "76f8f444-ad8f-4ec9-b26b-94fe3a5a7beb"
+      ],
+      "start": "08:30"
+    },
+    {
+      "centre": "Ron Andrews",
+      "day": 4,
+      "perfectMindClassIds": [
+        "238e1bd3-549d-4c4e-b9d3-1a46a45a6b82"
+      ],
+      "start": "10:30"
+    },
+    {
+      "centre": "John Braithwaite",
+      "day": 5,
+      "perfectMindClassIds": [
+        "10d0f052-c428-4df6-b377-ee4d1358dec0"
+      ],
+      "start": "09:30"
+    },
+    {
+      "centre": "Lions Gate",
+      "day": 5,
+      "perfectMindClassIds": [
+        "c086cccd-5756-47f8-8a8b-0073d0747491"
+      ],
+      "start": "09:30"
+    },
+    {
+      "centre": "Lynn Creek",
+      "day": 5,
+      "perfectMindClassIds": [
+        "d68d1e75-10bf-4c93-be23-4860f1d95150"
+      ],
+      "start": "14:00"
+    },
+    {
+      "centre": "Parkgate",
+      "day": 5,
+      "perfectMindClassIds": [
+        "e14a5ff0-de4a-4bc0-aecf-6196e0ae84a9"
+      ],
+      "start": "15:15"
+    },
+    {
+      "centre": "Delbrook",
+      "day": 6,
+      "perfectMindClassIds": [
+        "fb14c842-165b-4559-adf7-655b84d9e33e"
+      ],
+      "start": "08:30"
+    },
+    {
+      "centre": "Lynn Creek",
+      "day": 6,
+      "perfectMindClassIds": [
+        "a5ea65c4-06e2-44c6-b349-f11ab6daab0b"
+      ],
+      "start": "08:30"
+    },
+    {
+      "centre": "Ron Andrews",
+      "day": 6,
+      "perfectMindClassIds": [
+        "b32a5a19-91cd-4636-8676-4bf1955755d5"
+      ],
+      "start": "08:30"
+    },
+    {
+      "centre": "Lions Gate",
+      "day": 6,
+      "perfectMindClassIds": [
+        "94564f3e-ecbd-434e-8d40-a3fff16aa7ae"
+      ],
+      "start": "15:30"
+    }
+  ],
+  "pages": [
+    {
+      "id": "nvrc-playtime",
+      "keywords": [
+        "Parent Participation",
+        "Playtime"
+      ],
+      "name": "NVRC parent participation playtime",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0"
+    },
+    {
+      "id": "nvrc-swims",
+      "keywords": [
+        "Early Years",
+        "Public Swim"
+      ],
+      "name": "Karen Magnussen swims (SwimScout mirror)",
+      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
+    },
+    {
+      "id": "sd44-strongstart",
+      "keywords": [
+        "StrongStart",
+        "closed",
+        "Winter break"
+      ],
+      "name": "SD44 StrongStart",
+      "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/"
+    },
+    {
+      "id": "thrive-calendar",
+      "keywords": [
+        "Pancakes",
+        "Learning Together",
+        "Baby Basics"
+      ],
+      "name": "Thrive family program calendar",
+      "parser": "thrive",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"
+    },
+    {
+      "id": "parkgate",
+      "keywords": [
+        "Mother Goose",
+        "Baby & Me",
+        "Playgroup"
+      ],
+      "name": "Parkgate Society family programs",
+      "url": "https://parkgatesociety.ca/family/mother-goose/"
+    },
+    {
+      "id": "parkgate-guide",
+      "keywords": [],
+      "name": "Parkgate fall/winter program guide (PDF)",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf"
+    },
+    {
+      "id": "nvdpl-december",
+      "keywords": [
+        "Baby Social",
+        "Babytime",
+        "Family Funtime",
+        "Dad & Me"
+      ],
+      "name": "NVDPL December at the library",
+      "parser": "nvdpl-rss",
+      "skipHash": true,
+      "url": "https://www.nvdpl.ca/post/december-at-the-library"
+    },
+    {
+      "id": "nvcl-baby-storytime",
+      "keywords": [
+        "Baby Storytime",
+        "Mother Goose"
+      ],
+      "name": "NVCL Baby Storytime",
+      "parser": "nvcl",
+      "url": "https://www.nvcl.ca/events/baby-storytime-305"
+    },
+    {
+      "id": "westvan-library",
+      "keywords": [
+        "Mother Goose",
+        "Babytime"
+      ],
+      "name": "West Vancouver library",
+      "url": "https://westvanlibrary.ca"
+    },
+    {
+      "id": "nsnh-family",
+      "keywords": [
+        "Family Playgroup",
+        "Sunshine Song",
+        "Easter Bunny"
+      ],
+      "name": "North Shore Neighbourhood House family programs",
+      "parser": "nsnh",
+      "url": "https://www.nsnh.bc.ca/family-programs/"
+    },
+    {
+      "id": "nsnh-playgroup-flyer",
+      "keywords": [],
+      "name": "NSNH family playgroup flyer (PDF)",
+      "url": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf"
+    },
+    {
+      "id": "capilano-family",
+      "keywords": [
+        "Family Playgroup",
+        "Play & Ask",
+        "Mother Goose"
+      ],
+      "name": "Capilano Community Services family programs",
+      "parser": "capilano",
+      "url": "https://capservices.ca/programs-services/family-and-children/"
+    },
+    {
+      "id": "united-strangers",
+      "keywords": [
+        "Parenthood",
+        "paused",
+        "Meetup"
+      ],
+      "name": "United Strangers events (paused)",
+      "url": "https://www.unitedstrangerscoffee.com/events-happenings"
+    }
+  ],
+  "poolRule": "Only Karen Magnussen swims fitting entirely inside 8:00am-5:00pm are shown."
+}

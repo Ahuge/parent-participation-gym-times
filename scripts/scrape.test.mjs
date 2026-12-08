@@ -4,7 +4,11 @@
 // the December 2026 Thrive calendar that caught the Dec 10 / Dec 17 errors.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl } from './parsers.mjs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { readJsonOrDefault } from './read-json.mjs';
 
 const TODAY = new Date(2026, 11, 7); // Monday Dec 7, 2026
 
@@ -81,4 +85,43 @@ test('parseNvcl finds dated mentions and rolls January forward', () => {
     parseNvcl('Fri, December 11 Baby Storytime. Mon, January 11 Baby Storytime.', TODAY),
     ['2026-12-11', '2027-01-11'],
   );
+});
+
+test('to24 converts 12-hour times and returns null when unparseable', () => {
+  assert.equal(to24('09:30 AM'), '09:30');
+  assert.equal(to24('3:30 PM'), '15:30');
+  assert.equal(to24('12:00 PM'), '12:00');
+  assert.equal(to24('12:00 AM'), '00:00');
+  assert.equal(to24('invalid'), null);
+  assert.equal(to24(null), null);
+});
+
+test('nextMonthName follows the calendar', () => {
+  assert.equal(nextMonthName(new Date(2026, 11, 7)), 'January');
+  assert.equal(nextMonthName(new Date(2027, 1, 15)), 'March');
+  assert.equal(nextMonthName(new Date(2027, 0, 1)), 'February');
+});
+
+test('vancouverDateString is the Pacific date even on a UTC machine', () => {
+  // BC is on permanent UTC-7: 06:00 UTC is 23:00 the previous evening in
+  // Vancouver, while 07:00 UTC is already midnight the next day.
+  assert.equal(vancouverDateString(new Date('2026-12-08T06:00:00Z')), '2026-12-07');
+  assert.equal(vancouverDateString(new Date('2026-12-08T07:00:00Z')), '2026-12-08');
+  assert.equal(vancouverDateString(new Date('2026-12-08T16:00:00Z')), '2026-12-08');
+});
+
+test('readJsonOrDefault falls back only when the file is missing', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ppgt-test-'));
+  try {
+    const missing = join(dir, 'nope.json');
+    assert.deepEqual(readJsonOrDefault(missing, {}), {});
+    const good = join(dir, 'good.json');
+    writeFileSync(good, '{"a":1}');
+    assert.deepEqual(readJsonOrDefault(good, {}), { a: 1 });
+    const bad = join(dir, 'bad.json');
+    writeFileSync(bad, '{invalid');
+    assert.throws(() => readJsonOrDefault(bad, {}), /Cannot read/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

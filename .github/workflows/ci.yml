@@ -1,0 +1,27 @@
+name: CI
+
+# Tests, data validation and build on every push and pull request.
+# (The daily scrape workflow runs the same checks before it scrapes.)
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run parser tests
+        run: node --test scripts/*.test.mjs
+
+      - name: Validate data
+        run: node scripts/validate-data.mjs
+
+      - name: Build site
+        run: node scripts/build.mjs

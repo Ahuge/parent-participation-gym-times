@@ -27,6 +27,30 @@ export const stripHtml = (html) => html
   .replace(/&#8211;|&#8212;/g, '-').replace(/&#038;/g, '&')
   .replace(/\s+/g, ' ').trim();
 
+// "Today" in America/Vancouver as YYYY-MM-DD, regardless of the machine's
+// timezone (GitHub Actions runners run on UTC).
+export function vancouverDateString(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// The next calendar month after `today`: the month whose schedule a source
+// page would be posting next (in December, watch for "January").
+export function nextMonthName(today) {
+  return MONTH_NAMES[(today.getMonth() + 1) % 12];
+}
+
+// "09:30 AM" -> "09:30", "3:30 PM" -> "15:30"; null when unparseable.
+export function to24(t) {
+  const m = typeof t === 'string' ? t.match(/(\d{1,2}):(\d{2})\s*([AP])M/) : null;
+  if (!m) return null;
+  let h = Number(m[1]);
+  if (m[3] === 'P' && h !== 12) h += 12;
+  if (m[3] === 'A' && h === 12) h = 0;
+  return `${String(h).padStart(2, '0')}:${m[2]}`;
+}
+
 // PerfectMind session rows look like: Mon 12/14/26 09:30 AM - 11:30 AM
 export function parsePerfectMindRows(plain) {
   const out = [];

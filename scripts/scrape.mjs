@@ -24,18 +24,22 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl } from './parsers.mjs';
+import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { readJsonOrDefault } from './read-json.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
 const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
 const sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8'));
 const events = JSON.parse(readFileSync(eventsPath, 'utf8'));
-let ruleExceptions = {};
-try { ruleExceptions = JSON.parse(readFileSync(exceptionsPath, 'utf8')); } catch { /* first run */ }
+const ruleExceptions = readJsonOrDefault(exceptionsPath, {});
 
-const today = new Date();
-const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+// "Today" in America/Vancouver, not the machine's local date: GitHub
+// Actions runners run on UTC, so after 5pm Pacific a machine-local date
+// would already be tomorrow there. `today` is that Vancouver date at noon
+// local time, so iso() renders it identically on any machine.
+const todayStr = vancouverDateString();
+const today = new Date(todayStr + 'T12:00:00');
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
 
 async function fetchText(url, timeoutMs = 20000) {
@@ -46,13 +50,16 @@ async function fetchText(url, timeoutMs = 20000) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const finalUrl = res.url;
   if (/google\.com/.test(new URL(finalUrl).hostname)) throw new Error(`blocked: redirected to ${finalUrl}`);
-  return { status: res.status, text: await res.text(), contentType: res.headers.get('content-type') ?? '' };
+  const contentType = res.headers.get('content-type') ?? '';
+  const buffer = Buffer.from(await res.arrayBuffer());
+  // PDFs are binary: keep the raw bytes for hashing instead of a lossy
+  // UTF-8 decode. HTML/XML/text decode as UTF-8.
+  return { status: res.status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
 }
 
 const changes = [];
 const sourceChecks = [];
-let previousChecks = {};
-try { previousChecks = JSON.parse(readFileSync(join(root, 'data', 'source-checks.json'), 'utf8')).byId ?? {}; } catch { /* first run */ }
+const previousChecks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
 
 // Merge a dated special event into events.json (dedup by title+date).
 // Returns true when it added or changed something.
@@ -156,16 +163,14 @@ for (const wired of sources.nvrc) {
     }
     // Time changes on observed sessions.
     for (const o of observed) {
-      if (!o.start) continue;
-      const to24 = (t) => {
-        const m = t.match(/(\d{1,2}):(\d{2})\s*([AP])M/);
-        let h = Number(m[1]);
-        if (m[3] === 'P' && h !== 12) h += 12;
-        if (m[3] === 'A' && h === 12) h = 0;
-        return `${String(h).padStart(2, '0')}:${m[2]}`;
-      };
-      if (to24(o.start) !== session.start) {
-        changes.push(`${label}: start ${session.start} -> ${to24(o.start)} on ${o.date}`);
+      if (o.start) {
+        const s24 = to24(o.start);
+        if (s24 && s24 !== session.start) changes.push(`${label}: start ${session.start} -> ${s24} on ${o.date}`);
+      }
+      if (o.end) {
+        const e24 = to24(o.end);
+        const expectedEnd = session.endOverrides?.[o.date] ?? session.end;
+        if (e24 && expectedEnd && e24 !== expectedEnd) changes.push(`${label}: end ${expectedEnd} -> ${e24} on ${o.date}`);
       }
     }
   } catch (err) {
@@ -193,9 +198,9 @@ const parsers = {
     // excluded there, so they are not exceptions). Past dates never become
     // exceptions; only today onward matters.
     const rules = [
-      { id: 'pancakes', dates: programs.pancakes, expected: (d) => d.getDay() === 0 && d.toISOString().slice(0, 10) !== '2026-12-27' && d.toISOString().slice(0, 10) !== '2027-01-03' },
-      { id: 'learningTogether', dates: programs.learningTogether, expected: (d) => d.getDay() >= 1 && d.getDay() <= 4 && !(d.toISOString().slice(0, 10) >= '2026-12-22' && d.toISOString().slice(0, 10) <= '2026-12-31') && d.toISOString().slice(0, 10) !== '2026-12-21' },
-      { id: 'babyBasics', dates: programs.babyBasics, expected: (d) => d.getDay() === 4 && !(d.toISOString().slice(0, 10) >= '2026-12-22' && d.toISOString().slice(0, 10) <= '2026-12-31') },
+      { id: 'pancakes', dates: programs.pancakes, expected: (d) => d.getDay() === 0 && iso(d) !== '2026-12-27' && iso(d) !== '2027-01-03' },
+      { id: 'learningTogether', dates: programs.learningTogether, expected: (d) => d.getDay() >= 1 && d.getDay() <= 4 && !(iso(d) >= '2026-12-22' && iso(d) <= '2026-12-31') && iso(d) !== '2026-12-21' },
+      { id: 'babyBasics', dates: programs.babyBasics, expected: (d) => d.getDay() === 4 && !(iso(d) >= '2026-12-22' && iso(d) <= '2026-12-31') },
     ];
     for (const rule of rules) {
       const have = new Set(rule.dates);
@@ -220,19 +225,18 @@ const parsers = {
     for (const ev of found) if (upsertSpecial(ev)) added++;
     // Drop Capilano sessions the live calendar no longer lists (future only).
     const liveKeys = new Set(found.map((f) => `${f.title}|${f.date}`));
-    const gone = events.specialEvents.filter((e) => e.source === 'capilano' && e.date >= todayStr && !liveKeys.has(`${e.title}|${e.date}`));
-    if (gone.length) {
-      events.specialEvents = events.specialEvents.filter((e) => !(e.source === 'capilano' && e.date >= todayStr && !liveKeys.has(`${e.title}|${e.date}`)));
-      removed = gone.length;
-    }
+    const beforeCount = events.specialEvents.length;
+    removeSpecial((e) => e.source === 'capilano' && e.date >= todayStr && !liveKeys.has(`${e.title}|${e.date}`));
+    removed = beforeCount - events.specialEvents.length;
     if (added || removed) changes.push(`Capilano: ${added} dated drop-in(s) added/updated, ${removed} no longer listed`);
   },
   async nsnh(check, plain) {
     const mentions = parseNsnh(plain);
     check.parsed = { monthDayMentions: mentions.slice(0, 12) };
-    const january = /January/i.test(plain);
-    check.note = january ? 'January mentioned on the page — check whether the January playgroup schedule is posted.' : 'No January schedule on the page yet.';
-    if (january) changes.push('NSNH: "January" now appears on the family-programs page — review whether the January playgroup schedule is posted');
+    const nextMonth = nextMonthName(today);
+    const mentioned = new RegExp(nextMonth, 'i').test(plain);
+    check.note = mentioned ? `${nextMonth} mentioned on the page — check whether the ${nextMonth} playgroup schedule is posted.` : `No ${nextMonth} schedule on the page yet.`;
+    if (mentioned) changes.push(`NSNH: "${nextMonth}" now appears on the family-programs page — review whether the ${nextMonth} playgroup schedule is posted`);
   },
   async nvcl(check, plain) {
     const dates = parseNvcl(plain, today);
@@ -252,12 +256,13 @@ const parsers = {
   },
   async 'nvdpl-rss'(check) {
     // The December post is a JS-rendered Wix page, so watch the RSS feed
-    // for a new post (e.g. "January at the Library") instead.
+    // for a new post about next month instead.
     const { text } = await fetchText('https://www.nvdpl.ca/blog-feed.xml');
     const titles = [...text.matchAll(/<item>[\s\S]*?<title><!\[CDATA\[([^\]]+)\]\]><\/title>/g)].map((m) => m[1]);
     check.parsed = { latestPosts: titles.slice(0, 5) };
-    const january = titles.find((t) => /January/i.test(t));
-    if (january) changes.push(`NVDPL: new post "${january}" — review for new Baby Social / Babytime / Family Funtime dates`);
+    const nextMonth = nextMonthName(today);
+    const post = titles.find((t) => new RegExp(nextMonth, 'i').test(t));
+    if (post) changes.push(`NVDPL: new post "${post}" — review for new Baby Social / Babytime / Family Funtime dates`);
   },
 };
 
@@ -265,20 +270,20 @@ const parsers = {
 for (const page of sources.pages) {
   const check = { id: page.id, name: page.name, url: page.url, kind: page.parser ? `page+${page.parser}` : 'page' };
   try {
-    const { text, contentType } = await fetchText(page.url);
+    const { text, buffer, contentType } = await fetchText(page.url);
     const plain = contentType.includes('pdf') ? '' : stripHtml(text);
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
-    // the content is identical. PDFs are hashed raw. A source with
-    // skipHash (NVDPL's Wix page: its text shifts on every fetch) is not
-    // hashed at all — its RSS parser is the change signal instead.
+    // the content is identical. PDFs are hashed from their raw bytes.
+    // A source with skipHash (NVDPL's Wix page: its text shifts on every
+    // fetch) is not hashed at all — its RSS parser is the change signal instead.
     check.status = 'ok';
     if (page.skipHash) {
       check.hash = null;
       check.changed = false;
       check.note = 'Hash skipped: page text shifts on every fetch; RSS watch is the change signal.';
     } else {
-      const hash = createHash('sha256').update(contentType.includes('pdf') ? text : plain).digest('hex');
+      const hash = createHash('sha256').update(contentType.includes('pdf') ? buffer : plain).digest('hex');
       check.hash = hash;
       check.changed = previousChecks[page.id]?.hash !== undefined && previousChecks[page.id].hash !== hash;
     }

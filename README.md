@@ -14,7 +14,9 @@ A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
 morning at 8:00am Pacific and:
 
 1. Runs the parser tests (`node --test scripts/*.test.mjs`), so a broken parser fails
-   the run before it can silently drop sessions.
+   the run before it can silently drop sessions, and validates `data/*.json`
+   (`node scripts/validate-data.mjs`): sessions and sources must match, dates
+   and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
    - fetches all 20 wired NVRC sessions and reconciles the weekly session
      dates they list against `data/events.json` (adding/removing `skip`
@@ -78,6 +80,7 @@ Standing rules carried over from the original page:
 
 ```sh
 npm test                 # parser tests (node --test scripts/*.test.mjs)
+npm run validate         # data integrity checks for data/*.json
 node scripts/scrape.mjs   # fetch sources, update data/events.json + data/scraped.json
 node scripts/build.mjs     # rebuild index.html from site/template.html
 ```
@@ -85,7 +88,10 @@ node scripts/build.mjs     # rebuild index.html from site/template.html
 Node 20+, no dependencies. Open `index.html` in a browser to preview.
 The parsers live in `scripts/parsers.mjs`, kept free of I/O so the tests can
 import them; `scripts/scrape.mjs` is the daily runner that fetches and writes
-data.
+data. Dates are computed in America/Vancouver (the scraper runs on UTC
+runners), PDFs are hashed from their raw bytes, and event fields are
+HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
+file cannot inject markup.
 
 ## Adding a new NVRC session
 
