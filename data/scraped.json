@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T01:25:39.379Z",
+  "runAt": "2026-12-08T01:45:09.566Z",
   "runDate": "2026-12-07",
   "changes": [],
   "sources": [
@@ -425,11 +425,8 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "ok",
-      "hash": "7ba631812798df75fb905edc1d2993c9b5518106b87ebe70a443e83c4eb8e04b",
-      "changed": false,
-      "contentType": "text/html; charset=UTF-8",
-      "matches": []
+      "status": "error",
+      "error": "HTTP 403"
     },
     {
       "id": "nsnh-family",
@@ -465,19 +462,8 @@
       "name": "Capilano Community Services family programs",
       "url": "https://capservices.ca/programs-services/family-and-children/",
       "kind": "page+capilano",
-      "status": "ok",
-      "hash": "7474c8ab797b4c23b62b3fcf4bd1a614c67076a5c583ce2c5d3b1d1f5337f707",
-      "changed": false,
-      "contentType": "text/html; charset=UTF-8",
-      "matches": [
-        "s Summer Schedule July 6 - August 27, 2026 Drop-In Programs Family Playgroup (Newborn to 5 years) Mondays and Wednesdays: 10:30 am – 12:00 pm This is a parent/child participation program for famil",
-        "days include NVDL Storytime. This is a by donation program. Play & Ask (Newborn to 30 months) Tuesdays: 10:30 am – 12:00 pm This is a parent/child participation program for families aged new"
-      ],
-      "parsed": {
-        "datedDropIns": 0,
-        "dates": []
-      },
-      "note": "No dated drop-ins parsed; kept last verified dates."
+      "status": "error",
+      "error": "blocked: redirected to https://www.google.com/"
     },
     {
       "id": "united-strangers",

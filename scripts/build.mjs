@@ -29,6 +29,12 @@ inject('/*__SWIM_SESSIONS__*/[]', safeJsonForScript(events.swimSessions));
 inject('/*__SPECIAL_EVENTS__*/[]', safeJsonForScript(events.specialEvents));
 inject('/*__SPECIAL_URLS__*/{}', safeJsonForScript(events.specialUrls));
 inject('/*__GYM_URLS__*/{}', safeJsonForScript(events.gymUrls));
+const standingRules = readJsonOrDefault(join(root, 'data', 'standing-rules.json'), null);
+if (!standingRules) throw new Error('data/standing-rules.json is missing');
+inject('/*__STANDING_RULES__*/[]', safeJsonForScript(standingRules.rules));
+// The shared rule evaluator is dependency-free; strip its export and inline it.
+const rulesEvalSrc = readFileSync(join(root, 'scripts', 'rules.mjs'), 'utf8').replace(/^export /gm, '');
+inject('/*__RULES_EVAL__*/', () => rulesEvalSrc);
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const updated = events.updated ?? new Date().toISOString().slice(0, 10);

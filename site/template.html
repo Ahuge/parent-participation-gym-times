@@ -764,14 +764,6 @@ const GYM_URLS = /*__GYM_URLS__*/{};
 const GYM_FALLBACK_URL="https://momiga.com/toddler-activities-north-vancouver/";
 function gymUrl(s){ return GYM_URLS[s.centre+"|"+s.day+"|"+s.start] || GYM_FALLBACK_URL; }
 const SWIM_URL="https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/";
-const STRONGSTART_URL="https://www.sd44.ca/programs--services/early-learning/strongstart/";
-const THRIVE_CAL_URL="https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/";
-const THRIVE_GROUPS_URL="https://www.familyservices.bc.ca/find-support/group-programs/";
-const NVCL_BABY_STORYTIME_URL="https://www.nvcl.ca/events/baby-storytime-305";
-const NVDPL_BABY_SOCIAL_URL="https://nvdpl.events.mylibrary.digital/event?id=346281";
-const NVDPL_URL="https://www.nvdpl.ca";
-const PARKGATE_MOTHERGOOSE_URL="https://parkgatesociety.ca/family/mother-goose/";
-const PARKGATE_GUIDE_URL="https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf";
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -939,6 +931,7 @@ const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
 /* Source page for each one-off event, keyed by title (both camp dates and both
    extended-playtime dates share a title and a page). */
 const SPECIAL_URLS = /*__SPECIAL_URLS__*/{};
+const STANDING_RULES = /*__STANDING_RULES__*/[];
 
 const EVENT_REGISTRY={};
 function registerEvent(ev){
@@ -947,6 +940,7 @@ function registerEvent(ev){
   EVENT_REGISTRY[id]=full;
   return full;
 }
+/*__RULES_EVAL__*/
 function getEventsForDate(date){
   const ds=dateStrOf(date), dow=date.getDay(), out=[];
   const closedDay = ds==="2026-12-25"; // rec centres closed Christmas Day; Jan 1 is handled per-session (only John Braithwaite Fri playtime runs)
@@ -970,55 +964,13 @@ function getEventsForDate(date){
       out.push({dateStr:ds, title:`Karen Magnussen Pool — ${s.label}`, venue:"Karen Magnussen Community Recreation Centre · Pool · Posted weekly pattern — re-check NVRC for dates beyond the posted window", start:s.start, end:s.end, kids:s.kids, kind:"Pool swim", source:"nvrc", url:SWIM_URL});
     });
   }
-  // StrongStart: Mon–Fri, closed Dec 21 – Jan 1
-  if(dow>=1 && dow<=5 && !(ds>="2026-12-21" && ds<="2027-01-01")){
-    out.push({dateStr:ds, title:"StrongStart — pick a centre", venue:"Lynnmour / Eastview / Boundary 9:00–11:30 AM · Montroyal / Seymour Heights / Westview 9:30 AM–12:00 PM · Norgate 10:00 AM–12:30 PM · Free", start:"09:00", end:"11:30", timeLabel:"Morning · see centres", kids:["jasper","gemma"], kind:"StrongStart", source:"sd44", url:STRONGSTART_URL});
-  }
-  // Pancakes & Play: Sundays, not Dec 27 / Jan 3, and not on dates the live
-  // Thrive calendar does not list (rule exceptions from the daily scrape).
-  if(dow===0 && ds!=="2026-12-27" && ds!=="2027-01-03" && !ruleOff("pancakes", ds)){
-    out.push({dateStr:ds, title:"Pancakes & Play — Thrive Maplewood", venue:"399 Seymour River Place · Dads & male caregivers · Free pancakes", start:"09:30", end:"11:30", kids:["jasper","gemma"], kind:"Thrive", source:"thrive", url:THRIVE_CAL_URL});
-  }
-  // Learning Together Through Play, Thrive Maplewood: Mon–Thu mornings, the standing Thrive drop-in.
-  // Pauses with the rest of Thrive Dec 22–31; Mon Dec 21 is covered by the SPECIAL_EVENT that day.
-  if(dow>=1 && dow<=4 && !closedDay && ds!=="2026-12-21" && !(ds>="2026-12-22" && ds<="2026-12-31") && !ruleOff("learningTogether", ds)){
-    out.push({dateStr:ds, title:"Learning Together Through Play — Thrive Maplewood", venue:"399 Seymour River Place · Ages 0–6 · Free · First-come, first-served", start:"09:30", end:"11:30", kids:["jasper","gemma"], kind:"Thrive", source:"thrive", url:THRIVE_CAL_URL});
-  }
-  // Baby Storytime, City Library: Fridays (not stat closures — library closed Dec 25 & Jan 1)
-  if(dow===5 && ds!=="2026-12-25" && ds!=="2027-01-01" && !ruleOff("babyStorytime", ds)){
-    out.push({dateStr:ds, title:"Baby Storytime — City Library", venue:"North Vancouver City Library · Up to 24 mo · Free · Two sittings 10:15 & 11:15 AM", start:"10:15", end:"10:45", timeLabel:"10:15–10:45 AM & 11:15–11:45 AM", kids:["gemma"], kind:"Baby", source:"libraries", url:NVCL_BABY_STORYTIME_URL});
-  }
-  // Baby Basics, Thrive: Thursdays, not during Thrive's Dec 22–31 closure
-  if(dow===4 && !(ds>="2026-12-22" && ds<="2026-12-31") && !ruleOff("babyBasics", ds)){
-    out.push({dateStr:ds, title:"Baby Basics — Thrive Maplewood", venue:"399 Seymour River Place · 0–18 mo · Free", start:"13:00", end:"14:30", kids:["gemma"], kind:"Baby", source:"thrive", url:THRIVE_GROUPS_URL});
-  }
-  // Baby Social Parkgate: Tuesdays through Dec 22
-  if(dow===2 && ds<="2026-12-22"){
-    out.push({dateStr:ds, title:"Baby Social — Parkgate Library", venue:"Parkgate Library · 0–18 mo · Siblings welcome · Free", start:"10:30", end:"11:30", kids:["jasper","gemma"], kind:"Baby", source:"libraries", url:NVDPL_BABY_SOCIAL_URL});
-  }
-  // Baby Social — Capilano Library: Wed Dec 9 & 16, 2026 and Wed Jan 6, 2027, 1–2 PM (checked Dec 6)
-  if(dow===3 && (ds==="2026-12-09"||ds==="2026-12-16"||ds==="2027-01-06")){
-    out.push({dateStr:ds, title:"Baby Social — Capilano Library", venue:"Capilano Library · 0–18 mo · Siblings welcome · Free", start:"13:00", end:"14:00", kids:["jasper","gemma"], kind:"Baby", source:"libraries", url:NVDPL_BABY_SOCIAL_URL});
-  }
-  // Baby Social from January: Parkgate moves to Wednesdays 11 AM from Jan 13 (not Jan 6), Lynn Valley Mondays 1 PM from Jan 11
-  if(dow===3 && ds>="2027-01-13"){
-    out.push({dateStr:ds, title:"Baby Social — Parkgate Library", venue:"Parkgate Library · 0–18 mo · Siblings welcome · Free · January schedule — Wednesdays", start:"11:00", end:"12:00", kids:["jasper","gemma"], kind:"Baby", source:"libraries", url:NVDPL_BABY_SOCIAL_URL});
-  }
-  if(dow===1 && ds>="2027-01-11"){
-    out.push({dateStr:ds, title:"Baby Social — Lynn Valley Library", venue:"Lynn Valley Library · 0–18 mo · Siblings welcome · Free", start:"13:00", end:"14:00", kids:["jasper","gemma"], kind:"Baby", source:"libraries", url:NVDPL_BABY_SOCIAL_URL});
-  }
-  // Babytime returns in January (pre-walkers — Gemma): Lynn Valley Tue from Jan 12; Parkgate & Capilano Wed from Jan 13
-  if(dow===2 && ds>="2027-01-12"){
-    out.push({dateStr:ds, title:"Babytime — Lynn Valley Library", venue:"Lynn Valley Library · Pre-walkers · Free", start:"10:30", end:"11:00", kids:["gemma"], kind:"Baby", source:"libraries", url:NVDPL_URL});
-  }
-  if(dow===3 && ds>="2027-01-13"){
-    out.push({dateStr:ds, title:"Babytime — Parkgate Library", venue:"Parkgate Library · Pre-walkers · Free", start:"10:30", end:"11:00", kids:["gemma"], kind:"Baby", source:"libraries", url:NVDPL_URL});
-    out.push({dateStr:ds, title:"Babytime — Capilano Library", venue:"Capilano Library · Pre-walkers · Free", start:"13:00", end:"13:30", kids:["gemma"], kind:"Baby", source:"libraries", url:NVDPL_URL});
-  }
-  // Parkgate Monday baby programs from Jan 4
-  if(dow===1 && ds>="2027-01-04"){
-    out.push({dateStr:ds, title:"Mother Goose — Parkgate", venue:"Parkgate Community Centre · Pre-crawlers · Free · Pre-register", start:"10:00", end:"11:00", kids:["gemma"], kind:"Baby · Registered", source:"parkgate", url:PARKGATE_MOTHERGOOSE_URL});
-    out.push({dateStr:ds, title:"Baby & Me — Parkgate", venue:"Parkgate Community Centre · 0–18 mo · Siblings welcome · Free", start:"12:30", end:"14:00", kids:["jasper","gemma"], kind:"Baby", source:"parkgate", url:PARKGATE_GUIDE_URL});
+  // Standing weekly rules from data/standing-rules.json (shared with the
+  // scraper). Rule exceptions from the daily scrape hide a rule on a date
+  // the live calendar does not list.
+  for (const rule of STANDING_RULES) {
+    if (ruleApplies(rule, ds) && !ruleOff(rule.id, ds)) {
+      out.push({dateStr:ds, title:rule.title, venue:rule.venue, start:rule.start, end:rule.end, timeLabel:rule.timeLabel, kids:rule.kids, kind:rule.kind, source:rule.source, url:rule.url});
+    }
   }
   SPECIAL_EVENTS.filter(e=>e.date===ds).forEach(e=>out.push({dateStr:ds, title:e.title, venue:e.venue, start:e.start, end:e.end, kids:e.kids, kind:e.kind, source:e.source||"other", url:SPECIAL_URLS[e.title]||""}));
   return out.map(registerEvent).sort((a,b)=>(a.start||"99").localeCompare(b.start||"99"));

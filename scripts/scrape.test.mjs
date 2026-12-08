@@ -4,10 +4,11 @@
 // the December 2026 Thrive calendar that caught the Dec 10 / Dec 17 errors.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
 const TODAY = new Date(2026, 11, 7); // Monday Dec 7, 2026
@@ -124,4 +125,34 @@ test('readJsonOrDefault falls back only when the file is missing', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('ruleApplies follows the real standing rules', () => {
+  const rules = JSON.parse(readFileSync(new URL('../data/standing-rules.json', import.meta.url), 'utf8')).rules;
+  const byId = Object.fromEntries(rules.map((r) => [r.id, r]));
+  // Pancakes: Sundays, not Dec 27 or Jan 3.
+  assert.equal(ruleApplies(byId.pancakes, '2026-12-06'), true);
+  assert.equal(ruleApplies(byId.pancakes, '2026-12-27'), false);
+  assert.equal(ruleApplies(byId.pancakes, '2027-01-03'), false);
+  assert.equal(ruleApplies(byId.pancakes, '2026-12-07'), false);
+  // Learning Together: Mon-Thu, not Dec 21, not Dec 22-31.
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-10'), true);
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-21'), false);
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-22'), false);
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-24'), false);
+  // Baby Basics: Thursdays, not Dec 22-31.
+  assert.equal(ruleApplies(byId.babyBasics, '2026-12-10'), true);
+  assert.equal(ruleApplies(byId.babyBasics, '2026-12-17'), true);
+  assert.equal(ruleApplies(byId.babyBasics, '2026-12-24'), false);
+  // Baby Storytime: Fridays, not Dec 25 or Jan 1.
+  assert.equal(ruleApplies(byId.babyStorytime, '2026-12-11'), true);
+  assert.equal(ruleApplies(byId.babyStorytime, '2026-12-25'), false);
+  assert.equal(ruleApplies(byId.babyStorytime, '2027-01-01'), false);
+  // Baby Social Capilano: explicit dates only.
+  assert.equal(ruleApplies(byId.babySocialCapilano, '2026-12-09'), true);
+  assert.equal(ruleApplies(byId.babySocialCapilano, '2026-12-10'), false);
+  // StrongStart: weekdays, closed Dec 21-Jan 1.
+  assert.equal(ruleApplies(byId.strongStart, '2026-12-18'), true);
+  assert.equal(ruleApplies(byId.strongStart, '2026-12-21'), false);
+  assert.equal(ruleApplies(byId.strongStart, '2026-12-19'), false);
 });

@@ -25,12 +25,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
 const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
 const sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8'));
+const standingRules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules;
+const ruleById = Object.fromEntries(standingRules.map((r) => [r.id, r]));
 const events = JSON.parse(readFileSync(eventsPath, 'utf8'));
 const ruleExceptions = readJsonOrDefault(exceptionsPath, {});
 
@@ -191,17 +194,17 @@ const parsers = {
     check.parsed = { blocks: blocks.length, coverage: blocks.length ? `${blocks[0].date}..${blocks.at(-1).date}` : null, programs };
     if (!blocks.length) { check.note = 'No date blocks parsed; left unchanged.'; return; }
     const lo = blocks[0].date, hi = blocks.at(-1).date;
-    // Standing rules as they appear in the template. Exceptions are dates
-    // inside coverage where the rule would show a session but the live
-    // calendar has none (Dec 21 Learning Together is covered by a special
-    // event in the template, and Dec 22-31 / Dec 27 / Jan 3 are already
-    // excluded there, so they are not exceptions). Past dates never become
-    // exceptions; only today onward matters.
-    const rules = [
-      { id: 'pancakes', dates: programs.pancakes, expected: (d) => d.getDay() === 0 && iso(d) !== '2026-12-27' && iso(d) !== '2027-01-03' },
-      { id: 'learningTogether', dates: programs.learningTogether, expected: (d) => d.getDay() >= 1 && d.getDay() <= 4 && !(iso(d) >= '2026-12-22' && iso(d) <= '2026-12-31') && iso(d) !== '2026-12-21' },
-      { id: 'babyBasics', dates: programs.babyBasics, expected: (d) => d.getDay() === 4 && !(iso(d) >= '2026-12-22' && iso(d) <= '2026-12-31') },
-    ];
+    // Standing rules as they appear in the template (data/standing-rules.json).
+    // Exceptions are dates inside coverage where the rule would show a
+    // session but the live calendar has none (Dec 21 Learning Together is
+    // covered by a special event in the template, and Dec 22-31 / Dec 27 /
+    // Jan 3 are already excluded there, so they are not exceptions). Past
+    // dates never become exceptions; only today onward matters.
+    const rules = ['pancakes', 'learningTogether', 'babyBasics'].map((id) => ({
+      id,
+      dates: programs[id],
+      expected: (d) => ruleApplies(ruleById[id], iso(d)),
+    }));
     for (const rule of rules) {
       const have = new Set(rule.dates);
       const off = [];
@@ -242,13 +245,15 @@ const parsers = {
     const dates = parseNvcl(plain, today);
     check.parsed = { datedMentions: dates };
     if (!dates.length) { check.note = 'No dated Baby Storytime mentions parsed; Friday rule stands.'; return; }
-    // Baby Storytime runs Fridays except Dec 25 and Jan 1.
+    // Baby Storytime runs on the standing rule's dates (Fridays except
+    // Dec 25 and Jan 1); a dated mention missing from the live calendar
+    // becomes a rule exception.
     const off = [];
     const lo = dates[0], hi = dates.at(-1);
     const startFrom = lo < todayStr ? todayStr : lo;
     for (let d = new Date(startFrom + 'T12:00:00'); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
       const ds = iso(d);
-      if (d.getDay() === 5 && ds !== '2026-12-25' && ds !== '2027-01-01' && !dates.includes(ds)) off.push(ds);
+      if (ruleApplies(ruleById.babyStorytime, ds) && !dates.includes(ds)) off.push(ds);
     }
     const before = (ruleExceptions.babyStorytime?.off ?? []).slice().sort();
     if (JSON.stringify(off.sort()) !== JSON.stringify(before)) changes.push(`NVCL Baby Storytime: rule exceptions ${JSON.stringify(before)} -> ${JSON.stringify(off.sort())}`);

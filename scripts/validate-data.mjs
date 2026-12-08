@@ -79,6 +79,34 @@ export function validateData(root) {
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
 
+  // Standing rules: ids unique, fields present, dates/times valid.
+  let rules = [];
+  try { rules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules ?? []; }
+  catch (e) { err('data/standing-rules.json', `unreadable: ${e.message}`); }
+  const ruleIds = new Set();
+  for (const [i, r] of rules.entries()) {
+    const where = `data/standing-rules.json rules[${i}] (${r.id ?? '?'})`;
+    if (!r.id || typeof r.id !== 'string') err(where, 'missing id');
+    if (ruleIds.has(r.id)) err(where, `duplicate id ${r.id}`);
+    ruleIds.add(r.id);
+    for (const f of ['title', 'venue', 'kind', 'source', 'url']) if (typeof r[f] !== 'string' || !r[f]) err(where, `missing ${f}`);
+    checkTime(where, r.start, r.end);
+    if (!Array.isArray(r.kids) || r.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    if (!KNOWN_SOURCES.has(r.source)) err(where, `unknown source ${JSON.stringify(r.source)}`);
+    if (r.daysOfWeek && r.daysOfWeek.some((d) => typeof d !== 'number' || d < 0 || d > 6)) err(where, 'daysOfWeek must be 0-6');
+    checkDates(where, r.dates);
+    checkDates(where, r.excludeDates);
+    for (const range of r.excludeRanges ?? []) {
+      if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad excludeRange ${JSON.stringify(range)}`);
+    }
+    if (r.startDate && !isRealDate(r.startDate)) err(where, `bad startDate ${r.startDate}`);
+    if (r.endDate && !isRealDate(r.endDate)) err(where, `bad endDate ${r.endDate}`);
+    if (!r.dates && !r.daysOfWeek) err(where, 'needs dates or daysOfWeek');
+  }
+  for (const id of Object.keys(exceptions)) {
+    if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
+  }
+
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".
   for (const s of events.sessions ?? []) {

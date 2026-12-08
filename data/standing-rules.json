@@ -1,0 +1,285 @@
+{
+  "notes": "Standing weekly rules for the calendar, shared by the scraper and the page. The scraper uses ruleApplies() to compute which dates a rule should show (and records rule exceptions where the live calendar disagrees); the page uses the same rules to render events. Edit dates here and both sides follow — do not hardcode these dates in scripts/scrape.mjs or site/app.js. Rule ids pancakes, learningTogether, babyBasics and babyStorytime are the ones with rule exceptions in data/rule-exceptions.json.",
+  "rules": [
+    {
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "end": "11:30",
+      "excludeRanges": [
+        {
+          "from": "2026-12-21",
+          "to": "2027-01-01"
+        }
+      ],
+      "id": "strongStart",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "StrongStart",
+      "source": "sd44",
+      "start": "09:00",
+      "timeLabel": "Morning · see centres",
+      "title": "StrongStart — pick a centre",
+      "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/",
+      "venue": "Lynnmour / Eastview / Boundary 9:00–11:30 AM · Montroyal / Seymour Heights / Westview 9:30 AM–12:00 PM · Norgate 10:00 AM–12:30 PM · Free"
+    },
+    {
+      "daysOfWeek": [
+        0
+      ],
+      "end": "11:30",
+      "excludeDates": [
+        "2026-12-27",
+        "2027-01-03"
+      ],
+      "id": "pancakes",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Thrive",
+      "source": "thrive",
+      "start": "09:30",
+      "title": "Pancakes & Play — Thrive Maplewood",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "venue": "399 Seymour River Place · Dads & male caregivers · Free pancakes"
+    },
+    {
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "end": "11:30",
+      "excludeDates": [
+        "2026-12-21"
+      ],
+      "excludeRanges": [
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-31"
+        }
+      ],
+      "id": "learningTogether",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Thrive",
+      "source": "thrive",
+      "start": "09:30",
+      "title": "Learning Together Through Play — Thrive Maplewood",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "venue": "399 Seymour River Place · Ages 0–6 · Free · First-come, first-served"
+    },
+    {
+      "daysOfWeek": [
+        5
+      ],
+      "end": "10:45",
+      "excludeDates": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "id": "babyStorytime",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "10:15",
+      "timeLabel": "10:15–10:45 AM & 11:15–11:45 AM",
+      "title": "Baby Storytime — City Library",
+      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "venue": "North Vancouver City Library · Up to 24 mo · Free · Two sittings 10:15 & 11:15 AM"
+    },
+    {
+      "daysOfWeek": [
+        4
+      ],
+      "end": "14:30",
+      "excludeRanges": [
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-31"
+        }
+      ],
+      "id": "babyBasics",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "thrive",
+      "start": "13:00",
+      "title": "Baby Basics — Thrive Maplewood",
+      "url": "https://www.familyservices.bc.ca/find-support/group-programs/",
+      "venue": "399 Seymour River Place · 0–18 mo · Free"
+    },
+    {
+      "daysOfWeek": [
+        2
+      ],
+      "end": "11:30",
+      "endDate": "2026-12-22",
+      "id": "babySocialParkgateTue",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "10:30",
+      "title": "Baby Social — Parkgate Library",
+      "url": "https://nvdpl.events.mylibrary.digital/event?id=346281",
+      "venue": "Parkgate Library · 0–18 mo · Siblings welcome · Free"
+    },
+    {
+      "dates": [
+        "2026-12-09",
+        "2026-12-16",
+        "2027-01-06"
+      ],
+      "end": "14:00",
+      "id": "babySocialCapilano",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "13:00",
+      "title": "Baby Social — Capilano Library",
+      "url": "https://nvdpl.events.mylibrary.digital/event?id=346281",
+      "venue": "Capilano Library · 0–18 mo · Siblings welcome · Free"
+    },
+    {
+      "daysOfWeek": [
+        3
+      ],
+      "end": "12:00",
+      "id": "babySocialParkgateWed",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "11:00",
+      "startDate": "2027-01-13",
+      "title": "Baby Social — Parkgate Library",
+      "url": "https://nvdpl.events.mylibrary.digital/event?id=346281",
+      "venue": "Parkgate Library · 0–18 mo · Siblings welcome · Free · January schedule — Wednesdays"
+    },
+    {
+      "daysOfWeek": [
+        1
+      ],
+      "end": "14:00",
+      "id": "babySocialLynnValley",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "13:00",
+      "startDate": "2027-01-11",
+      "title": "Baby Social — Lynn Valley Library",
+      "url": "https://nvdpl.events.mylibrary.digital/event?id=346281",
+      "venue": "Lynn Valley Library · 0–18 mo · Siblings welcome · Free"
+    },
+    {
+      "daysOfWeek": [
+        2
+      ],
+      "end": "11:00",
+      "id": "babytimeLynnValley",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "10:30",
+      "startDate": "2027-01-12",
+      "title": "Babytime — Lynn Valley Library",
+      "url": "https://www.nvdpl.ca",
+      "venue": "Lynn Valley Library · Pre-walkers · Free"
+    },
+    {
+      "daysOfWeek": [
+        3
+      ],
+      "end": "11:00",
+      "id": "babytimeParkgate",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "10:30",
+      "startDate": "2027-01-13",
+      "title": "Babytime — Parkgate Library",
+      "url": "https://www.nvdpl.ca",
+      "venue": "Parkgate Library · Pre-walkers · Free"
+    },
+    {
+      "daysOfWeek": [
+        3
+      ],
+      "end": "13:30",
+      "id": "babytimeCapilano",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "libraries",
+      "start": "13:00",
+      "startDate": "2027-01-13",
+      "title": "Babytime — Capilano Library",
+      "url": "https://www.nvdpl.ca",
+      "venue": "Capilano Library · Pre-walkers · Free"
+    },
+    {
+      "daysOfWeek": [
+        1
+      ],
+      "end": "11:00",
+      "id": "motherGooseParkgate",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby · Registered",
+      "source": "parkgate",
+      "start": "10:00",
+      "startDate": "2027-01-04",
+      "title": "Mother Goose — Parkgate",
+      "url": "https://parkgatesociety.ca/family/mother-goose/",
+      "venue": "Parkgate Community Centre · Pre-crawlers · Free · Pre-register"
+    },
+    {
+      "daysOfWeek": [
+        1
+      ],
+      "end": "14:00",
+      "id": "babyAndMeParkgate",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "parkgate",
+      "start": "12:30",
+      "startDate": "2027-01-04",
+      "title": "Baby & Me — Parkgate",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "venue": "Parkgate Community Centre · 0–18 mo · Siblings welcome · Free"
+    }
+  ]
+}
