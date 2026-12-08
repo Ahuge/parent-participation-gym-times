@@ -64,8 +64,12 @@
       "hash": "4fc2a39f0f87888367d4bdcb9725d49706b3c01e7e0255911bcc1aebf3ebd4a2",
       "status": "ok"
     },
-    "nvrc-swims": {
+    "nvrc-karen-magnussen-swims": {
       "hash": "cf4a3cba2562676775ffa19681d023928b5ad10d1be33ce7414edf790b6af8e3",
+      "status": "ok"
+    },
+    "nvrc-harry-jerome-swims": {
+      "hash": "3ab39d47b55d14d9bfc35d4ab67c3b6e4d84534a6403b3f0a36ef9480516beba",
       "status": "ok"
     },
     "sd44-strongstart": {
@@ -89,11 +93,11 @@
       "status": "ok"
     },
     "nvcl-baby-storytime": {
-      "hash": "27513d221c443757bcbae51d4c27b1e662df6eb0e1fab05ebbebc886300a7858",
+      "hash": "4ff6f49084c539c83801520d4dbd1125ee113a1b90238be60385681767181db2",
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "a83f0f4eb79c15d80955b1cd8bebebab17563867eaa265c89cf77efc45c08e9d",
+      "hash": "99b80c7a741599dbfe9e23e97d6c6c58c2e9370fa95a8457294254429c37ec6a",
       "status": "ok"
     },
     "nsnh-family": {
