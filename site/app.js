@@ -8,22 +8,15 @@ const SESSIONS = /*__SESSIONS__*/[];
    (data/rule-exceptions.json). Keyed by program: pancakes, learningTogether,
    babyBasics, babyStorytime. */
 const RULE_EXCEPTIONS = /*__RULE_EXCEPTIONS__*/{};
-function ruleOff(id, ds){ const e=RULE_EXCEPTIONS[id]; return !!(e?.off && e.off.indexOf(ds)>-1); }
 /* Date the data was last checked, injected by the build (data/events.json). */
 const DATA_UPDATED = "__UPDATED__";
-/* Effective end time for a weekly session on a date, or null when it doesn't run that day. */
-function sessionEndOn(s, ds){
-  if(s.only && s.only.indexOf(ds)===-1) return null;
-  if(s.skip && s.skip.indexOf(ds)>-1) return null;
-  return (s.endOverrides?.[ds]) || s.end;
-}
+/*__CALENDAR__*/
 /* Source pages behind each day-view item's title link. Gym sessions link to
    NVRC's own program page for that exact session where NVRC publishes one;
    the rest link to the North Shore toddler listings page, which lists every
    one of these sessions by centre, day and time. */
 const GYM_URLS = /*__GYM_URLS__*/{};
 const GYM_FALLBACK_URL="https://momiga.com/toddler-activities-north-vancouver/";
-function gymUrl(s){ return GYM_URLS[`${s.centre}|${s.day}|${s.start}`] || GYM_FALLBACK_URL; }
 const SWIM_URL="https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/";
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -199,7 +192,6 @@ function renderUpNext(){
 }
 /* ===== CALENDAR + PICKS (browser-local) ===== */
 const MONTHS_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
-function dateStrOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
@@ -222,43 +214,6 @@ function registerEvent(ev){
   return full;
 }
 /*__RULES_EVAL__*/
-function getEventsForDate(date){
-  const ds=dateStrOf(date), dow=date.getDay(), out=[];
-  const closedDay = ds==="2026-12-25"; // rec centres closed Christmas Day; Jan 1 is handled per-session (only John Braithwaite Fri playtime runs)
-  // Gym playtime (weekly, with the verified per-date exceptions on each session)
-  if(!closedDay){
-    SESSIONS.filter(s=>s.day===dow).forEach(s=>{
-      const effEnd=sessionEndOn(s,ds);
-      if(!effEnd) return;
-      out.push({dateStr:ds, title:`${s.centre} — ${s.label}`, venue:s.full, start:s.start, end:effEnd, kids:s.kids, kind:"Gym playtime", source:"nvrc", url:gymUrl(s)});
-    });
-  }
-  // Karen Magnussen pool swims. Dec 21 – Jan 2 is a holiday schedule: NO Adult / Early Years
-  // swims, and only three Public Swims fit entirely inside 8 AM–5 PM. Outside that window the
-  // standard weekly pattern applies (posted through Mar 12, 2027).
-  const HOLIDAY_SWIMS={"2026-12-24":["09:00","16:00"],"2026-12-31":["09:00","16:00"],"2027-01-01":["09:00","17:00"]};
-  if(ds>="2026-12-21" && ds<="2027-01-02"){
-    const hs=HOLIDAY_SWIMS[ds];
-    if(hs) out.push({dateStr:ds, title:"Karen Magnussen Pool — Public Swim", venue:"Karen Magnussen Community Recreation Centre · Pool · Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 2", start:hs[0], end:hs[1], kids:["jasper"], kind:"Pool swim", source:"nvrc", url:SWIM_URL});
-  } else if(!closedDay){
-    SWIM_SESSIONS.filter(s=>s.day===dow).forEach(s=>{
-      out.push({dateStr:ds, title:`Karen Magnussen Pool — ${s.label}`, venue:"Karen Magnussen Community Recreation Centre · Pool · Posted weekly pattern — re-check NVRC for dates beyond the posted window", start:s.start, end:s.end, kids:s.kids, kind:"Pool swim", source:"nvrc", url:SWIM_URL});
-    });
-  }
-  // Standing weekly rules from data/standing-rules.json (shared with the
-  // scraper). Rule exceptions from the daily scrape hide a rule on a date
-  // the live calendar does not list.
-  for (const rule of STANDING_RULES) {
-    if (ruleApplies(rule, ds) && !ruleOff(rule.id, ds)) {
-      out.push({dateStr:ds, title:rule.title, venue:rule.venue, start:rule.start, end:rule.end, timeLabel:rule.timeLabel, kids:rule.kids, kind:rule.kind, source:rule.source, url:rule.url});
-    }
-  }
-  for (const e of SPECIAL_EVENTS.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, kids: e.kids, kind: e.kind, source: e.source || 'other', url: SPECIAL_URLS[e.title] || '' });
-  }
-  return out.map(registerEvent).sort((a,b)=>(a.start||"99").localeCompare(b.start||"99"));
-}
-
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
@@ -286,6 +241,15 @@ let selectedDateStr=dateStrOf(_now0);
 // The visible timeline window, for the once-a-minute "Now" line nudge.
 let tlWindow=null;
 
+// The data the shared calendar logic reads, assembled once per render
+// from the page's injected data. scripts/calendar.mjs is the same code the
+// tests exercise; the build inlines it above.
+const PAGE_EVENTS_CTX = {
+  sessions: SESSIONS, swimSessions: SWIM_SESSIONS, specialEvents: SPECIAL_EVENTS,
+  specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
+  gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
+  register: registerEvent, ruleApplies,
+};
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
   title.textContent=`${MONTHS_FULL[calCursor.m]} ${calCursor.y}`;
@@ -297,7 +261,7 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(startDate); d.setDate(startDate.getDate()+i);
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
-    const evs=getEventsForDate(d).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
+    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     html+=`<button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" aria-label="${DAY_NAMES[d.getDay()]} ${MONTHS_FULL[d.getMonth()]} ${d.getDate()} — ${evs.length} activities">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">${pickedCount} picked</span>`:""}
@@ -319,36 +283,10 @@ function tlKindClass(kind){
   if(k.indexOf("library")>-1||k.indexOf("holiday")>-1) return "tl-lib";
   return "tl-misc";
 }
-/* Lay events out Google Calendar-style: cluster overlapping events,
-   then give each event a column inside its cluster so overlaps sit side by side. */
-function layoutTimeline(items){
-  const sorted=items.slice().sort((a,b)=> a.sMin-b.sMin || b.eMin-a.eMin);
-  let cluster=[], clusterEnd=-1;
-  function flush(){
-    if(!cluster.length) return;
-    const cols=[]; // end minute of the last event in each column
-    cluster.forEach(it=>{
-      let placed=-1;
-      for(let i=0;i<cols.length;i++){ if(cols[i]<=it.sMin){ placed=i; break; } }
-      if(placed===-1){ cols.push(it.eMin); placed=cols.length-1; }
-      else cols[placed]=it.eMin;
-      it.col=placed;
-    });
-    cluster.forEach(it=>{ it.cols=cols.length; });
-    cluster=[]; clusterEnd=-1;
-  }
-  sorted.forEach(it=>{
-    if(cluster.length && it.sMin>=clusterEnd) flush();
-    cluster.push(it);
-    clusterEnd=Math.max(clusterEnd,it.eMin);
-  });
-  flush();
-  return sorted;
-}
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   const d=parseDateStr(selectedDateStr);
-  const evs=getEventsForDate(d).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
+  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
   if(!evs.length){
     tlWindow=null;

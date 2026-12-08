@@ -41,6 +41,11 @@ inject('/*__STANDING_RULES__*/[]', safeJsonForScript(standingRules.rules));
 // The shared rule evaluator is dependency-free; strip its export and inline it.
 const rulesEvalSrc = readFileSync(join(root, 'scripts', 'rules.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__RULES_EVAL__*/', rulesEvalSrc);
+// The shared calendar logic (sessionEndOn, getEventsForDate, layoutTimeline)
+// is dependency-free too; same treatment. It takes its data as a ctx the
+// page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
+const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
+inject('/*__CALENDAR__*/', calendarSrc);
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);

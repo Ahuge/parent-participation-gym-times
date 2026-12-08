@@ -149,31 +149,3 @@ export function parseNvcl(plain, today) {
   }
   return [...new Set(out)].sort();
 }
-
-// Bounded concurrency: run up to `limit` async jobs at once, keeping
-// results in input order. The scraper uses it to fetch sources in parallel
-// without hammering any one host.
-export function mapWithConcurrency(items, limit, fn) {
-  return new Promise((resolve, reject) => {
-    const results = new Array(items.length);
-    let next = 0, done = 0, failed = false;
-    if (!items.length) return resolve(results);
-    const run = async () => {
-      while (!failed) {
-        const idx = next++;
-        if (idx >= items.length) return;
-        try {
-          results[idx] = await fn(items[idx], idx);
-        } catch (e) {
-          failed = true;
-          reject(e);
-          return;
-        }
-        if (++done === items.length) resolve(results);
-      }
-    };
-    for (let i = 0; i < Math.min(limit, items.length); i++) run();
-  });
-}
-
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

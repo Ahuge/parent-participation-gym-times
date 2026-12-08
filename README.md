@@ -62,8 +62,15 @@ morning at 8:00am Pacific and:
 - `site/app.js` — all page logic: calendar, day timeline, picks, holidays
   and sign-ups (rendered from `data/highlights.json`), source tabs.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
+  Importing it runs nothing; only `main()` fetches and writes, behind an
+  entrypoint guard.
+- `scripts/lib/utils.mjs` — generic helpers: bounded-concurrency fetching,
+  retries, and the fetch-with-block-detection used by the scraper.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
+- `scripts/calendar.mjs` — the page's calendar logic (session end dates,
+  day events, timeline layout), shared by the page and the tests; the build
+  inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
