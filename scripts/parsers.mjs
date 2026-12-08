@@ -27,10 +27,13 @@ export const stripHtml = (html) => html
   .replace(/&#8211;|&#8212;/g, '-').replace(/&#038;/g, '&')
   .replace(/\s+/g, ' ').trim();
 
-// "Today" in America/Vancouver as YYYY-MM-DD, regardless of the machine's
-// timezone (GitHub Actions runners run on UTC).
+// "Today" in Pacific time as YYYY-MM-DD, regardless of the machine's
+// timezone or its tzdata. BC is on permanent UTC-7 year-round (no clock
+// change since 2026), so a fixed offset is used instead of
+// Intl.DateTimeFormat with America/Vancouver: some systems still resolve
+// that zone as UTC-8 in winter, which dated runs a day off after 11pm.
 export function vancouverDateString(now = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  return new Date(now.getTime() - 7 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
