@@ -49,10 +49,26 @@ function kidTagHTML(kids){
   if(kids && kids.length===1 && kids[0]==="gemma") return '<span class="kid-tag kid-gemma">Gemma</span>';
   return '<span class="kid-tag kid-both">Jasper + Gemma</span>';
 }
+/* The kids, for age labels shown on the page. Gemma's age is computed
+   from her birth date; Jasper's birth date is not on record, so his label
+   stays a stored string until it is. */
+const CHILDREN = {
+  jasper: { name: 'Jasper', ageLabel: '2½' },
+  gemma: { name: 'Gemma', born: '2026-11-25' },
+};
+function ageLabel(key){
+  const c = CHILDREN[key];
+  if (c.born) {
+    const b = parseDateStr(c.born), now = new Date();
+    const months = Math.max(1, (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth()));
+    return months === 1 ? '1 month' : `${months} months`;
+  }
+  return c.ageLabel;
+}
 const FILTER_HINTS = {
   both: '<strong>Both kids</strong> — showing everything, for either child. Activities that work for taking both together are tagged <span class="kid-tag kid-both">Jasper + Gemma</span>',
-  jasper: '<strong>Jasper · 2½</strong> — showing what fits a toddler, including both-kids activities. Gemma-only baby sessions are hidden.',
-  gemma: '<strong>Gemma · 1 month</strong> — showing baby activities (mostly 0–18 months / pre-walkers), plus both-kids activities where she can come along. Jasper-only toddler sessions are hidden.'
+  jasper: `<strong>Jasper · ${ageLabel('jasper')}</strong> — showing what fits a toddler, including both-kids activities. Gemma-only baby sessions are hidden.`,
+  gemma: `<strong>Gemma · ${ageLabel('gemma')}</strong> — showing baby activities (mostly 0–18 months / pre-walkers), plus both-kids activities where she can come along. Jasper-only toddler sessions are hidden.`
 };
 let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
 const SOURCE_LABELS = {nvrc:"NVRC", sd44:"StrongStart · SD44", thrive:"Thrive", parkgate:"Parkgate", libraries:"Libraries", nsnh:"NS Neighbourhood House", capilano:"Capilano Community Services"};
@@ -146,11 +162,10 @@ function relativeLabel(item, now){
   return DAY_NAMES[item.date.getDay()];
 }
 
-function render(){
+function renderUpNext(){
   const now=new Date();
   const upcomingAll=getUpcoming(7,false);
   const upcomingFiltered=getUpcoming(7,true);
-  applyKidFilterToPage();
 
   // Next card follows the active child filter
   const next = upcomingFiltered[0] || upcomingAll[0];
@@ -193,6 +208,7 @@ const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
    extended-playtime dates share a title and a page). */
 const SPECIAL_URLS = /*__SPECIAL_URLS__*/{};
 const STANDING_RULES = /*__STANDING_RULES__*/[];
+const HIGHLIGHTS = /*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null };
 
 const EVENT_REGISTRY={};
 function registerEvent(ev){
@@ -254,6 +270,8 @@ function togglePick(id){
 const _now0=new Date();
 let calCursor={y:_now0.getFullYear(), m:_now0.getMonth()};
 let selectedDateStr=dateStrOf(_now0);
+// The visible timeline window, for the once-a-minute "Now" line nudge.
+let tlWindow=null;
 
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
@@ -320,6 +338,7 @@ function renderDayDetail(){
   const evs=getEventsForDate(d).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
   if(!evs.length){
+    tlWindow=null;
     el.innerHTML=`<div class="day-detail-head"><h3>${label}</h3><span class="badge">Nothing scheduled</span></div><div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
     return;
   }
@@ -335,6 +354,7 @@ function renderDayDetail(){
   const startHour=Math.max(0, Math.min(8, Math.floor(minStart/60)));
   const endHour=Math.min(24, Math.max(17, Math.ceil(maxEnd/60)));
   const startMin=startHour*60, totalMin=(endHour-startHour)*60;
+  tlWindow={startMin, totalMin, hourPx:HOUR_PX};
   const laid=layoutTimeline(items);
 
   // Hour grid lines + labels (plus a closing label at the end hour)
@@ -488,10 +508,97 @@ function renderPlan(){
     };
   });
 })();
-/* Extend the main render with calendar, day detail and plan */
-const _baseRender = render;
-render = function(){ _baseRender(); renderCalendar(); renderDayDetail(); renderPlan(); };
+/* One render path: filters, Up Next, calendar, day detail, plan. The
+   event registry is rebuilt on every render, so it stays bounded to the
+   events on screen instead of growing forever. */
+function render(){
+  for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
+  applyKidFilterToPage();
+  renderUpNext();
+  renderCalendar();
+  renderDayDetail();
+  renderPlan();
+  renderHolidays();
+  renderSignups();
+  document.querySelectorAll('[data-age]').forEach((el) => { el.textContent = ageLabel(el.getAttribute('data-age')); });
+}
+
+/* Seasonal highlights and sign-up cards, from data/highlights.json.
+   Blurbs are author-written HTML (bold, links) — that file is repo content,
+   not user input, so it renders as-is. An item hides once today passes its
+   expiresAfter date; the holidays section hides entirely when empty. */
+function renderHolidays(){
+  const section = document.getElementById('holidays');
+  const list = document.getElementById('holidayList');
+  if (!section || !list) return;
+  const today = dateStrOf(new Date());
+  const items = (HIGHLIGHTS.holidays || []).filter((h) =>
+    (!h.expiresAfter || today <= h.expiresAfter) &&
+    (h.always || (kidMatch(h.kids) && sourceMatch(h.source))));
+  if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
+  section.classList.remove('hidden');
+  list.innerHTML = items.map((h) => {
+    const d = parseDateStr(h.date);
+    const box = h.dateBox || `<span>${DAY_NAMES[d.getDay()].slice(0, 3)}</span><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span>`;
+    const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${escapeHtml(h.tag)}</span>` : '';
+    const kids = h.always ? '' : (h.kidLabel
+      ? `<span class="kid-tag kid-${h.kids.length > 1 ? 'both' : (h.kids[0] || 'both')}">${escapeHtml(h.kidLabel)}</span>`
+      : kidTagHTML(h.kids));
+    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${kids}</strong><span>${h.blurb}</span></div></article>`;
+  }).join('');
+}
+
+function renderSignups(){
+  const section = document.getElementById('signups');
+  const grid = document.getElementById('signupGrid');
+  const noticeEl = document.getElementById('signupNotice');
+  if (!section || !grid) return;
+  const today = dateStrOf(new Date());
+  const notice = HIGHLIGHTS.notice;
+  const noticeLive = notice && (!notice.expiresAfter || today <= notice.expiresAfter);
+  if (noticeEl) {
+    noticeEl.classList.toggle('hidden', !noticeLive);
+    if (noticeLive) noticeEl.innerHTML = `<strong>⏰ ${escapeHtml(notice.title)}</strong><p>${notice.body}</p>`;
+  }
+  const items = (HIGHLIGHTS.signups || []).filter((s) =>
+    (!s.expiresAfter || today <= s.expiresAfter) &&
+    kidMatch(s.kids) && sourceMatch(s.source));
+  grid.innerHTML = items.map((s) => {
+    const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
+    return `<div class="prog"><h3>${escapeHtml(s.title)} ${kidTagHTML(s.kids)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
+  }).join('');
+  section.classList.toggle('hidden', !items.length && !noticeLive);
+}
 
 render();
-// Refresh next calculation every minute
-setInterval(render, 60000);
+// Once a minute, only refresh what actually moves: the Up Next card and
+// the timeline "Now" line. A full re-render would destroy the DOM the user
+// is interacting with, so it happens only when the day or hour changes.
+// Nothing runs while the tab is hidden.
+let lastTickDay = dateStrOf(new Date()), lastTickHour = new Date().getHours();
+setInterval(() => {
+  if (document.hidden) return;
+  const now = new Date();
+  if (dateStrOf(now) !== lastTickDay || now.getHours() !== lastTickHour) {
+    lastTickDay = dateStrOf(now); lastTickHour = now.getHours();
+    render();
+    return;
+  }
+  renderUpNext();
+  moveNowLine(now);
+}, 60000);
+
+// Reposition the timeline "Now" line for the current time without
+// rebuilding the day view. Falls back to a day re-render when the line
+// needs to appear or disappear.
+function moveNowLine(now){
+  if (!tlWindow || selectedDateStr !== dateStrOf(now)) return;
+  const nowMin = now.getHours()*60 + now.getMinutes();
+  const line = document.querySelector('.tl-now');
+  if (nowMin < tlWindow.startMin || nowMin > tlWindow.startMin + tlWindow.totalMin) {
+    if (line) renderDayDetail();
+    return;
+  }
+  if (!line) { renderDayDetail(); return; }
+  line.style.top = `${(nowMin - tlWindow.startMin)/60*tlWindow.hourPx}px`;
+}

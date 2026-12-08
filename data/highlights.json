@@ -1,0 +1,321 @@
+{
+  "holidays": [
+    {
+      "title": "Family Funtime — Capilano Library",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "libraries"
+      ],
+      "blurb": "10:30 AM – 12:00 PM • North Vancouver District Public Library, Capilano • Ages 0–5. Self-guided free play with toys and books — Gemma in the carrier, Jasper playing. Also the <b>last StrongStart morning before winter break</b> — all 7 centres run their usual morning sessions today (they're in the calendar above; see StrongStart in About the sources below).",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "date": "2026-12-18",
+      "expiresAfter": "2026-12-18"
+    },
+    {
+      "title": "Baby Social — Parkgate Library",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "libraries"
+      ],
+      "blurb": "10:30 AM • For 0–18-month-old babies and caregivers, <b>siblings welcome</b> — so Jasper can come too. Free play with library toys, no registration. This is the one baby session that keeps running into the holiday week (also Tue Dec 8 &amp; 15).",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "kidLabel": "Gemma · siblings welcome",
+      "date": "2026-12-22",
+      "expiresAfter": "2026-12-22"
+    },
+    {
+      "title": "The Enchanted Delbrook Family Holiday Event",
+      "kids": [
+        "jasper"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "blurb": "10:00 AM – 2:00 PM • Delbrook Rec Centre • Ages 1+. Cookie decorating, holiday goodies, a snowball fight and ornament-making 10 AM–12 PM, then the holiday program continues to 2 PM. Best single holiday event in the window for his age.",
+      "tag": "$5",
+      "tagClass": "tag-paid",
+      "date": "2026-12-19",
+      "expiresAfter": "2026-12-19"
+    },
+    {
+      "title": "Winter Storytime &amp; Craft — Capilano Library",
+      "kids": [
+        "jasper"
+      ],
+      "source": [
+        "libraries"
+      ],
+      "blurb": "11:00 AM • Ages 2–6. Winter stories followed by a simple craft — right in Jasper's range if Delbrook feels like a lot.",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "date": "2026-12-19",
+      "expiresAfter": "2026-12-19"
+    },
+    {
+      "title": "Pancakes &amp; Play — Thrive Maplewood",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "thrive"
+      ],
+      "blurb": "9:30 – 11:30 AM • For dads &amp; male caregivers — see Thrive in About the sources below. Plus the usual Sunday gym playtime — John Braithwaite 9–11 AM, Lynn Creek 8–10 AM &amp; 12:15–2:15 PM, Delbrook 8:30–10:30 AM, Ron Andrews 3–5 PM.",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "date": "2026-12-20",
+      "expiresAfter": "2026-12-20"
+    },
+    {
+      "title": "Thrive: Learning Together Through Play — Maplewood",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "thrive"
+      ],
+      "blurb": "9:30 – 11:30 AM • The only Thrive session listed that week — everything else at Thrive pauses after today until the New Year. First-come, first-served.",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "date": "2026-12-21",
+      "expiresAfter": "2026-12-21"
+    },
+    {
+      "title": "Camp Delbrook: Littlest Campers, Winter Break (2–3 yrs)",
+      "kids": [
+        "jasper"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "blurb": "9:15 – 11:15 AM • Delbrook • A short morning camp built for exactly his age — imagination, arts &amp; crafts, songs, stories and play. Runs again Mon Dec 28, same time. This is a registered camp, not a drop-in — book through NVRC and pack a snack and drink. The 3–5 yrs Little Campers (11:45 AM–2:45 PM) is a touch old for him yet.",
+      "tag": "Register · $68.94",
+      "tagClass": "tag-reg",
+      "date": "2026-12-21",
+      "expiresAfter": "2026-12-21"
+    },
+    {
+      "title": "Last day: Peak of Christmas &amp; Shipyards Market",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "other"
+      ],
+      "blurb": "Both run until Dec 24. Grouse Mountain's Peak of Christmas (elf headquarters, letter to Santa, DIY ornaments) and the Shipyards Christmas Market in Lower Lonsdale make good family outings — go early in the day, before nap time and the crowds.",
+      "tag": "Paid",
+      "tagClass": "tag-paid",
+      "date": "2026-12-24",
+      "expiresAfter": "2026-12-24"
+    },
+    {
+      "title": "Extended playtime — Ron Andrews",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "blurb": "8:30 AM – 4:30 PM • NVRC lists a marathon Saturday session over the break (vs. the usual 8:30 AM–12 PM). Repeats Sat Jan 2. Delbrook 8:30–10:30 AM also runs Dec 26 — but the regular Saturday sessions at Lynn Creek and Lions Gate do NOT run that day.",
+      "tag": "$2",
+      "tagClass": "tag-paid",
+      "date": "2026-12-26",
+      "expiresAfter": "2026-12-26"
+    },
+    {
+      "title": "Sunday playtime carries on",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "blurb": "John Braithwaite 9–11 AM is confirmed in NVRC's listings for Sun Dec 27 (and Sun Dec 20 &amp; Jan 3). No Pancakes &amp; Play on Dec 27 or Jan 3 — Thrive is dark those Sundays.",
+      "tag": "$2",
+      "tagClass": "tag-paid",
+      "date": "2026-12-27",
+      "expiresAfter": "2026-12-27"
+    },
+    {
+      "title": "New Year's Day: John Braithwaite playtime runs",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "blurb": "9:30 – 11:30 AM • The only gym playtime session on Jan 1 — no Lynn Creek, Lions Gate or Parkgate playtime that day. Karen Magnussen also runs a holiday public swim, 9:00 AM – 5:00 PM.",
+      "tag": "$2",
+      "tagClass": "tag-paid",
+      "date": "2027-01-01",
+      "expiresAfter": "2027-01-01"
+    },
+    {
+      "title": "What's closed over the break",
+      "kids": [],
+      "source": [],
+      "blurb": "<b>StrongStart:</b> closed Dec 21 – Jan 1 (school winter break), back Mon Jan 4. <b>Thrive:</b> no sessions Dec 22–31 in the published calendar. <b>Libraries:</b> Babytime ended Dec 1–2 for the fall session and restarts in January — Baby Social at Parkgate is the exception, running Tue Dec 22. Daycare note: Blossoms is closed Dec 21 – Jan 5, so these are your weekday fillers.",
+      "always": true,
+      "date": "2026-12-21",
+      "dateBox": "<span>Dec</span><b>21–1</b><span>Jan</span>",
+      "expiresAfter": "2027-01-01"
+    },
+    {
+      "title": "StrongStart is back — and Parkgate baby programs restart",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "sd44",
+        "parkgate",
+        "libraries"
+      ],
+      "blurb": "Schools reopen Mon Jan 4 and StrongStart resumes its normal Mon–Fri mornings. The same Monday, Parkgate's <b>Mother Goose</b> winter block (Mon 10–11 AM, pre-register — see Sign-ups below) and <b>Baby &amp; Me</b> (Mon 12:30–2:00 PM, drop-in) restart for Gemma.",
+      "tag": "Free",
+      "tagClass": "tag-free",
+      "date": "2027-01-04",
+      "expiresAfter": "2027-01-04"
+    }
+  ],
+  "signups": [
+    {
+      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
+      "kids": [
+        "jasper"
+      ],
+      "source": [
+        "nvrc"
+      ],
+      "when": "Registered · $68.94 · Mon Dec 21 &amp; Mon Dec 28, 9:15–11:15 AM · Delbrook",
+      "body": "A short morning camp built for exactly Jasper's age — imagination, arts &amp; crafts, songs, stories and play. This is a registered camp, not a drop-in: book through NVRC and pack a snack and drink. The 3–5 yrs Little Campers (11:45 AM–2:45 PM) is a touch old for him yet. <a href=\"https://campmatch.ca/camp/north-vancouver-recreation/camp-delbrook-littlest-campers-winter-break-2-3yrs-north-vancouver\" target=\"_blank\" rel=\"noopener\">Camp details ↗</a>",
+      "sourceLabel": "NVRC",
+      "expiresAfter": "2026-12-28"
+    },
+    {
+      "title": "Mother Goose — Parkgate",
+      "kids": [
+        "gemma"
+      ],
+      "source": [
+        "parkgate"
+      ],
+      "when": "Registered · Free · Mon 10:00–11:00 AM · Parkgate Community Centre",
+      "body": "Free <b>10-week</b> Parent-Child Mother Goose, <b>best suited for pre-crawlers</b> — rhymes, songs and stories for language development and bonding. Blocks run <b>Sep 14–Nov 30, 2026 · Jan 4–Mar 8, 2027 · Apr 5–Jun 14, 2027</b> (no class on stat holidays). <b>Pre-registration required:</b> contact Alicia at <a href=\"mailto:atodhunter@parkgatesociety.ca\">atodhunter@parkgatesociety.ca</a> · 604-924-7300. <a href=\"https://parkgatesociety.ca/family/mother-goose/\" target=\"_blank\" rel=\"noopener\">Parkgate Mother Goose ↗</a>",
+      "sourceLabel": "Parkgate",
+      "expiresAfter": "2027-06-14"
+    },
+    {
+      "title": "Mother Goose — City Library, Infants",
+      "kids": [
+        "gemma"
+      ],
+      "source": [
+        "libraries",
+        "thrive"
+      ],
+      "when": "Registered · Free · Tue Jan 12 – Mar 9, 2027, 11:00 AM–12:00 PM · North Vancouver City Library",
+      "body": "Parent-Child Mother Goose for infants, run via Thrive / Family Services at the City Library. Registered and in high demand — December registration is open now, and the form asks whether you can commit to all ten sessions. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
+      "sourceLabel": "City Library · via Thrive",
+      "expiresAfter": "2027-03-09"
+    },
+    {
+      "title": "Mother Goose — City Library, Toddlers",
+      "kids": [
+        "jasper"
+      ],
+      "source": [
+        "libraries",
+        "thrive"
+      ],
+      "when": "Registered · Free · Tue Jan 12 – Mar 9, 2027, 9:45–10:45 AM · North Vancouver City Library",
+      "body": "The toddler companion to the infants' group above — same Tuesdays, the hour before, so one trip can cover both kids if you book both places. Registered via Thrive / Family Services; register in December. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
+      "sourceLabel": "City Library · via Thrive",
+      "expiresAfter": "2027-03-09"
+    },
+    {
+      "title": "Mother Goose — West Vancouver Memorial Library",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "libraries"
+      ],
+      "when": "Registered · Free · Wed Jan 6 – Mar 10, 2027 · Toddlers 10:15–11:15 AM · Infants 11:30 AM–12:30 PM",
+      "body": "Back-to-back toddler and infant groups on Wednesday mornings — Jasper's group first, then Gemma's. Both are registered and in high demand, so register in December. <a href=\"https://westvanlibrary.ca\" target=\"_blank\" rel=\"noopener\">West Vancouver Memorial Library ↗</a>",
+      "sourceLabel": "West Van Library",
+      "expiresAfter": "2027-03-10"
+    },
+    {
+      "title": "StrongStart — one-time registration",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "sd44"
+      ],
+      "when": "Register once · Free · Drop-in after that · School days, mornings",
+      "body": "StrongStart itself is drop-in, but you <b>register once at the centre you'll use most</b>: bring the completed StrongStart registration form to the facilitator on your first visit (don't email it in) and check in with them when you arrive. Jasper (2½) is right in the 0–5 range and Gemma is eligible from birth. Questions: <a href=\"mailto:earlylearning@sd44.ca\">earlylearning@sd44.ca</a>. <a href=\"https://www.sd44.ca/programs--services/early-learning/strongstart/\" target=\"_blank\" rel=\"noopener\">SD44 — StrongStart ↗</a>",
+      "sourceLabel": "StrongStart · SD44"
+    },
+    {
+      "title": "Sunshine Song &amp; Play Time — NSNH",
+      "kids": [
+        "gemma"
+      ],
+      "source": [
+        "nsnh"
+      ],
+      "when": "Watched · Free drop-in · Newborn–18 months · No current dates",
+      "body": "Free drop-in song and play time for newborn to 18 months at North Shore Neighbourhood House. The fall series ran Mondays and <b>ended Nov 16, 2026</b>, and <b>January dates are not posted yet</b> — so there's nothing to book or attend right now. This card is here so it isn't lost: check NSNH for the next term before planning around it. <a href=\"https://www.nsnh.bc.ca/family-programs/\" target=\"_blank\" rel=\"noopener\">NSNH — Family Programs ↗</a>",
+      "sourceLabel": "NS Neighbourhood House"
+    },
+    {
+      "title": "Mother Goose — Capilano Community Services",
+      "kids": [
+        "gemma"
+      ],
+      "source": [
+        "capilano"
+      ],
+      "when": "Watched · Registered · Newborn–15 months · No current dates · Lions Gate",
+      "body": "Parent-Child Mother Goose for newborn to 15 months, run by Capilano Community Services at Lions Gate Community Recreation Centre. The fall series <b>ended Nov 13, 2026</b> and <b>no new term is posted yet</b> — don't plan on a January start until Capilano confirms one. Watch their family programs page for the next block. <a href=\"https://www.capservices.ca/programs-services/family-and-children/\" target=\"_blank\" rel=\"noopener\">Capilano — Family &amp; Children ↗</a>",
+      "sourceLabel": "Capilano Community Services"
+    },
+    {
+      "title": "Easter Bunny Breakfast — NSNH",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "source": [
+        "nsnh"
+      ],
+      "when": "One-off · Sat Mar 13, 2027, 9:30–11:30 AM · NSNH",
+      "body": "Family one-off Easter Bunny Breakfast at North Shore Neighbourhood House — also in the calendar on Mar 13, 2027 so you can pick it there. <a href=\"https://www.nsnh.bc.ca/venue/nsnh-inman-room-2/\" target=\"_blank\" rel=\"noopener\">NSNH — Inman Room venue ↗</a> · <a href=\"https://www.nsnh.bc.ca/family-programs/\" target=\"_blank\" rel=\"noopener\">Family Programs ↗</a>",
+      "sourceLabel": "NS Neighbourhood House",
+      "expiresAfter": "2027-03-13"
+    }
+  ],
+  "notice": {
+    "title": "Two sign-ups to do in December",
+    "body": "<b>Parkgate Mother Goose</b> (free, 10 weeks, Mondays 10–11 AM from Jan 4) — email Alicia at <a href=\"mailto:atodhunter@parkgatesociety.ca\">atodhunter@parkgatesociety.ca</a> to register. <b>City Library Mother Goose — Infants</b> (Tuesdays Jan 12 – Mar 9, 11 AM–12 PM) — December registration is open now via Thrive / Family Services and it fills up; the form asks if you can commit to all ten sessions.",
+    "expiresAfter": "2026-12-31"
+  },
+  "notes": "Seasonal highlights and sign-up cards, rendered by site/app.js. Blurbs are author-written HTML (bold, links) — this file is repo content, not user input. An item hides once today passes its expiresAfter date; the holidays section hides entirely when empty."
+}

@@ -40,9 +40,12 @@ if (!standingRules) throw new Error('data/standing-rules.json is missing');
 inject('/*__STANDING_RULES__*/[]', safeJsonForScript(standingRules.rules));
 // The shared rule evaluator is dependency-free; strip its export and inline it.
 const rulesEvalSrc = readFileSync(join(root, 'scripts', 'rules.mjs'), 'utf8').replace(/^export /gm, '');
-inject('/*__RULES_EVAL__*/', () => rulesEvalSrc);
+inject('/*__RULES_EVAL__*/', rulesEvalSrc);
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
+const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);
+if (!highlights) throw new Error('data/highlights.json is missing');
+inject('/*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null }', safeJsonForScript(highlights));
 
 // Inline the assets so the output is one file.
 if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error('site/index.html is missing the styles.css link');

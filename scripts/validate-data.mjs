@@ -107,6 +107,31 @@ export function validateData(root) {
     if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
 
+  // Highlights: holiday items and sign-up cards.
+  let highlights = null;
+  try { highlights = JSON.parse(readFileSync(join(root, 'data', 'highlights.json'), 'utf8')); }
+  catch (e) { err('data/highlights.json', `unreadable: ${e.message}`); }
+  if (highlights) {
+    for (const [i, h] of (highlights.holidays ?? []).entries()) {
+      const where = `data/highlights.json holidays[${i}] (${h.title ?? '?'})`;
+      if (typeof h.title !== 'string' || !h.title) err(where, 'missing title');
+      if (typeof h.blurb !== 'string' || !h.blurb) err(where, 'missing blurb');
+      if (!isRealDate(h.date)) err(where, `bad date ${h.date}`);
+      if (h.expiresAfter && !isRealDate(h.expiresAfter)) err(where, `bad expiresAfter ${h.expiresAfter}`);
+      if (!h.always && (!Array.isArray(h.kids) || h.kids.some((k) => k !== 'jasper' && k !== 'gemma'))) err(where, 'kids must be an array of jasper/gemma');
+      if (!h.always && (!Array.isArray(h.source) || h.source.some((s) => !KNOWN_SOURCES.has(s)))) err(where, 'unknown source');
+    }
+    for (const [i, s] of (highlights.signups ?? []).entries()) {
+      const where = `data/highlights.json signups[${i}] (${s.title ?? '?'})`;
+      if (typeof s.title !== 'string' || !s.title) err(where, 'missing title');
+      if (typeof s.body !== 'string' || !s.body) err(where, 'missing body');
+      if (typeof s.when !== 'string' || !s.when) err(where, 'missing when');
+      if (s.expiresAfter && !isRealDate(s.expiresAfter)) err(where, `bad expiresAfter ${s.expiresAfter}`);
+      if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+      if (!Array.isArray(s.source) || s.source.some((x) => !KNOWN_SOURCES.has(x))) err(where, 'unknown source');
+    }
+  }
+
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".
   for (const s of events.sessions ?? []) {
