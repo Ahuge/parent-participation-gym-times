@@ -1,5 +1,6 @@
 # Built by scripts/build.mjs; the workflow rebuilds it on every run and
 # uploads the workspace to Pages, so it is not committed.
 /index.html
+/dist/
 node_modules/
 .DS_Store
