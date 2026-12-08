@@ -195,9 +195,10 @@ const MONTHS_FULL=["January","February","March","April","May","June","July","Aug
 function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
-/* Only swims that fit entirely inside 8:00 AM–5:00 PM are listed — evening $2 swims,
-   Monday low-sensory, Thursday Big Wave, Monday afternoon public swim and the
-   Sat/Sun public swims all run past 5 PM, so they're deliberately left out. */
+/* Swims are listed when they at least partially overlap 8:00 AM–5:00 PM
+   (Alex's rule, Dec 8, 2026) — so the Mon afternoon, Thu Big Wave, Fri $2 and
+   Sat/Sun public swims are in even though they run past 5 PM. The Mon
+   low-sensory and Tue/Wed evening $2 swims start after 5 PM, so they stay out. */
 const SWIM_SESSIONS = /*__SWIM_SESSIONS__*/[];
 const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
 /* Source page for each one-off event, keyed by title (both camp dates and both

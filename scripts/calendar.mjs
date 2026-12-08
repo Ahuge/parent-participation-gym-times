@@ -40,7 +40,7 @@ export function getEventsForDate(date, ctx) {
     });
   }
   // Karen Magnussen pool swims. Dec 21 – Jan 2 is a holiday schedule: NO Adult / Early Years
-  // swims, and only three Public Swims fit entirely inside 8 AM–5 PM. Outside that window the
+  // swims; the three Public Swims below are the verified ones. Outside that window the
   // standard weekly pattern applies (posted through Mar 12, 2027).
   const HOLIDAY_SWIMS = { '2026-12-24': ['09:00', '16:00'], '2026-12-31': ['09:00', '16:00'], '2027-01-01': ['09:00', '17:00'] };
   if (ds >= '2026-12-21' && ds <= '2027-01-02') {

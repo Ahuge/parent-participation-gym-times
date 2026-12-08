@@ -103,7 +103,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Only Karen Magnussen swims fitting entirely inside 8:00am–5:00pm are shown.
+- Anything at least partially inside 8:00am–5:00pm is shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
