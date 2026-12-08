@@ -173,13 +173,22 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0"
     },
     {
-      "id": "nvrc-swims",
+      "id": "nvrc-karen-magnussen-swims",
       "keywords": [
         "Early Years",
         "Public Swim"
       ],
       "name": "Karen Magnussen swims (SwimScout mirror)",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
+    },
+    {
+      "id": "nvrc-harry-jerome-swims",
+      "keywords": [
+        "Public Swim Leisure Pool",
+        "Public Swim Whole Pool"
+      ],
+      "name": "Harry Jerome swims (SwimScout mirror)",
+      "url": "https://swimscout.ca/bc/north-vancouver/pools/harry-jerome-community-recreation-centre/"
     },
     {
       "id": "sd44-strongstart",
@@ -289,5 +298,5 @@
       "url": "https://www.unitedstrangerscoffee.com/events-happenings"
     }
   ],
-  "poolRule": "Karen Magnussen swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included)."
+  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome sessions are dated through Dec 31, 2026; no Jan 1-5, 2027 public swims were posted when checked Dec 8, 2026."
 }

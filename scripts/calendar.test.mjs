@@ -62,7 +62,11 @@ test('layoutTimeline reuses a freed column', () => {
 function ctxFixture(overrides = {}) {
   return {
     sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'] }],
-    swimSessions: [{ label: 'Early Years Swim', day: 1, start: '10:00', end: '11:00', kids: ['jasper', 'gemma'] }],
+    swimSessions: [
+      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Early Years Swim', day: 1, start: '10:00', end: '11:00', kids: ['jasper', 'gemma'], skipRanges: [{ from: '2026-12-19', to: '2027-01-03' }], url: 'https://example.org/karen' },
+      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Public Swim', dates: ['2026-12-24'], start: '09:00', end: '16:00', kids: ['jasper'], url: 'https://example.org/karen' },
+      { centre: 'Harry Jerome', full: 'Harry Jerome Community Recreation Centre', label: 'Public Swim Leisure Pool', dates: ['2026-12-08'], start: '05:30', end: '13:00', kids: ['jasper', 'gemma'], url: 'https://example.org/harry' },
+    ],
     specialEvents: [{ title: 'Holiday Playgroup', venue: 'Lions Gate', date: '2026-12-21', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Playgroup', source: 'capilano' }],
     specialUrls: { 'Holiday Playgroup': 'https://example.org/playgroup' },
     standingRules: [{ id: 'strongStart', daysOfWeek: [1, 2, 3, 4, 5], start: '09:00', end: '11:30', timeLabel: 'Morning', title: 'StrongStart — pick a centre', venue: 'Lynnmour', kids: ['jasper', 'gemma'], kind: 'StrongStart', source: 'sd44', url: 'https://example.org/strongstart', excludeRanges: [{ from: '2026-12-21', to: '2027-01-01' }] }],
@@ -114,6 +118,14 @@ test('getEventsForDate uses the holiday swim schedule Dec 21 – Jan 2', () => {
   assert.equal(evs21.filter((e) => e.kind === 'Pool swim').length, 0);
   assert.equal(evs21.filter((e) => e.title === 'Holiday Playgroup').length, 1);
   assert.equal(evs21.filter((e) => e.title.startsWith('StrongStart')).length, 0);
+});
+
+test('getEventsForDate lists dated Harry Jerome swims with their own centre and link', () => {
+  const evs = getEventsForDate(d('2026-12-08'), ctxFixture());
+  const swim = evs.find((e) => e.title.startsWith('Harry Jerome Pool'));
+  assert.equal(swim.title, 'Harry Jerome Pool — Public Swim Leisure Pool');
+  assert.equal(swim.url, 'https://example.org/harry');
+  assert.deepEqual(swim.kids, ['jasper', 'gemma']);
 });
 
 test('getEventsForDate hides a rule on an exception date', () => {

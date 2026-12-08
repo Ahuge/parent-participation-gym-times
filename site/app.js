@@ -74,7 +74,7 @@ function sourceMatch(source){
 }
 const SOURCE_HINTS = {
   all: '<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources">About the sources</a> at the bottom for what each one is.',
-  nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
+  nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
   sd44: '<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.',
   thrive: '<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.',
   parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
@@ -196,9 +196,10 @@ function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0]
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
 /* Swims are listed when they at least partially overlap 8:00 AM–5:00 PM
-   (Alex's rule, Dec 8, 2026) — so the Mon afternoon, Thu Big Wave, Fri $2 and
-   Sat/Sun public swims are in even though they run past 5 PM. The Mon
-   low-sensory and Tue/Wed evening $2 swims start after 5 PM, so they stay out. */
+   (Alex's rule, Dec 8, 2026) — so sessions running past 5 PM are in when
+   part of them falls inside the window. Sessions starting at or after
+   5 PM stay out. Karen Magnussen has a weekly pattern plus dated holiday
+   swims; Harry Jerome is dated through Dec 31, 2026. */
 const SWIM_SESSIONS = /*__SWIM_SESSIONS__*/[];
 const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
 /* Source page for each one-off event, keyed by title (both camp dates and both

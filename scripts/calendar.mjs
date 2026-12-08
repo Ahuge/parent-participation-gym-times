@@ -39,16 +39,18 @@ export function getEventsForDate(date, ctx) {
       out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: effEnd, kids: s.kids, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s) });
     });
   }
-  // Karen Magnussen pool swims. Dec 21 – Jan 2 is a holiday schedule: NO Adult / Early Years
-  // swims; the three Public Swims below are the verified ones. Outside that window the
-  // standard weekly pattern applies (posted through Mar 12, 2027).
-  const HOLIDAY_SWIMS = { '2026-12-24': ['09:00', '16:00'], '2026-12-31': ['09:00', '16:00'], '2027-01-01': ['09:00', '17:00'] };
-  if (ds >= '2026-12-21' && ds <= '2027-01-02') {
-    const hs = HOLIDAY_SWIMS[ds];
-    if (hs) out.push({ dateStr: ds, title: 'Karen Magnussen Pool — Public Swim', venue: 'Karen Magnussen Community Recreation Centre · Pool · Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 2', start: hs[0], end: hs[1], kids: ['jasper'], kind: 'Pool swim', source: 'nvrc', url: ctx.swimUrl });
-  } else if (!closedDay) {
-    ctx.swimSessions.filter((s) => s.day === dow).forEach((s) => {
-      out.push({ dateStr: ds, title: `Karen Magnussen Pool — ${s.label}`, venue: 'Karen Magnussen Community Recreation Centre · Pool · Posted weekly pattern — re-check NVRC for dates beyond the posted window', start: s.start, end: s.end, kids: s.kids, kind: 'Pool swim', source: 'nvrc', url: ctx.swimUrl });
+  // Pool swims. A swim session is either weekly (day) or dated (dates).
+  // Weekly sessions can carry skipRanges for a holiday schedule that
+  // replaces the standing pattern; dated sessions carry the replacement.
+  if (!closedDay) {
+    ctx.swimSessions.filter((s) => {
+      if (s.dates) return s.dates.indexOf(ds) > -1;
+      if (s.day !== dow) return false;
+      return !(s.skipRanges ?? []).some((r) => ds >= r.from && ds <= r.to);
+    }).forEach((s) => {
+      const centre = s.centre || 'Karen Magnussen';
+      const full = s.full || 'Karen Magnussen Community Recreation Centre';
+      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, kids: s.kids, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl });
     });
   }
   // Standing weekly rules from data/standing-rules.json (shared with the

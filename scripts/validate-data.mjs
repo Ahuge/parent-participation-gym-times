@@ -63,9 +63,20 @@ export function validateData(root) {
     if (!s.centre || typeof s.day !== 'number' || s.day < 0 || s.day > 6) err(where, 'missing/invalid centre or day');
   }
   for (const [i, s] of (events.swimSessions ?? []).entries()) {
-    const where = `data/events.json swimSessions[${i}] (${s.label ?? '?'})`;
+    const where = `data/events.json swimSessions[${i}] (${s.centre ?? '?'} ${s.label ?? '?'})`;
     checkTime(where, s.start, s.end);
-    if (typeof s.day !== 'number' || s.day < 0 || s.day > 6) err(where, 'missing/invalid day');
+    if (!s.centre || !s.full || !s.label || !s.url) err(where, 'missing centre/full/label/url');
+    if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    const hasDay = typeof s.day === 'number' && s.day >= 0 && s.day <= 6;
+    const hasDates = Array.isArray(s.dates) && s.dates.length > 0;
+    if (hasDay === hasDates) err(where, 'needs exactly one of day or dates');
+    checkDates(where, s.dates);
+    for (const range of s.skipRanges ?? []) {
+      if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad skipRange ${JSON.stringify(range)}`);
+    }
+    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !(s.start < '17:00' && s.end > '08:00')) {
+      err(where, 'swim does not overlap the 8:00am-5:00pm window');
+    }
   }
   for (const [i, e] of (events.specialEvents ?? []).entries()) {
     const where = `data/events.json specialEvents[${i}] (${e.title ?? '?'})`;

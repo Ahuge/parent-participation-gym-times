@@ -84,7 +84,7 @@ morning at 8:00am Pacific and:
 ## Sources
 
 See `data/sources.json` for the full registry. The page covers NVRC Parent
-Participation Playtime and Karen Magnussen swims, SD44 StrongStart, Thrive,
+Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, and United Strangers
 (currently paused).
