@@ -1,10 +1,7 @@
 {
-  "runAt": "2026-12-08T01:18:25.904Z",
+  "runAt": "2026-12-08T01:23:16.891Z",
   "runDate": "2026-12-07",
-  "changes": [
-    "Source changed: Parkgate fall/winter program guide (PDF) (https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf)",
-    "Source changed: NSNH family playgroup flyer (PDF) (https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf)"
-  ],
+  "changes": [],
   "sources": [
     {
       "id": "nvrc-Lynn Creek-0-08:00",
@@ -381,7 +378,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "fbe8f36666c149c6f140f6c493cf75d82fdf49e2324630ef328b6c6cd21fe375",
-      "changed": true,
+      "changed": false,
       "contentType": "application/pdf",
       "matches": []
     },
@@ -428,8 +425,11 @@
       "name": "West Vancouver library",
       "url": "https://westvanlibrary.ca",
       "kind": "page",
-      "status": "error",
-      "error": "HTTP 403"
+      "status": "ok",
+      "hash": "7ba631812798df75fb905edc1d2993c9b5518106b87ebe70a443e83c4eb8e04b",
+      "changed": false,
+      "contentType": "text/html; charset=UTF-8",
+      "matches": []
     },
     {
       "id": "nsnh-family",
@@ -456,7 +456,7 @@
       "kind": "page",
       "status": "ok",
       "hash": "0621ffdb9a150791e7931cd2bffa2aae452c824a40339d4a2937079e6e0ecd83",
-      "changed": true,
+      "changed": false,
       "contentType": "application/pdf",
       "matches": []
     },
