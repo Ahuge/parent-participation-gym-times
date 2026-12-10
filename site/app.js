@@ -199,7 +199,7 @@ function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/
    (Alex's rule, Dec 8, 2026) — so sessions running past 5 PM are in when
    part of them falls inside the window. Sessions starting at or after
    5 PM stay out. Karen Magnussen has a weekly pattern plus dated holiday
-   swims; Harry Jerome is dated through Dec 31, 2026. */
+   swims; Harry Jerome dated sessions are reconciled daily from the NVRC calendar. */
 const SWIM_SESSIONS = /*__SWIM_SESSIONS__*/[];
 const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
 /* Source page for each one-off event, keyed by title (both camp dates and both

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { mapWithConcurrency, sleep } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
@@ -171,4 +171,38 @@ test('ruleApplies follows the real standing rules', () => {
   assert.equal(ruleApplies(byId.strongStart, '2026-12-18'), true);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-21'), false);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-19'), false);
+});
+
+test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule', () => {
+  const ev = (label, start, end, facility = 'Leisure Pool') => ({
+    title: `<div class="event-title"><strong>${label}</strong></div><div class="event-location">Harry Jerome Community Recreation Centre</div><div class="event-facility">${facility}</div>`,
+    start, end, url: '/programs-memberships/find-program/example',
+  });
+  const settings = {
+    fullCalendarView: [{
+      calendar_options: JSON.stringify({
+        events: [
+          ev('Lane Swim', '2027-01-01T05:30:00', '2027-01-01T06:00:00'),
+          ev('Public Swim Leisure Pool', '2027-01-01T07:00:00', '2027-01-01T12:00:00'),
+          ev('Public Swim Whole Pool', '2027-01-01T12:00:00', '2027-01-01T16:00:00', 'Aquatic Space'),
+          ev('Public Swim Leisure Pool', '2027-01-01T16:00:00', '2027-01-01T19:00:00'),
+          // Starts at 5pm: no overlap with 8am-5pm, so it stays out.
+          ev('Public Swim Whole Pool', '2027-01-01T17:00:00', '2027-01-01T20:00:00', 'Aquatic Space'),
+          ev('$2 Public Swim Whole Pool', '2027-01-02T13:00:00', '2027-01-02T16:00:00', 'Aquatic Space'),
+        ],
+      }),
+    }],
+  };
+  const html = `<script type="application/json" data-drupal-selector="drupal-settings-json">${JSON.stringify(settings)}</script>`;
+  const { sessions, coverageEnd } = parseHarryJeromeSwims(html);
+  assert.equal(coverageEnd, '2027-01-02');
+  assert.deepEqual(sessions.map((s) => [s.date, s.start, s.end, s.label]), [
+    ['2027-01-01', '07:00', '12:00', 'Public Swim Leisure Pool'],
+    ['2027-01-01', '12:00', '16:00', 'Public Swim Whole Pool'],
+    ['2027-01-01', '16:00', '19:00', 'Public Swim Leisure Pool'],
+    ['2027-01-02', '13:00', '16:00', '$2 Public Swim Whole Pool'],
+  ]);
+  assert.equal(sessions[1].facility, 'Aquatic Space');
+  assert.equal(sessions[0].url, 'https://www.nvrc.ca/programs-memberships/find-program/example');
+  assert.deepEqual(parseHarryJeromeSwims('<p>no calendar</p>'), { sessions: [], coverageEnd: null });
 });

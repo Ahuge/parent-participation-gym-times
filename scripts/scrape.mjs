@@ -8,7 +8,8 @@
 //   term, so sources.json can list several IDs per session and the scraper
 //   merges them. Harry Jerome Toddler & Me is a course with a new ID every
 //   week, so it is read from ScoutMySpot's JSON-LD instead.
-// - Parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
+// - Parses Thrive, Capilano, NSNH, NVCL and Harry Jerome public swims
+//   structurally: dated events are
 //   merged into data/events.json, and dates the page's standing weekly rules
 //   would show but the live calendar does not list become rule exceptions
 //   in data/rule-exceptions.json (the template applies them at render).
@@ -24,7 +25,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
@@ -260,6 +261,49 @@ const parsers = {
     if (JSON.stringify(off.sort()) !== JSON.stringify(before)) changes.push(`NVCL Baby Storytime: rule exceptions ${JSON.stringify(before)} -> ${JSON.stringify(off.sort())}`);
     ruleExceptions.babyStorytime = { off: off.sort(), coverage: `${lo}..${hi}` };
   },
+
+  async 'harry-jerome-swims'(check, _plain, text) {
+    const { sessions, coverageEnd } = parseHarryJeromeSwims(text);
+    check.parsed = { publicSwims: sessions.length, coverage: sessions.length ? `${sessions[0].date}..${coverageEnd}` : null };
+    if (!sessions.length || !coverageEnd) { check.note = 'No Harry Jerome public swims parsed; kept last verified dates.'; return; }
+    // Reconcile only the window the NVRC calendar lists (today through its
+    // coverage end). Dated sessions past that window were verified from
+    // program pages and stay until the calendar reaches them; past dated
+    // sessions are pruned so the rolling window does not grow the file.
+    const key = (date, start, end, label) => `${date}|${start}|${end}|${label}`;
+    const live = new Map(sessions.filter((s) => s.date >= todayStr).map((s) => [key(s.date, s.start, s.end, s.label), s]));
+    const before = events.swimSessions.length;
+    events.swimSessions = events.swimSessions.filter((s) => {
+      if (s.centre !== 'Harry Jerome' || !s.dates?.length) return true;
+      const date = s.dates[0];
+      if (date < todayStr) return false;
+      if (date > coverageEnd) return true;
+      return live.has(key(date, s.start, s.end, s.label));
+    });
+    const removed = before - events.swimSessions.length;
+    let added = 0, updated = 0;
+    for (const s of live.values()) {
+      const session = {
+        centre: 'Harry Jerome',
+        full: 'Harry Jerome Community Recreation Centre',
+        label: s.label,
+        dates: [s.date],
+        start: s.start,
+        end: s.end,
+        kids: ['jasper', 'gemma'],
+        note: `Age 0+${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
+        url: s.url ?? 'https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All',
+      };
+      const i = events.swimSessions.findIndex((x) => x.centre === 'Harry Jerome' && x.dates?.[0] === s.date && x.start === s.start && x.end === s.end && x.label === s.label);
+      if (i >= 0) {
+        if (JSON.stringify(events.swimSessions[i]) !== JSON.stringify(session)) { events.swimSessions[i] = session; updated++; }
+      } else {
+        events.swimSessions.push(session);
+        added++;
+      }
+    }
+    if (added || updated || removed) changes.push(`Harry Jerome swims: ${added} added, ${updated} updated, ${removed} removed/pruned (NVRC calendar through ${coverageEnd})`);
+  },
   async 'nvdpl-rss'(check) {
     // The December post is a JS-rendered Wix page, so watch the RSS feed
     // for a new post about next month instead.
@@ -304,7 +348,7 @@ async function checkPage(page) {
     }
     if (check.changed) changes.push(`Source changed: ${page.name} (${page.url})`);
     if (page.parser && parsers[page.parser]) {
-      try { await parsers[page.parser](check, plain); }
+      try { await parsers[page.parser](check, plain, text); }
       catch (perr) { check.parserError = String(perr.message ?? perr); }
     }
   } catch (err) {

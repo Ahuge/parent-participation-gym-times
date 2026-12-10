@@ -1,5 +1,5 @@
 {
-  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano and NVCL are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403.",
+  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403.",
   "nvrc": [
     {
       "centre": "Lynn Creek",
@@ -187,8 +187,9 @@
         "Public Swim Leisure Pool",
         "Public Swim Whole Pool"
       ],
-      "name": "Harry Jerome swims (SwimScout mirror)",
-      "url": "https://swimscout.ca/bc/north-vancouver/pools/harry-jerome-community-recreation-centre/"
+      "name": "Harry Jerome public swims (NVRC drop-in calendar)",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "parser": "harry-jerome-swims"
     },
     {
       "id": "sd44-strongstart",
@@ -298,5 +299,5 @@
       "url": "https://www.unitedstrangerscoffee.com/events-happenings"
     }
   ],
-  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome sessions are dated through Dec 31, 2026; no Jan 1-5, 2027 public swims were posted when checked Dec 8, 2026."
+  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them."
 }

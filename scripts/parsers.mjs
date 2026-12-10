@@ -149,3 +149,47 @@ export function parseNvcl(plain, today) {
   }
   return [...new Set(out)].sort();
 }
+
+// Harry Jerome public swims: NVRC's drop-in calendar page embeds its
+// FullCalendar events in the drupalSettings JSON (calendar_options is a
+// JSON string inside it). Each event title is HTML carrying the program
+// name, location, and facility. Returns the public-swim sessions that at
+// least partially overlap 8:00am-5:00pm (Alex's Dec 8, 2026 rule), plus
+// the calendar's coverage end so the scraper only reconciles dates the
+// calendar actually lists and keeps later hand-verified sessions.
+export function parseHarryJeromeSwims(html) {
+  const m = html.match(/data-drupal-selector="drupal-settings-json">([\s\S]*?)<\/script>/);
+  if (!m) return { sessions: [], coverageEnd: null };
+  let events;
+  try {
+    const settings = JSON.parse(m[1]);
+    const options = JSON.parse(settings.fullCalendarView?.[0]?.calendar_options ?? '{}');
+    events = options.events ?? [];
+  } catch {
+    return { sessions: [], coverageEnd: null };
+  }
+  const sessions = [];
+  let coverageEnd = null;
+  for (const e of events) {
+    const date = String(e.start ?? '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
+    const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim();
+    if (!label || !/Public Swim/.test(label)) continue;
+    if (!/Harry Jerome/.test(e.title)) continue;
+    const start = String(e.start).slice(11, 16);
+    const end = String(e.end ?? '').slice(11, 16);
+    if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) continue;
+    if (!(start < '17:00' && end > '08:00')) continue;
+    const facility = e.title.match(/event-facility">([^<]+)</)?.[1]?.trim() ?? null;
+    sessions.push({
+      date,
+      start,
+      end,
+      label,
+      facility,
+      url: e.url ? new URL(e.url, 'https://www.nvrc.ca').href : null,
+    });
+  }
+  sessions.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+  return { sessions, coverageEnd };
+}
