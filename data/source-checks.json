@@ -97,7 +97,8 @@
       "status": "ok"
     },
     "westvan-library": {
-      "status": "error"
+      "hash": "8accb6ec171722ae9e92729b62231c7923a9d861d725e1dee4c88154e5e0eb51",
+      "status": "ok"
     },
     "nsnh-family": {
       "hash": "80c807342d38a0638054e906091a4f6e0cbfba53e38288abd975a3b907c2f36b",
@@ -108,7 +109,8 @@
       "status": "ok"
     },
     "capilano-family": {
-      "status": "error"
+      "hash": "c6fd2845d870e2b2505a25fc79f57bb734d5152ff05186c87a13f74aaff19a50",
+      "status": "ok"
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
