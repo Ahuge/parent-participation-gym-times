@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "sessions": [
     {
       "day": 0,
@@ -787,38 +787,6 @@
       ],
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-10"
-      ],
-      "start": "05:30",
-      "end": "13:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530am-100pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Whole Pool",
-      "dates": [
-        "2026-12-10"
-      ],
-      "start": "16:00",
-      "end": "18:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-whole-pool-thursday-400-600pm"
     },
     {
       "centre": "Harry Jerome",
