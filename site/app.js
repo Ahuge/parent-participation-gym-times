@@ -240,6 +240,32 @@ function togglePick(id){
 const _now0=new Date();
 let calCursor={y:_now0.getFullYear(), m:_now0.getMonth()};
 let selectedDateStr=dateStrOf(_now0);
+// ?day=20261211 deep-links a day: validate it is a real calendar date,
+// then open the calendar on that month with that day selected.
+function dayParamToDateStr(raw){
+  const m = /^(\d{4})(\d{2})(\d{2})$/.exec(raw || '');
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])) return null;
+  return dateStrOf(d);
+}
+function dayUrl(dateStr){
+  const compact = dateStr.replaceAll('-', '');
+  return `${location.origin}${location.pathname}?day=${compact}`;
+}
+function syncDayInUrl(){
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('day', selectedDateStr.replaceAll('-', ''));
+    history.replaceState(null, '', url);
+  } catch (_e) {}
+}
+const _dayParam = dayParamToDateStr(new URLSearchParams(location.search).get('day'));
+if (_dayParam) {
+  selectedDateStr = _dayParam;
+  const _d = parseDateStr(_dayParam);
+  calCursor = { y: _d.getFullYear(), m: _d.getMonth() };
+}
 // The visible timeline window, for the once-a-minute "Now" line nudge.
 let tlWindow=null;
 
@@ -292,7 +318,7 @@ function renderDayDetail(){
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><h3>${label}</h3><span class="badge">Nothing scheduled</span></div><div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">Nothing scheduled</span></div><div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -354,7 +380,7 @@ function renderDayDetail(){
     return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
-  el.innerHTML=`<div class="day-detail-head"><h3>${label}</h3><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
+  el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
     <p class="day-detail-note">Hour by hour, like a day view in Google Calendar — each block's height is how long it runs, and things that overlap sit side by side instead of hiding each other. Tap a block's <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.</p>
     <div class="tl-scroll"><div class="tl-body" style="height:${totalMin/60*HOUR_PX}px">${grid}${nowLine}${blocks}</div></div>
     <h4 class="tl-section-title">Same day, as a list</h4>
@@ -383,7 +409,7 @@ function renderPlan(){
   const prev=document.getElementById("calPrev"), next=document.getElementById("calNext"), today=document.getElementById("calToday");
   if(prev) prev.onclick=()=>{ calCursor.m--; if(calCursor.m<0){calCursor.m=11;calCursor.y--;} renderCalendar(); };
   if(next) next.onclick=()=>{ calCursor.m++; if(calCursor.m>11){calCursor.m=0;calCursor.y++;} renderCalendar(); };
-  if(today) today.onclick=()=>{ const n=new Date(); calCursor={y:n.getFullYear(),m:n.getMonth()}; selectedDateStr=dateStrOf(n); renderCalendar(); renderDayDetail(); };
+  if(today) today.onclick=()=>{ const n=new Date(); calCursor={y:n.getFullYear(),m:n.getMonth()}; selectedDateStr=dateStrOf(n); syncDayInUrl(); renderCalendar(); renderDayDetail(); };
   const clear=document.getElementById("planClear");
   if(clear) clear.onclick=()=>{ picks=[]; savePicks(); render(); };
   const dl=document.getElementById("planDownload");
@@ -443,9 +469,22 @@ function renderPlan(){
     if(parts.length!==3) return;
     el.textContent=`Schedules last checked ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
   })();
-  document.addEventListener("click",e=>{
+  document.addEventListener("click",async e=>{
+    const copyBtn=e.target.closest("#copyDayLink");
+    if(copyBtn){
+      const url=dayUrl(selectedDateStr);
+      let ok=false;
+      try { await navigator.clipboard.writeText(url); ok=true; }
+      catch (_e) {
+        try { const ta=document.createElement("textarea"); ta.value=url; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); } catch (_e2) {}
+      }
+      copyBtn.textContent=ok?"✓ Copied":"🔗";
+      copyBtn.setAttribute("aria-label", ok?`Copied link to ${selectedDateStr}`:"Copy failed — long-press the address bar to copy it");
+      setTimeout(()=>{ copyBtn.textContent="🔗"; }, 2000);
+      return;
+    }
     const cell=e.target.closest("[data-cal-date]");
-    if(cell){ selectedDateStr=cell.getAttribute("data-cal-date"); const d=parseDateStr(selectedDateStr); calCursor={y:d.getFullYear(),m:d.getMonth()}; renderCalendar(); renderDayDetail(); return; }
+    if(cell){ selectedDateStr=cell.getAttribute("data-cal-date"); const d=parseDateStr(selectedDateStr); calCursor={y:d.getFullYear(),m:d.getMonth()}; syncDayInUrl(); renderCalendar(); renderDayDetail(); return; }
     const pick=e.target.closest("[data-pick-id]");
     if(pick){ togglePick(pick.getAttribute("data-pick-id")); return; }
     const rem=e.target.closest("[data-remove-id]");

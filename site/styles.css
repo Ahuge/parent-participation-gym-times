@@ -209,6 +209,9 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 .day-detail{margin-top:14px}
 .day-detail-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .day-detail-head h3{font-size:20px;font-family:"Fraunces",serif}
+.day-title{display:flex;align-items:center;gap:8px}
+.day-link-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-width:40px;min-height:40px;font-size:16px;cursor:pointer;line-height:1}
+.day-link-btn:hover{border-color:var(--green)}
 .day-detail-note{font-size:13px;color:var(--muted);font-weight:600;margin:-4px 0 12px;line-height:1.5}
 
 /* DAY TIMELINE — Google Calendar-style hour-by-hour graph */
