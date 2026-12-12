@@ -549,6 +549,54 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   });
 }
 
+// Install prompt: browsers do not let a URL force the install dialog, so
+// this captures Chrome's beforeinstallprompt and shows our own Install
+// button instead. ?install=1 shows the banner with install instructions
+// (iOS Safari has no install prompt, so it gets the Share steps). The
+// banner stays hidden when already installed as a standalone app.
+(function setupInstall() {
+  const banner = document.getElementById('installBanner');
+  const hint = document.getElementById('installHint');
+  const installBtn = document.getElementById('installBtn');
+  const dismissBtn = document.getElementById('installDismiss');
+  if (!banner || !hint || !installBtn || !dismissBtn) return;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (isStandalone) return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const params = new URLSearchParams(location.search);
+  const showBanner = () => banner.classList.remove('hidden');
+  const hideBanner = () => banner.classList.add('hidden');
+  let deferredPrompt = null;
+  if (isIOS) {
+    hint.textContent = 'In Safari, tap Share, then “Add to Home Screen”.';
+    installBtn.textContent = 'How to install';
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!localStorage.getItem('ppgt-install-dismissed')) showBanner();
+  });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; hideBanner(); });
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (outcome === 'accepted') hideBanner();
+      return;
+    }
+    showBanner();
+  });
+  dismissBtn.addEventListener('click', () => {
+    localStorage.setItem('ppgt-install-dismissed', '1');
+    hideBanner();
+  });
+  if (params.get('install') === '1') {
+    if (!isIOS) hint.textContent = 'Tap Install below, or use your browser menu: “Install app” / “Add to Home screen”.';
+    showBanner();
+  }
+})();
+
 // Once a minute, only refresh what actually moves: the Up Next card and
 // the timeline "Now" line. A full re-render would destroy the DOM the user
 // is interacting with, so it happens only when the day or hour changes.
