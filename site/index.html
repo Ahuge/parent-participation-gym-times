@@ -22,6 +22,17 @@
 <!-- APP VIEW -->
 <div id="app-view">
   <div class="wrap">
+    <div class="install-backdrop hidden" id="installBackdrop"></div>
+    <div class="install-banner hidden" id="installBanner">
+      <div>
+        <strong>Install this as an app</strong>
+        <p id="installHint">Tap Install below and it will live on your home screen, with offline access.</p>
+      </div>
+      <div class="install-actions">
+        <button type="button" class="btn-solid" id="installBtn">Install</button>
+        <button type="button" class="btn-outline" id="installDismiss">Not now</button>
+      </div>
+    </div>
     <header class="hero">
       <div class="eyebrow">
         <span class="pill green">● North Vancouver Recreation</span>
@@ -51,16 +62,6 @@
             <a href="#calendar" class="btn btn-white">Open the calendar ↓</a>
             <a href="#signups" class="btn btn-ghost">Sign-ups — book ahead</a>
           </div>
-        </div>
-      </div>
-      <div class="install-banner hidden" id="installBanner">
-        <div>
-          <strong>Install this as an app</strong>
-          <p id="installHint">Tap Install below and it will live on your home screen, with offline access.</p>
-        </div>
-        <div class="install-actions">
-          <button type="button" class="btn-solid" id="installBtn">Install</button>
-          <button type="button" class="btn-outline" id="installDismiss">Not now</button>
         </div>
       </div>
     </header>

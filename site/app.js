@@ -556,6 +556,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
 // banner stays hidden when already installed as a standalone app.
 (function setupInstall() {
   const banner = document.getElementById('installBanner');
+  const backdrop = document.getElementById('installBackdrop');
   const hint = document.getElementById('installHint');
   const installBtn = document.getElementById('installBtn');
   const dismissBtn = document.getElementById('installDismiss');
@@ -565,7 +566,11 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const params = new URLSearchParams(location.search);
   const showBanner = () => banner.classList.remove('hidden');
-  const hideBanner = () => banner.classList.add('hidden');
+  const hideBanner = () => {
+    banner.classList.add('hidden');
+    banner.classList.remove('install-popup');
+    if (backdrop) backdrop.classList.add('hidden');
+  };
   let deferredPrompt = null;
   if (isIOS) {
     hint.textContent = 'In Safari, tap Share, then “Add to Home Screen”.';
@@ -591,8 +596,11 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
     localStorage.setItem('ppgt-install-dismissed', '1');
     hideBanner();
   });
+  if (backdrop) backdrop.addEventListener('click', hideBanner);
   if (params.get('install') === '1') {
     if (!isIOS) hint.textContent = 'Tap Install below, or use your browser menu: “Install app” / “Add to Home screen”.';
+    banner.classList.add('install-popup');
+    if (backdrop) backdrop.classList.remove('hidden');
     showBanner();
   }
 })();
