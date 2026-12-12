@@ -579,6 +579,13 @@ function renderSignups(){
 
 render();
 
+// A ?day= deep link opens on that day's calendar and day detail, so jump
+// straight to it instead of landing at the top of the page.
+if (_dayParam) {
+  const dayEl = document.getElementById('dayDetail');
+  if (dayEl) dayEl.scrollIntoView({ block: 'start' });
+}
+
 // PWA: register the service worker so the page installs and works offline.
 // Registration is relative, so it works under the GitHub Pages sub-path.
 // It is skipped in widget mode and on non-HTTP origins (file:// previews).
