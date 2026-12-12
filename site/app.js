@@ -539,6 +539,16 @@ function renderSignups(){
 }
 
 render();
+
+// PWA: register the service worker so the page installs and works offline.
+// Registration is relative, so it works under the GitHub Pages sub-path.
+// It is skipped in widget mode and on non-HTTP origins (file:// previews).
+if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
 // Once a minute, only refresh what actually moves: the Up Next card and
 // the timeline "Now" line. A full re-render would destroy the DOM the user
 // is interacting with, so it happens only when the day or hour changes.

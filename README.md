@@ -60,7 +60,13 @@ morning at 8:00am Pacific and:
 - `site/index.html` — the page shell (markup only).
 - `site/styles.css` — all styling, including the dark-mode custom properties.
 - `site/app.js` — all page logic: calendar, day timeline, picks, holidays
-  and sign-ups (rendered from `data/highlights.json`), source tabs.
+  and sign-ups (rendered from `data/highlights.json`), source tabs, and
+  service-worker registration.
+- `site/manifest.webmanifest`, `site/sw.js`, `site/icon-192.png`,
+  `site/icon-512.png` — the PWA: standalone display, offline cache of the
+  page (network-first, so daily scrape updates still land), and installable
+  icons. The build copies them into `dist/` next to `index.html`; the
+  workflow already uploads `dist/` only, so no workflow change was needed.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.

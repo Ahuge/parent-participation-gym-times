@@ -4,15 +4,17 @@
 // the December 2026 Thrive calendar that caught the Dec 10 / Dec 17 errors.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { mapWithConcurrency, sleep } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
 const TODAY = new Date(2026, 11, 7); // Monday Dec 7, 2026
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('yearFor rolls a month/day more than 45 days past into next year', () => {
   assert.equal(yearFor(TODAY, 'January', 6), 2027);
@@ -205,4 +207,17 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
   assert.equal(sessions[1].facility, 'Aquatic Space');
   assert.equal(sessions[0].url, 'https://www.nvrc.ca/programs-memberships/find-program/example');
   assert.deepEqual(parseHarryJeromeSwims('<p>no calendar</p>'), { sessions: [], coverageEnd: null });
+});
+
+test('PWA manifest is valid and its icons exist', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'));
+  assert.equal(manifest.name, 'Parent Participation Gym Times');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, '/parent-participation-gym-times/');
+  assert.equal(manifest.scope, '/parent-participation-gym-times/');
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(join(root, 'site', icon.src)), `missing icon ${icon.src}`);
+  }
+  assert.ok(readFileSync(join(root, 'site', 'sw.js'), 'utf8').includes('gym-times-v1'));
+  assert.ok(readFileSync(join(root, 'site', 'index.html'), 'utf8').includes('manifest.webmanifest'));
 });

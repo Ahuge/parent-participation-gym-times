@@ -4,7 +4,7 @@
 // Writes dist/index.html (the GitHub Pages artifact) and index.html at the
 // repo root (local preview; gitignored). The output is a single self-contained
 // file: CSS and JS are inlined, so it works offline.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJsonOrDefault } from './read-json.mjs';
@@ -69,4 +69,10 @@ html = html.replaceAll('__UPDATED__', updated);
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist', 'index.html'), html);
 writeFileSync(join(root, 'index.html'), html);
+// PWA files are separate from the single self-contained page, so copy them
+// into dist/ (the Pages artifact) alongside it. The service worker must sit
+// next to index.html to control the whole sub-path.
+for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(root, 'site', f), join(root, 'dist', f));
+}
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);
