@@ -1591,6 +1591,19 @@
       "source": "libraries"
     },
     {
+      "date": "2026-12-13",
+      "title": "North Pole Family Fest — Lynn Creek",
+      "venue": "Lynn Creek Community Recreation Centre · $3/person · Santa photos, holiday crafts · Registration full, limited drop-in spaces",
+      "start": "11:00",
+      "end": "14:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Holiday event",
+      "source": "nvrc"
+    },
+    {
       "date": "2026-12-14",
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
@@ -1939,7 +1952,8 @@
     "Easter Bunny Breakfast — NSNH": "https://www.nsnh.bc.ca/venue/nsnh-inman-room-2/",
     "Family Playgroup (newborn–5) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/",
     "Play & Ask (newborn–30 mo) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/",
-    "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/"
+    "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/",
+    "North Pole Family Fest — Lynn Creek": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026"
   },
   "gymUrls": {
     "John Braithwaite|0|09:00": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
