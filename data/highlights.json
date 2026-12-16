@@ -281,9 +281,10 @@
       "source": [
         "nsnh"
       ],
-      "when": "Watched · Free drop-in · Newborn–18 months · No current dates",
-      "body": "Free drop-in song and play time for newborn to 18 months at North Shore Neighbourhood House. The fall series ran Mondays and <b>ended Nov 16, 2026</b>, and <b>January dates are not posted yet</b> — so there's nothing to book or attend right now. This card is here so it isn't lost: check NSNH for the next term before planning around it. <a href=\"https://www.nsnh.bc.ca/family-programs/\" target=\"_blank\" rel=\"noopener\">NSNH — Family Programs ↗</a>",
-      "sourceLabel": "NS Neighbourhood House"
+      "when": "Free drop-in · Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM · Newborn–18 months · NSNH",
+      "body": "Free drop-in song and play time for newborn to 18 months at North Shore Neighbourhood House. The winter series runs <b>Mondays Jan 11 – Mar 8, 2027</b> (closed Feb 15) and is in the calendar. <a href=\"https://www.nsnh.bc.ca/family-programs/\" target=\"_blank\" rel=\"noopener\">NSNH — Family Programs ↗</a>",
+      "sourceLabel": "NS Neighbourhood House",
+      "expiresAfter": "2027-03-08"
     },
     {
       "title": "Mother Goose — Capilano Community Services",

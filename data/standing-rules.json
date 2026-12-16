@@ -104,7 +104,8 @@
       "daysOfWeek": [
         4
       ],
-      "end": "14:30",
+      "end": "15:00",
+      "endDate": "2026-12-31",
       "excludeRanges": [
         {
           "from": "2026-12-22",
@@ -280,6 +281,120 @@
       "title": "Baby & Me — Parkgate",
       "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
       "venue": "Parkgate Community Centre · 0–18 mo · Siblings welcome · Free"
+    },
+    {
+      "daysOfWeek": [
+        3
+      ],
+      "end": "15:00",
+      "id": "babyBasicsWed",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "thrive",
+      "start": "13:00",
+      "startDate": "2027-01-01",
+      "title": "Baby Basics — Thrive Community Hub",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "venue": "Thrive Community Hub · 0–18 mo · Free"
+    },
+    {
+      "daysOfWeek": [
+        4
+      ],
+      "end": "11:30",
+      "id": "babyBasicsMorningThu",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "thrive",
+      "start": "09:30",
+      "startDate": "2027-01-01",
+      "title": "Baby Basics Morning — Thrive",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "venue": "Thrive Community Hub · 0–18 mo · Free"
+    },
+    {
+      "daysOfWeek": [
+        2,
+        4
+      ],
+      "end": "11:30",
+      "endDate": "2027-03-11",
+      "id": "nsnhPlaygroupAm",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "nsnh",
+      "start": "10:00",
+      "startDate": "2027-01-05",
+      "title": "Family Playgroup Drop In — NSNH",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "venue": "North Shore Neighbourhood House, 225 East 2nd St · Ages up to 6 · Free · Winter 2027"
+    },
+    {
+      "daysOfWeek": [
+        2,
+        4
+      ],
+      "end": "14:00",
+      "endDate": "2027-03-11",
+      "id": "nsnhPlaygroupPm",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "nsnh",
+      "start": "12:30",
+      "startDate": "2027-01-05",
+      "title": "Family Playgroup Drop In — NSNH",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "venue": "North Shore Neighbourhood House, 225 East 2nd St · Ages up to 6 · Free · Winter 2027"
+    },
+    {
+      "daysOfWeek": [
+        6
+      ],
+      "end": "12:00",
+      "endDate": "2027-03-13",
+      "id": "nsnhPlaygroupSat",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "nsnh",
+      "start": "10:00",
+      "startDate": "2027-01-09",
+      "title": "Family Playgroup Drop In — NSNH",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "venue": "North Shore Neighbourhood House, 225 East 2nd St · Ages up to 6 · Free · Winter 2027"
+    },
+    {
+      "daysOfWeek": [
+        1
+      ],
+      "end": "11:30",
+      "endDate": "2027-03-08",
+      "excludeDates": [
+        "2027-02-15"
+      ],
+      "id": "sunshineSongPlay",
+      "kids": [
+        "gemma"
+      ],
+      "kind": "Baby",
+      "source": "nsnh",
+      "start": "10:00",
+      "startDate": "2027-01-11",
+      "title": "Sunshine Song & Play Time — NSNH",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "venue": "North Shore Neighbourhood House · Birth–18 months · Free drop-in · Winter 2027"
     }
   ]
 }
