@@ -173,7 +173,9 @@ export function parseHarryJeromeSwims(html) {
   for (const e of events) {
     const date = String(e.start ?? '').slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(date) && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
-    const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim();
+    // NVRC typo'd one Dec 22, 2026 listing as "$2 Pubic Swim"; accept and
+    // normalize it so the session is not silently dropped.
+    const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim().replace('Pubic Swim', 'Public Swim');
     if (!label || !/Public Swim/.test(label)) continue;
     if (!/Harry Jerome/.test(e.title)) continue;
     const start = String(e.start).slice(11, 16);

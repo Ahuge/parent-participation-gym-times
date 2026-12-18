@@ -191,6 +191,8 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
           // Starts at 5pm: no overlap with 8am-5pm, so it stays out.
           ev('Public Swim Whole Pool', '2027-01-01T17:00:00', '2027-01-01T20:00:00', 'Aquatic Space'),
           ev('$2 Public Swim Whole Pool', '2027-01-02T13:00:00', '2027-01-02T16:00:00', 'Aquatic Space'),
+          // NVRC's Dec 22, 2026 typo: still a public swim, label normalized.
+          ev('$2 Pubic Swim Whole Pool', '2027-01-02T16:00:00', '2027-01-02T17:00:00', 'Aquatic Space'),
         ],
       }),
     }],
@@ -203,6 +205,7 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
     ['2027-01-01', '12:00', '16:00', 'Public Swim Whole Pool'],
     ['2027-01-01', '16:00', '19:00', 'Public Swim Leisure Pool'],
     ['2027-01-02', '13:00', '16:00', '$2 Public Swim Whole Pool'],
+    ['2027-01-02', '16:00', '17:00', '$2 Public Swim Whole Pool'],
   ]);
   assert.equal(sessions[1].facility, 'Aquatic Space');
   assert.equal(sessions[0].url, 'https://www.nvrc.ca/programs-memberships/find-program/example');
