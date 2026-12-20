@@ -1570,19 +1570,6 @@
     },
     {
       "date": "2026-12-31",
-      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
-      "start": "10:30",
-      "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "kind": "Family playgroup",
-      "source": "capilano"
-    },
-    {
-      "date": "2026-12-31",
       "title": "New Years at Noon — MONOVA",
       "venue": "MONOVA: Museum of North Vancouver · Pay-what-you-can · Register on Eventbrite, drop-ins welcome",
       "start": "10:00",
@@ -1593,6 +1580,19 @@
       ],
       "kind": "Family event",
       "source": "other"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
     },
     {
       "date": "2027-01-02",
