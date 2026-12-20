@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "hash": "51131d5ff90b16a1f95fd92c9e20357e8e28d14233e2a5a1e267176d55875cab",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -69,7 +69,7 @@
       "status": "ok"
     },
     "nvrc-harry-jerome-swims": {
-      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "hash": "6a79532aa512b6e35f84962ac914a6d4b15087e9aac49b9174d3a08600f33092",
       "status": "ok"
     },
     "sd44-strongstart": {
@@ -97,12 +97,11 @@
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "b69e6cb97ffb7380f099692749e7f6294a299c24aca117d008fbc1c49586486f",
+      "hash": "cd3b7653fa58f47ab41ab2886db4519ee9e26dbc79cd561a1320a8caf2292ad0",
       "status": "ok"
     },
     "nsnh-family": {
-      "hash": "aff1cc113592c5a3d00160b4b1d620ac55554a8fc8a1d2ac6d67d9ddd160c0e0",
-      "status": "ok"
+      "status": "error"
     },
     "nsnh-playgroup-flyer": {
       "hash": "0621ffdb9a150791e7931cd2bffa2aae452c824a40339d4a2937079e6e0ecd83",
