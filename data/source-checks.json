@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "51131d5ff90b16a1f95fd92c9e20357e8e28d14233e2a5a1e267176d55875cab",
+      "hash": "5878429851551b1213045710a61b0bdc187b5a9e2d9aea9c4a577f621d2b2916",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -93,22 +93,23 @@
       "status": "ok"
     },
     "nvcl-baby-storytime": {
-      "hash": "9a22288f79ee8cfe89eafe55731bf2a8b6a3b6a3ca365f868b6cb2b2b593d9ef",
+      "hash": "405c2d740414271a68210d61f7609c43effe112c54e4e8ee10e19d34d8055947",
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "cd3b7653fa58f47ab41ab2886db4519ee9e26dbc79cd561a1320a8caf2292ad0",
+      "hash": "765e2a71790a71093fc7d16284062a26aa3e39a07987e93319f99b1e35126efa",
       "status": "ok"
     },
     "nsnh-family": {
-      "status": "error"
+      "hash": "f334cac7394f371d433cdf5a90144d0e4497ca56b192121be024898f801a25c4",
+      "status": "ok"
     },
     "nsnh-playgroup-flyer": {
       "hash": "0621ffdb9a150791e7931cd2bffa2aae452c824a40339d4a2937079e6e0ecd83",
       "status": "ok"
     },
     "capilano-family": {
-      "hash": "5bfe9be852c80afa224b44a5e41e01404f2f464e288b0b2dfcd1213989eef3f6",
+      "hash": "6fc3c54f149f56a1425334d1a078518ae6fed735034acc4246fbe0660fe2ff7a",
       "status": "ok"
     },
     "united-strangers": {
