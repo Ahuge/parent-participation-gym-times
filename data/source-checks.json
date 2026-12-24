@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "60ff0fbc5ce25e75f5ed0062b31b2f6fc01ec93ac03aae41d569f2649e526187",
+      "hash": "5878429851551b1213045710a61b0bdc187b5a9e2d9aea9c4a577f621d2b2916",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -109,8 +109,7 @@
       "status": "ok"
     },
     "capilano-family": {
-      "hash": "d3c594becdea0f253965b8f5766a6cac26ab969d9063a4050c815166d04982c0",
-      "status": "ok"
+      "status": "error"
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
