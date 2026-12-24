@@ -227,10 +227,15 @@ const parsers = {
     if (!found.length) { check.note = 'No dated drop-ins parsed; kept last verified dates.'; return; }
     let added = 0, removed = 0;
     for (const ev of found) if (upsertSpecial(ev)) added++;
-    // Drop Capilano sessions the live calendar no longer lists (future only).
+    // Drop Capilano sessions the live calendar no longer lists (future only,
+    // and only inside the parsed calendar's coverage: the page text carries
+    // one month at a time, so hand-verified sessions in later months — e.g.
+    // January 2027, checked live Dec 24, 2026 while the text still showed
+    // December — must survive until the calendar reaches them).
     const liveKeys = new Set(found.map((f) => `${f.title}|${f.date}`));
+    const coverageEnd = found.map((f) => f.date).sort().at(-1);
     const beforeCount = events.specialEvents.length;
-    removeSpecial((e) => e.source === 'capilano' && e.date >= todayStr && !liveKeys.has(`${e.title}|${e.date}`));
+    removeSpecial((e) => e.source === 'capilano' && e.date >= todayStr && e.date <= coverageEnd && !liveKeys.has(`${e.title}|${e.date}`));
     removed = beforeCount - events.specialEvents.length;
     if (added || removed) changes.push(`Capilano: ${added} dated drop-in(s) added/updated, ${removed} no longer listed`);
   },

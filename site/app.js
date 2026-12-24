@@ -80,7 +80,7 @@ const SOURCE_HINTS = {
   parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
   libraries: '<strong>Libraries only</strong> — NVDPL, City Library and West Van library times: Babytime, Baby Social, Baby Storytime, storytimes and library Mother Goose sign-ups.',
   nsnh: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In (winter term from Jan 5, 225 East 2nd St), Sunshine Song &amp; Play Time (Mondays from Jan 11), and the Easter Bunny Breakfast (Mar 13, 2027).',
-  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7–31, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
+  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
 };
 function applyKidFilterToPage(){
   const seen=new Set();

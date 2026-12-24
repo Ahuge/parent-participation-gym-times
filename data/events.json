@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "sessions": [
     {
       "day": 0,
@@ -1184,6 +1184,70 @@
       ],
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-100-330pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-05"
+      ],
+      "start": "05:30",
+      "end": "08:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-05"
+      ],
+      "start": "11:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "$2 Public Swim Whole Pool",
+      "dates": [
+        "2027-01-05"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Whole Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-06"
+      ],
+      "start": "05:30",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All"
     }
   ],
   "specialEvents": [
@@ -1675,6 +1739,214 @@
       ],
       "kind": "Family event",
       "source": "nsnh"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
+      "date": "2027-01-04",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-05",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
+      "date": "2027-01-06",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-07",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
+      "date": "2027-01-11",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-12",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
+      "date": "2027-01-13",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-14",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
+      "date": "2027-01-18",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-19",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
+      "date": "2027-01-20",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-21",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
+      "date": "2027-01-25",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-26",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
+      "date": "2027-01-27",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
+    },
+    {
+      "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "date": "2027-01-28",
+      "start": "10:30",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "capilano"
     }
   ],
   "specialUrls": {
