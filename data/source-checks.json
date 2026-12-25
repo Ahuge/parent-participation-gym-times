@@ -93,11 +93,11 @@
       "status": "ok"
     },
     "nvcl-baby-storytime": {
-      "hash": "b9ef0939b077d3f1c77880e8b1896cbe3ccb59ffedd339d2d6c6666a31ac6a3a",
+      "hash": "420c8d2bb60203e173fc1afc71e71fa8a38be1548f16d46c3f0cf6de1caf19fc",
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "7c5e0f56c40f8b4abe178ee20b2818f9757b75857580def777f00ec82f6f3ba2",
+      "hash": "3b2f407a08878e343b77cf0d7d1ce98ecc6bfa3fb50af8e816c232e275c0b90e",
       "status": "ok"
     },
     "nsnh-family": {
@@ -109,7 +109,8 @@
       "status": "ok"
     },
     "capilano-family": {
-      "status": "error"
+      "hash": "6b680276638b3c7c404dad1048f609c18faf77025086ff1f8131655c63b6a727",
+      "status": "ok"
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
