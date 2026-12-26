@@ -1666,19 +1666,6 @@
       "source": "capilano"
     },
     {
-      "date": "2026-12-26",
-      "title": "Extended Holiday Playtime — Ron Andrews",
-      "venue": "Ron Andrews Rec Centre · $2 · Marathon holiday session",
-      "start": "08:30",
-      "end": "16:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "kind": "Gym playtime",
-      "source": "nvrc"
-    },
-    {
       "date": "2026-12-28",
       "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
       "venue": "Delbrook · Registered · $68.94 · Book through NVRC, pack a snack",
@@ -1704,6 +1691,19 @@
       "source": "capilano"
     },
     {
+      "date": "2026-12-28",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
+      "start": "11:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "date": "2026-12-29",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
@@ -1717,6 +1717,32 @@
       "source": "capilano"
     },
     {
+      "date": "2026-12-29",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session — replaces the usual 11 AM–2:30 PM",
+      "start": "11:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
+      "start": "08:30",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "date": "2026-12-30",
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
@@ -1728,6 +1754,19 @@
       ],
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session — replaces the usual 10:30 AM–2:30 PM",
+      "start": "08:30",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
     },
     {
       "date": "2026-12-31",
@@ -1756,11 +1795,37 @@
       "source": "capilano"
     },
     {
+      "date": "2027-01-01",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
+      "start": "08:30",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "date": "2027-01-02",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Marathon holiday session",
       "start": "08:30",
-      "end": "16:30",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Lions Gate — Parent Participation Playtime",
+      "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Saturday session, morning instead of the usual 3:30–5 PM",
+      "start": "10:00",
+      "end": "12:00",
       "kids": [
         "jasper",
         "gemma"
@@ -1773,7 +1838,7 @@
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended Sunday session — replaces the usual 3–5 PM",
       "start": "10:30",
-      "end": "17:00",
+      "end": "17:30",
       "kids": [
         "jasper",
         "gemma"

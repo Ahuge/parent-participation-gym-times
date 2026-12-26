@@ -119,7 +119,7 @@
       "expiresAfter": "2026-12-24"
     },
     {
-      "title": "Extended playtime — Ron Andrews",
+      "title": "Extended holiday playtime — Ron Andrews, Dec 28–Jan 3",
       "kids": [
         "jasper",
         "gemma"
@@ -127,11 +127,12 @@
       "source": [
         "nvrc"
       ],
-      "blurb": "8:30 AM – 4:30 PM • NVRC lists a marathon Saturday session over the break (vs. the usual 8:30 AM–12 PM). Repeats Sat Jan 2. Delbrook 8:30–10:30 AM also runs Dec 26 — but the regular Saturday sessions at Lynn Creek and Lions Gate do NOT run that day.",
+      "blurb": "Ron Andrews runs marathon $2 playtime over the break: <b>Mon Dec 28 &amp; Tue Dec 29, 11 AM–5:30 PM; Wed Dec 30–Sat Jan 2, 8:30 AM–5:30 PM; Sun Jan 3, 10:30 AM–5:30 PM</b> (replacing the usual Sunday 3–5 PM). No extended session Sat Dec 26 — that listing was wrong and has been removed; Sun Dec 27 is the regular 3–5 PM.",
       "tag": "$2",
       "tagClass": "tag-paid",
-      "date": "2026-12-26",
-      "expiresAfter": "2026-12-26"
+      "date": "2026-12-28",
+      "expiresAfter": "2027-01-03",
+      "dateBox": "<span>Dec</span><b>28–3</b><span>Jan</span>"
     },
     {
       "title": "Sunday playtime carries on",
@@ -164,7 +165,7 @@
       "expiresAfter": "2026-12-31"
     },
     {
-      "title": "New Year's Day: John Braithwaite playtime runs",
+      "title": "New Year's Day playtime — Ron Andrews and John Braithwaite",
       "kids": [
         "jasper",
         "gemma"
@@ -172,7 +173,7 @@
       "source": [
         "nvrc"
       ],
-      "blurb": "9:30 – 11:30 AM • The only gym playtime session on Jan 1 — no Lynn Creek, Lions Gate or Parkgate playtime that day. Karen Magnussen also runs a holiday public swim, 9:00 AM – 5:00 PM.",
+      "blurb": "Two gym playtimes run Jan 1: <b>Ron Andrews extended holiday playtime 8:30 AM–5:30 PM</b> and <b>John Braithwaite 9:30–11:30 AM</b>. No Lynn Creek, Lions Gate or Parkgate playtime that day. Karen Magnussen also runs a holiday public swim, 9:00 AM – 5:00 PM.",
       "tag": "$2",
       "tagClass": "tag-paid",
       "date": "2027-01-01",
