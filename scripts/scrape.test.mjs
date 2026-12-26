@@ -153,8 +153,11 @@ test('ruleApplies follows the real standing rules', () => {
   assert.equal(ruleApplies(byId.pancakes, '2026-12-27'), false);
   assert.equal(ruleApplies(byId.pancakes, '2027-01-03'), false);
   assert.equal(ruleApplies(byId.pancakes, '2026-12-07'), false);
-  // Learning Together: Mon-Thu, not Dec 21, not Dec 22-31.
-  assert.equal(ruleApplies(byId.learningTogether, '2026-12-10'), true);
+  // Learning Together Maplewood: Mon-Wed only (Thu was a phantom), not
+  // Dec 21, not Dec 22-31. The Community Hub runs Mon-Thu.
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-09'), true);
+  assert.equal(ruleApplies(byId.learningTogether, '2026-12-10'), false);
+  assert.equal(ruleApplies(byId.learningTogetherHub, '2027-01-07'), true);
   assert.equal(ruleApplies(byId.learningTogether, '2026-12-21'), false);
   assert.equal(ruleApplies(byId.learningTogether, '2026-12-22'), false);
   assert.equal(ruleApplies(byId.learningTogether, '2026-12-24'), false);
@@ -193,6 +196,8 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
           ev('$2 Public Swim Whole Pool', '2027-01-02T13:00:00', '2027-01-02T16:00:00', 'Aquatic Space'),
           // NVRC's Dec 22, 2026 typo: still a public swim, label normalized.
           ev('$2 Pubic Swim Whole Pool', '2027-01-02T16:00:00', '2027-01-02T17:00:00', 'Aquatic Space'),
+          // Adult/Early Years swims fit both kids; keep them too.
+          ev('Adult/Early Years (0-6yrs) Swim Leisure Pool', '2027-01-02T07:00:00', '2027-01-02T09:00:00'),
         ],
       }),
     }],
@@ -204,6 +209,7 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
     ['2027-01-01', '07:00', '12:00', 'Public Swim Leisure Pool'],
     ['2027-01-01', '12:00', '16:00', 'Public Swim Whole Pool'],
     ['2027-01-01', '16:00', '19:00', 'Public Swim Leisure Pool'],
+    ['2027-01-02', '07:00', '09:00', 'Adult/Early Years (0-6yrs) Swim Leisure Pool'],
     ['2027-01-02', '13:00', '16:00', '$2 Public Swim Whole Pool'],
     ['2027-01-02', '16:00', '17:00', '$2 Public Swim Whole Pool'],
   ]);

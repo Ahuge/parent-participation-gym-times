@@ -102,7 +102,9 @@ async function checkNvrc(wired) {
         try { data = JSON.parse(m[1]); } catch { continue; }
         const nodes = Array.isArray(data) ? data : [data];
         for (const n of nodes) {
-          if (n?.['@type'] === 'Event' && n.name === wired.scoutMatch && n.startDate) {
+          // Prefix match: the holiday Toddler & Me variant ends 10:30, not
+          // 10:00, and an exact title match read Dec 27 / Jan 3 as absent.
+          if (n?.['@type'] === 'Event' && n.name?.startsWith(wired.scoutMatch) && n.startDate) {
             observed.push({ date: String(n.startDate).slice(0, 10) });
           }
         }
@@ -296,7 +298,7 @@ const parsers = {
         start: s.start,
         end: s.end,
         kids: ['jasper', 'gemma'],
-        note: `Age 0+${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
+        note: `${/Early Years/.test(s.label) ? 'Ages 0–6' : 'Age 0+'}${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
         url: s.url ?? 'https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All',
       };
       const i = events.swimSessions.findIndex((x) => x.centre === 'Harry Jerome' && x.dates?.[0] === s.date && x.start === s.start && x.end === s.end && x.label === s.label);

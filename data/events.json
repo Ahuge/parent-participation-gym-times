@@ -21,14 +21,14 @@
       "full": "Harry Jerome Community Recreation Centre",
       "start": "08:00",
       "end": "10:00",
-      "label": "Toddler & Me • Ages 1–5",
+      "label": "Toddler & Me • Ages 1–5 · $5 · Advance registration",
       "kids": [
         "jasper"
       ],
-      "skip": [
-        "2026-12-27",
-        "2027-01-03"
-      ]
+      "endOverrides": {
+        "2026-12-27": "10:30",
+        "2027-01-03": "10:30"
+      }
     },
     {
       "day": 0,
@@ -193,7 +193,7 @@
       "centre": "Lynn Creek",
       "full": "Lynn Creek Community Recreation Centre",
       "start": "14:00",
-      "end": "15:30",
+      "end": "15:15",
       "label": "Parent Participation Playtime",
       "kids": [
         "jasper",
@@ -201,10 +201,7 @@
       ],
       "skip": [
         "2027-01-01"
-      ],
-      "endOverrides": {
-        "2027-01-08": "15:15"
-      }
+      ]
     },
     {
       "day": 5,
@@ -253,7 +250,7 @@
       "centre": "Ron Andrews",
       "full": "Ron Andrews Community Recreation Centre",
       "start": "08:30",
-      "end": "12:00",
+      "end": "10:30",
       "label": "Parent Participation Playtime",
       "kids": [
         "jasper",
@@ -263,10 +260,7 @@
         "2026-12-19",
         "2026-12-26",
         "2027-01-02"
-      ],
-      "endOverrides": {
-        "2027-01-09": "10:30"
-      }
+      ]
     },
     {
       "day": 6,
@@ -1341,6 +1335,118 @@
       ],
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-530am-100pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0–6 yrs) Swim Leisure Pool",
+      "dates": [
+        "2027-01-09"
+      ],
+      "start": "07:00",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Ages 0–6 · Leisure Pool · Program-page schedule; Jan 9 calendar not posted yet",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-saturday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Whole Pool",
+      "dates": [
+        "2027-01-09"
+      ],
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Aquatic Space · Program-page schedule; Jan 9 calendar not posted yet",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-saturday-900am-1200pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Whole Pool",
+      "dates": [
+        "2027-01-10"
+      ],
+      "start": "13:45",
+      "end": "16:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Aquatic Space · Program-page schedule; Jan 10 calendar not posted yet",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-sunday-145-430pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-10"
+      ],
+      "start": "16:30",
+      "end": "19:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool · Program-page schedule; Jan 10 calendar not posted yet",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-sunday-430-745pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "dates": [
+        "2027-01-02"
+      ],
+      "start": "07:00",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-saturday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0-6years) Swim Leisure Pool",
+      "dates": [
+        "2027-01-04"
+      ],
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6years-swim-harry-jerome-leisure-pool-monday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "dates": [
+        "2027-01-06"
+      ],
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-wednesday"
     }
   ],
   "specialEvents": [
@@ -1578,7 +1684,7 @@
     {
       "date": "2026-12-21",
       "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered · $68.94 · Book through NVRC, pack a snack",
+      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
       "kids": [
@@ -1666,15 +1772,40 @@
       "source": "capilano"
     },
     {
+      "date": "2026-12-27",
+      "title": "Lions Gate — Parent Participation Playtime",
+      "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
+      "start": "10:30",
+      "end": "12:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "date": "2026-12-28",
       "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered · $68.94 · Book through NVRC, pack a snack",
+      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
       "kids": [
         "jasper"
       ],
       "kind": "Registered camp",
+      "source": "nvrc"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Toddler & Me — Harry Jerome",
+      "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
       "source": "nvrc"
     },
     {
@@ -1701,6 +1832,18 @@
         "gemma"
       ],
       "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
+      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
+      "start": "09:15",
+      "end": "11:15",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Registered camp",
       "source": "nvrc"
     },
     {
@@ -1738,6 +1881,30 @@
       "kids": [
         "jasper",
         "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
+      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
+      "start": "09:15",
+      "end": "11:15",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Registered camp",
+      "source": "nvrc"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Toddler & Me — Harry Jerome",
+      "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
       ],
       "kind": "Gym playtime",
       "source": "nvrc"
@@ -1847,6 +2014,31 @@
       "source": "nvrc"
     },
     {
+      "date": "2027-01-03",
+      "title": "Lions Gate — Parent Participation Playtime",
+      "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
+      "start": "10:30",
+      "end": "12:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2027-01-04",
+      "title": "Toddler & Me — Harry Jerome",
+      "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "date": "2027-01-04",
@@ -1873,6 +2065,18 @@
       "source": "nvrc"
     },
     {
+      "date": "2027-01-05",
+      "title": "Toddler & Me — Lynn Valley",
+      "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
       "date": "2027-01-05",
@@ -1884,6 +2088,18 @@
       ],
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "date": "2027-01-06",
+      "title": "Toddler & Me — Harry Jerome",
+      "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -1899,6 +2115,18 @@
       "source": "capilano"
     },
     {
+      "date": "2027-01-07",
+      "title": "Toddler & Me — Lynn Valley",
+      "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
       "date": "2027-01-07",
@@ -1910,6 +2138,30 @@
       ],
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "date": "2027-01-07",
+      "title": "Toddler & Me — Lynn Valley",
+      "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "12:30",
+      "end": "14:30",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2027-01-08",
+      "title": "Toddler & Me — Lynn Valley",
+      "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
+      "start": "09:30",
+      "end": "12:00",
+      "kids": [
+        "jasper"
+      ],
+      "kind": "Gym playtime",
+      "source": "nvrc"
     },
     {
       "date": "2027-01-08",
@@ -2096,7 +2348,7 @@
     {
       "date": "2027-03-13",
       "title": "Easter Bunny Breakfast — NSNH",
-      "venue": "North Shore Neighbourhood House · Family one-off",
+      "venue": "North Shore Neighbourhood House · $8 child / $15 adult · Pre-register, space limited",
       "start": "09:30",
       "end": "11:30",
       "kids": [
@@ -2123,7 +2375,9 @@
     "Play & Ask (newborn–30 mo) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/",
     "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate": "https://www.capservices.ca/programs-services/family-and-children/",
     "North Pole Family Fest — Lynn Creek": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
-    "New Years at Noon — MONOVA": "https://www.nvrc.ca/notices-events-blog/events-calendar/new-years-noon-0"
+    "New Years at Noon — MONOVA": "https://www.nvrc.ca/notices-events-blog/events-calendar/new-years-noon-0",
+    "Toddler & Me — Harry Jerome": "https://scoutmyspot.com/north-vancouver/early-learning/toddler-me-1-5yrs",
+    "Toddler & Me — Lynn Valley": "https://scoutmyspot.com/north-vancouver/early-learning/toddler-me-1-5yrs-lynn-valley"
   },
   "gymUrls": {
     "John Braithwaite|0|09:00": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",

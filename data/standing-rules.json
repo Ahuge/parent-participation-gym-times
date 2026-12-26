@@ -54,8 +54,7 @@
       "daysOfWeek": [
         1,
         2,
-        3,
-        4
+        3
       ],
       "end": "11:30",
       "excludeDates": [
@@ -105,7 +104,7 @@
       "daysOfWeek": [
         4
       ],
-      "end": "15:00",
+      "end": "14:30",
       "endDate": "2026-12-31",
       "excludeRanges": [
         {
@@ -315,7 +314,7 @@
       "startDate": "2027-01-01",
       "title": "Baby Basics Morning — Thrive",
       "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
-      "venue": "Thrive Community Hub · 0–18 mo · Free"
+      "venue": "Thrive Maplewood, 399 Seymour River Place · 0–18 mo · Free"
     },
     {
       "daysOfWeek": [
@@ -396,6 +395,77 @@
       "title": "Sunshine Song & Play Time — NSNH",
       "url": "https://www.nsnh.bc.ca/family-programs/",
       "venue": "North Shore Neighbourhood House · Birth–18 months · Free drop-in · Winter 2027"
+    },
+    {
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "end": "11:30",
+      "excludeRanges": [
+        {
+          "from": "2026-12-22",
+          "to": "2026-12-31"
+        }
+      ],
+      "id": "learningTogetherHub",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Thrive",
+      "source": "thrive",
+      "start": "09:15",
+      "title": "Learning Together Through Play — Thrive Community Hub",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "venue": "Thrive Community Hub, Capilano Mall, 943 Marine Dr · Ages 0–6 · Free · First-come, first-served"
+    },
+    {
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "end": "11:15",
+      "endDate": "2027-03-11",
+      "excludeDates": [
+        "2027-02-15"
+      ],
+      "id": "parkgatePlaygroup",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "parkgate",
+      "start": "09:30",
+      "startDate": "2027-01-04",
+      "title": "Family Playgroup — Parkgate",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "venue": "Parkgate Community Centre, Family Resource Room · Ages 0–6 · Free · Bring a piece of fruit to share · No programs on stat holidays"
+    },
+    {
+      "daysOfWeek": [
+        3
+      ],
+      "end": "11:15",
+      "endDate": "2027-03-10",
+      "id": "lynnmourPlaygroup",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "kind": "Family playgroup",
+      "source": "parkgate",
+      "start": "09:30",
+      "startDate": "2027-01-06",
+      "title": "Lynnmour / Seylynn Playgroup",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "venue": "Lynnmour / Seylynn · $2 per family"
     }
   ]
 }

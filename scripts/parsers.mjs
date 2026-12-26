@@ -176,7 +176,9 @@ export function parseHarryJeromeSwims(html) {
     // NVRC typo'd one Dec 22, 2026 listing as "$2 Pubic Swim"; accept and
     // normalize it so the session is not silently dropped.
     const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim().replace('Pubic Swim', 'Public Swim');
-    if (!label || !/Public Swim/.test(label)) continue;
+    // Public swims plus Adult/Early Years (0-6yrs) swims: the Early Years
+    // sessions fit both kids and were silently dropped before Dec 26, 2026.
+    if (!label || !(/Public Swim/.test(label) || /Early Years.*Swim/.test(label))) continue;
     if (!/Harry Jerome/.test(e.title)) continue;
     const start = String(e.start).slice(11, 16);
     const end = String(e.end ?? '').slice(11, 16);
