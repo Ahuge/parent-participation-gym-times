@@ -198,6 +198,10 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
           ev('$2 Pubic Swim Whole Pool', '2027-01-02T16:00:00', '2027-01-02T17:00:00', 'Aquatic Space'),
           // Adult/Early Years swims fit both kids; keep them too.
           ev('Adult/Early Years (0-6yrs) Swim Leisure Pool', '2027-01-02T07:00:00', '2027-01-02T09:00:00'),
+          // Next day posted only as far as lane swims: it must not extend
+          // coverage, or reconcile deletes that day's hand-verified swims.
+          ev('Lane Swim', '2027-01-03T07:00:00', '2027-01-03T09:00:00'),
+          ev('Water Walking', '2027-01-03T07:00:00', '2027-01-03T08:45:00'),
         ],
       }),
     }],

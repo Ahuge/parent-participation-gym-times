@@ -284,6 +284,9 @@ const parsers = {
       if (s.centre !== 'Harry Jerome' || !s.dates?.length) return true;
       const date = s.dates[0];
       if (date < todayStr) return false;
+      // NVRC prunes today's already-started sessions from the embed, so a
+      // missing today session is not a cancellation; keep it for the day.
+      if (date === todayStr) return true;
       if (date > coverageEnd) return true;
       return live.has(key(date, s.start, s.end, s.label));
     });

@@ -172,7 +172,6 @@ export function parseHarryJeromeSwims(html) {
   let coverageEnd = null;
   for (const e of events) {
     const date = String(e.start ?? '').slice(0, 10);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
     // NVRC typo'd one Dec 22, 2026 listing as "$2 Pubic Swim"; accept and
     // normalize it so the session is not silently dropped.
     const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim().replace('Pubic Swim', 'Public Swim');
@@ -180,6 +179,11 @@ export function parseHarryJeromeSwims(html) {
     // sessions fit both kids and were silently dropped before Dec 26, 2026.
     if (!label || !(/Public Swim/.test(label) || /Early Years.*Swim/.test(label))) continue;
     if (!/Harry Jerome/.test(e.title)) continue;
+    // Coverage ends at the last date carrying a swim, not the last date
+    // carrying any event: NVRC posts the next day's lane swims before its
+    // public swims (Jan 10, 2027 had only lane/water-walking), and counting
+    // that day as covered deleted the hand-verified Jan 10 public swims.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
     const start = String(e.start).slice(11, 16);
     const end = String(e.end ?? '').slice(11, 16);
     if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) continue;
