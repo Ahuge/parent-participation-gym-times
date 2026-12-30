@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "343caceba180919851aaf5dcedc8a146d80a79a5eda7eabbe268464bf48a6bd3",
+      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -69,7 +69,7 @@
       "status": "ok"
     },
     "nvrc-harry-jerome-swims": {
-      "hash": "6a79532aa512b6e35f84962ac914a6d4b15087e9aac49b9174d3a08600f33092",
+      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
       "status": "ok"
     },
     "sd44-strongstart": {
@@ -93,12 +93,11 @@
       "status": "ok"
     },
     "nvcl-baby-storytime": {
-      "hash": "7c26c675a59d3e974eb7f3ab5c42d73f6039e79d17dfab2316d9d7dafbb24687",
+      "hash": "9d5c6f110140314b00dffca9e9d635979bfdb6e6bd9008dd70c884c4169dab68",
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "2df1a46426bcf18f09afa614b93d250590526a5930a59b7f6ede40666ff5c043",
-      "status": "ok"
+      "status": "error"
     },
     "nsnh-family": {
       "hash": "f334cac7394f371d433cdf5a90144d0e4497ca56b192121be024898f801a25c4",
@@ -109,7 +108,7 @@
       "status": "ok"
     },
     "capilano-family": {
-      "hash": "47c658e46dddd1fea30422a431fd8b9fa7a5c34f9f019dcff4112ec4f9a4afe8",
+      "hash": "cdcdd7d71916fd9702710e43f76b23a17c312c243c38f7d44c932704cad28374",
       "status": "ok"
     },
     "united-strangers": {
