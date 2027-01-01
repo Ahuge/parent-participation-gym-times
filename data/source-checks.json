@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "83a0fdb1e7dab5bff38c041f060809672a0f97ac06da3cedbb2305b0ef19ae7f",
+      "hash": "34768de06cbe3001f079c1d4256a8977523693eac4851431f0cecc0bdacb2c64",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -97,7 +97,8 @@
       "status": "ok"
     },
     "westvan-library": {
-      "status": "error"
+      "hash": "0908bf05b3a02bc34896e299b361c62f3497f22fb66a2aeaab6baf83582e9398",
+      "status": "ok"
     },
     "nsnh-family": {
       "hash": "f334cac7394f371d433cdf5a90144d0e4497ca56b192121be024898f801a25c4",
@@ -108,7 +109,8 @@
       "status": "ok"
     },
     "capilano-family": {
-      "status": "error"
+      "hash": "82d9d49a0ce4a00addf5ef19c88c240c91284c0ae77c8665423cf5d00e3b6a04",
+      "status": "ok"
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
