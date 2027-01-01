@@ -86,6 +86,18 @@ export function validateData(root) {
     if (!Array.isArray(e.kids) || e.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
   }
   for (const [id, ex] of Object.entries(exceptions)) {
+    if (id === 'harryJeromeSwimsAbsent') {
+      // Sessions a human verified absent on a date; the scraper must not
+      // re-add them. A list, not a standing-rule exception.
+      if (!Array.isArray(ex)) { err(`data/rule-exceptions.json ${id}`, 'must be a list'); continue; }
+      for (const [i, a] of ex.entries()) {
+        const where = `data/rule-exceptions.json ${id}[${i}]`;
+        if (!isRealDate(a.date)) err(where, `bad date ${JSON.stringify(a.date)}`);
+        checkTime(where, a.start, a.end);
+        if (typeof a.label !== 'string' || !a.label) err(where, 'missing label');
+      }
+      continue;
+    }
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
@@ -115,7 +127,7 @@ export function validateData(root) {
     if (!r.dates && !r.daysOfWeek) err(where, 'needs dates or daysOfWeek');
   }
   for (const id of Object.keys(exceptions)) {
-    if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
+    if (id !== 'harryJeromeSwimsAbsent' && !ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
 
   // Highlights: holiday items and sign-up cards.

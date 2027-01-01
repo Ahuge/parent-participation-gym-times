@@ -14,5 +14,14 @@
   "babyStorytime": {
     "off": [],
     "coverage": ""
-  }
+  },
+  "harryJeromeSwimsAbsent": [
+    {
+      "date": "2027-01-01",
+      "start": "07:00",
+      "end": "12:00",
+      "label": "Public Swim Leisure Pool",
+      "reason": "NVRC drop-in calendar checked Jan 1, 2027 lists no such session that day (Whole Pool 12-4pm and Leisure Pool 4-6pm only); regular-Friday listing wrongly applied to the holiday."
+    }
+  ]
 }

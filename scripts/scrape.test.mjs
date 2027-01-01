@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, isVerifiedAbsentSwim, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { mapWithConcurrency, sleep } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
@@ -201,6 +201,9 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
           // Next day posted only as far as lane swims: it must not extend
           // coverage, or reconcile deletes that day's hand-verified swims.
           ev('Lane Swim', '2027-01-03T07:00:00', '2027-01-03T09:00:00'),
+          // An early-only public swim the next day (Jan 14, 2027 shape) is
+          // kept as a session but must not extend coverage either.
+          ev('Public Swim Leisure Pool', '2027-01-03T05:30:00', '2027-01-03T08:45:00'),
           ev('Water Walking', '2027-01-03T07:00:00', '2027-01-03T08:45:00'),
         ],
       }),
@@ -216,6 +219,7 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
     ['2027-01-02', '07:00', '09:00', 'Adult/Early Years (0-6yrs) Swim Leisure Pool'],
     ['2027-01-02', '13:00', '16:00', '$2 Public Swim Whole Pool'],
     ['2027-01-02', '16:00', '17:00', '$2 Public Swim Whole Pool'],
+    ['2027-01-03', '05:30', '08:45', 'Public Swim Leisure Pool'],
   ]);
   assert.equal(sessions[1].facility, 'Aquatic Space');
   assert.equal(sessions[0].url, 'https://www.nvrc.ca/programs-memberships/find-program/example');
@@ -248,4 +252,11 @@ test('day param parses YYYYMMDD and rejects impossible dates', () => {
   assert.equal(parse('20260229'), null);
   assert.equal(parse('2026-12-11'), null);
   assert.equal(parse('not-a-date'), null);
+});
+
+test('isVerifiedAbsentSwim matches only the exact verified-absent session', () => {
+  const absent = [{ date: '2027-01-01', start: '07:00', end: '12:00', label: 'Public Swim Leisure Pool' }];
+  assert.equal(isVerifiedAbsentSwim(absent, { date: '2027-01-01', start: '07:00', end: '12:00', label: 'Public Swim Leisure Pool' }), true);
+  assert.equal(isVerifiedAbsentSwim(absent, { date: '2027-01-08', start: '07:00', end: '12:00', label: 'Public Swim Leisure Pool' }), false);
+  assert.equal(isVerifiedAbsentSwim(undefined, { date: '2027-01-01', start: '07:00', end: '12:00', label: 'Public Swim Leisure Pool' }), false);
 });

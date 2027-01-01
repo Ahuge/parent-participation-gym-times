@@ -46,7 +46,13 @@ export function getEventsForDate(date, ctx) {
     ctx.swimSessions.filter((s) => {
       if (s.dates) return s.dates.indexOf(ds) > -1;
       if (s.day !== dow) return false;
-      return !(s.skipRanges ?? []).some((r) => ds >= r.from && ds <= r.to);
+      if ((s.skipRanges ?? []).some((r) => ds >= r.from && ds <= r.to)) return false;
+      // A dated session for the same centre/time/label replaces the usual
+      // weekly pattern that day (e.g. Harry Jerome's early swim posts a
+      // day before the rest of that date's schedule).
+      return !ctx.swimSessions.some((d) => d.dates?.indexOf(ds) > -1
+        && (d.centre || 'Karen Magnussen') === (s.centre || 'Karen Magnussen')
+        && d.start === s.start && d.end === s.end && d.label === s.label);
     }).forEach((s) => {
       const centre = s.centre || 'Karen Magnussen';
       const full = s.full || 'Karen Magnussen Community Recreation Centre';

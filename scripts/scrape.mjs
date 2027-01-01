@@ -25,7 +25,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, isVerifiedAbsentSwim, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
@@ -278,11 +278,16 @@ const parsers = {
     // program pages and stay until the calendar reaches them; past dated
     // sessions are pruned so the rolling window does not grow the file.
     const key = (date, start, end, label) => `${date}|${start}|${end}|${label}`;
-    const live = new Map(sessions.filter((s) => s.date >= todayStr).map((s) => [key(s.date, s.start, s.end, s.label), s]));
+    const absent = ruleExceptions.harryJeromeSwimsAbsent ?? [];
+    const live = new Map(sessions.filter((s) => s.date >= todayStr && !isVerifiedAbsentSwim(absent, s)).map((s) => [key(s.date, s.start, s.end, s.label), s]));
     const before = events.swimSessions.length;
     events.swimSessions = events.swimSessions.filter((s) => {
       if (s.centre !== 'Harry Jerome' || !s.dates?.length) return true;
       const date = s.dates[0];
+      // A session verified absent on that date goes even when it is today:
+      // the keep-today rule below exists for sessions NVRC pruned after they
+      // started, not for listings a human confirmed never ran that day.
+      if (isVerifiedAbsentSwim(absent, { date, start: s.start, end: s.end, label: s.label })) return false;
       if (date < todayStr) return false;
       // NVRC prunes today's already-started sessions from the embed, so a
       // missing today session is not a cancellation; keep it for the day.
@@ -311,6 +316,14 @@ const parsers = {
         events.swimSessions.push(session);
         added++;
       }
+    }
+    // The usual-pattern weekly sessions stand in only for dates NVRC has
+    // not posted yet; as the dated calendar advances, extend their skip
+    // range so a posted date never shows both copies.
+    for (const s of events.swimSessions) {
+      if (s.centre !== 'Harry Jerome' || s.dates?.length || s.day === undefined) continue;
+      const range = (s.skipRanges ??= [{ from: '2026-12-18', to: coverageEnd }])[0];
+      if (coverageEnd > range.to) range.to = coverageEnd;
     }
     if (added || updated || removed) changes.push(`Harry Jerome swims: ${added} added, ${updated} updated, ${removed} removed/pruned (NVRC calendar through ${coverageEnd})`);
   },

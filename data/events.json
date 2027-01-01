@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "sessions": [
     {
       "day": 0,
@@ -776,22 +776,6 @@
     {
       "centre": "Harry Jerome",
       "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-700am-1200pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
       "label": "Public Swim Whole Pool",
       "dates": [
         "2027-01-01"
@@ -964,70 +948,6 @@
       ],
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530-900am"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-30"
-      ],
-      "start": "05:30",
-      "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530am-500pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-31"
-      ],
-      "start": "05:30",
-      "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530am-100pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-31"
-      ],
-      "start": "09:00",
-      "end": "15:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-845am-330pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Whole Pool",
-      "dates": [
-        "2026-12-31"
-      ],
-      "start": "15:30",
-      "end": "17:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
-      "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-thursday-330-600pm"
     },
     {
       "centre": "Harry Jerome",
@@ -1380,6 +1300,506 @@
       ],
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-accessible-public-swim-harry-jerome-leisure-pool-tuesday-1200"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "$2 Public Swim Whole Pool",
+      "dates": [
+        "2027-01-12"
+      ],
+      "start": "16:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-harry-jerome-whole-pool-tuesday-400-530pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-13"
+      ],
+      "start": "05:30",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530-900am"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "dates": [
+        "2027-01-13"
+      ],
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-wednesday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-13"
+      ],
+      "start": "12:00",
+      "end": "15:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-1200-330pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "08:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530-845am"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 1,
+      "label": "Public Swim Leisure Pool",
+      "start": "05:30",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 1,
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 1,
+      "label": "Public Swim Leisure Pool",
+      "start": "13:00",
+      "end": "15:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 2,
+      "label": "Public Swim Leisure Pool",
+      "start": "05:30",
+      "end": "08:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 2,
+      "label": "Public Swim Leisure Pool",
+      "start": "11:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 2,
+      "label": "$2 Accessible Public Swim Leisure Pool",
+      "start": "12:00",
+      "end": "16:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 2,
+      "label": "$2 Public Swim Whole Pool",
+      "start": "16:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 3,
+      "label": "Public Swim Leisure Pool",
+      "start": "05:30",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 3,
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 3,
+      "label": "Public Swim Leisure Pool",
+      "start": "12:00",
+      "end": "15:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 4,
+      "label": "Public Swim Leisure Pool",
+      "start": "05:30",
+      "end": "08:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 4,
+      "label": "Public Swim Leisure Pool",
+      "start": "11:00",
+      "end": "13:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 4,
+      "label": "Public Swim Leisure Pool",
+      "start": "14:00",
+      "end": "16:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 4,
+      "label": "Public Swim Whole Pool",
+      "start": "16:00",
+      "end": "17:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 5,
+      "label": "Public Swim Leisure Pool",
+      "start": "05:30",
+      "end": "13:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 5,
+      "label": "Public Swim Leisure Pool",
+      "start": "14:15",
+      "end": "15:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 5,
+      "label": "Public Swim Whole Pool",
+      "start": "15:45",
+      "end": "17:15",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 6,
+      "label": "Adult/Early Years (0-6yrs) Swim Leisure Pool",
+      "start": "07:00",
+      "end": "09:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 6,
+      "label": "Public Swim Whole Pool",
+      "start": "09:00",
+      "end": "12:00",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 0,
+      "label": "Public Swim Whole Pool",
+      "start": "13:45",
+      "end": "16:30",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "day": 0,
+      "label": "Public Swim Leisure Pool",
+      "start": "16:30",
+      "end": "19:45",
+      "kids": [
+        "jasper",
+        "gemma"
+      ],
+      "note": "Usual weekly pattern — NVRC hasn't posted this date yet, confirm before going",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "skipRanges": [
+        {
+          "from": "2026-12-18",
+          "to": "2027-01-13"
+        }
+      ]
     }
   ],
   "specialEvents": [

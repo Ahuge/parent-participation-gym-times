@@ -61,7 +61,7 @@
       "status": "ok"
     },
     "nvrc-playtime": {
-      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "hash": "83a0fdb1e7dab5bff38c041f060809672a0f97ac06da3cedbb2305b0ef19ae7f",
       "status": "ok"
     },
     "nvrc-karen-magnussen-swims": {
@@ -69,7 +69,7 @@
       "status": "ok"
     },
     "nvrc-harry-jerome-swims": {
-      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
+      "hash": "2b9b10a5e7fad511fd4b0c89b55d873538dfee476b9c894fee8616e574983d35",
       "status": "ok"
     },
     "sd44-strongstart": {
@@ -81,7 +81,7 @@
       "status": "ok"
     },
     "parkgate": {
-      "hash": "ec4ecc480929660123c6b32fa734ae0baeefe252ce5951567aa66737106a090c",
+      "hash": "bf84a3b6a7255e636c82ff5aa7f22fd959c577abb61a946822e1edc5272adc89",
       "status": "ok"
     },
     "parkgate-guide": {
@@ -93,12 +93,11 @@
       "status": "ok"
     },
     "nvcl-baby-storytime": {
-      "hash": "1507b099063839d710f93f07e4b9b6794f4575a814455b75924f21cba3acf8b6",
+      "hash": "1cf44b0d18dd2e0f2edeb0d870a7557c6949f25d682da1cff3981ade8f7b1481",
       "status": "ok"
     },
     "westvan-library": {
-      "hash": "d90001fb0609d4b4f40a2d6e23f7ae0b4eabf65e0e1d595c5279f7003b20395d",
-      "status": "ok"
+      "status": "error"
     },
     "nsnh-family": {
       "hash": "f334cac7394f371d433cdf5a90144d0e4497ca56b192121be024898f801a25c4",
@@ -109,8 +108,7 @@
       "status": "ok"
     },
     "capilano-family": {
-      "hash": "60cc677328ad59f192bc793dcb54fffb7310de531a3d708100e36c12f38e29b2",
-      "status": "ok"
+      "status": "error"
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",

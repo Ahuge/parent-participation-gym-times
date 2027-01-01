@@ -179,13 +179,14 @@ export function parseHarryJeromeSwims(html) {
     // sessions fit both kids and were silently dropped before Dec 26, 2026.
     if (!label || !(/Public Swim/.test(label) || /Early Years.*Swim/.test(label))) continue;
     if (!/Harry Jerome/.test(e.title)) continue;
-    // Coverage ends at the last date carrying a swim, not the last date
-    // carrying any event: NVRC posts the next day's lane swims before its
-    // public swims (Jan 10, 2027 had only lane/water-walking), and counting
-    // that day as covered deleted the hand-verified Jan 10 public swims.
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
     const start = String(e.start).slice(11, 16);
     const end = String(e.end ?? '').slice(11, 16);
+    // Coverage ends at the last date carrying a daytime swim, not the last
+    // date carrying any event: NVRC posts the next day's lane swims (Jan 10,
+    // 2027) and early-morning public swim (Jan 14, 2027) before the rest of
+    // that day's public swims, and counting such a day as covered deleted
+    // hand-verified swims and hid the usual-pattern daytime sessions.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && start >= '09:00' && (!coverageEnd || date > coverageEnd)) coverageEnd = date;
     if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) continue;
     if (!(start < '17:00' && end > '08:00')) continue;
     const facility = e.title.match(/event-facility">([^<]+)</)?.[1]?.trim() ?? null;
@@ -200,4 +201,12 @@ export function parseHarryJeromeSwims(html) {
   }
   sessions.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
   return { sessions, coverageEnd };
+}
+
+// A swim a human verified absent on a specific date (e.g. a regular-weekday
+// listing wrongly applied to a holiday). The scraper keeps today's sessions
+// because NVRC prunes already-started ones from its embed, so without this
+// list a verified-absent session survives every scrape on the day itself.
+export function isVerifiedAbsentSwim(absent, { date, start, end, label }) {
+  return (absent ?? []).some((a) => a.date === date && a.start === start && a.end === end && a.label === label);
 }

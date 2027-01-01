@@ -133,3 +133,13 @@ test('getEventsForDate hides a rule on an exception date', () => {
   assert.equal(getEventsForDate(d('2026-12-07'), ctx).filter((e) => e.title.startsWith('StrongStart')).length, 0);
   assert.equal(getEventsForDate(d('2026-12-08'), ctx).filter((e) => e.title.startsWith('StrongStart')).length, 1);
 });
+
+test('getEventsForDate: a dated swim replaces the usual weekly pattern that day', () => {
+  const ctx = ctxFixture({ swimSessions: [
+    { centre: 'Harry Jerome', full: 'Harry Jerome Community Recreation Centre', label: 'Public Swim Leisure Pool', day: 4, start: '05:30', end: '08:45', kids: ['jasper', 'gemma'], note: 'Usual weekly pattern', url: 'https://example.org/harry' },
+    { centre: 'Harry Jerome', full: 'Harry Jerome Community Recreation Centre', label: 'Public Swim Leisure Pool', dates: ['2027-01-14'], start: '05:30', end: '08:45', kids: ['jasper', 'gemma'], url: 'https://example.org/harry' },
+  ] });
+  const swims = getEventsForDate(d('2027-01-14'), ctx).filter((e) => e.kind === 'Pool swim');
+  assert.equal(swims.length, 1);
+  assert.equal(swims[0].venue.includes('Usual'), false);
+});
